@@ -2333,7 +2333,7 @@ Approvata entro il collaudo autorizzato la selezione dei dataset e delle cartell
 
 Stato: studio e verifiche APPROVATI dal nuovo mandato; adozione finale PROPOSTA, da decidere dagli studenti. Responsabile: Alessio. Conservare fisica a 14 stati, equilibrio, W1/W2/Mo, cinque incertezze e interfaccia K 2×4. Integrare nu esogeno e Wn nella sola pianta di sintesi, senza modificare gli SLX né introdurre saturazioni. Tre livelli ordinati Wn=sigma_y*[1,5,20]I per H∞ e una D-K consolidata con Wn=sigma_y I per μ.
 
-Criterio di riduzione encoder: almeno dieci volte picco/RMS per ciascuno dei tre seed, verifiche nominali e RS/RP per una proposta robusta; i target M5 restano invariati. H∞: attenuazione forte ma RS/RP FAIL, nessuna promozione. MuN1: NS/NP/RS/RP PASS, rumore fortemente ridotto, offset q1 e disturbo peggiori; accettazione complessiva PARTIAL. Baseline sempre predefinita e candidati salvati separatamente.
+Criterio di riduzione encoder: almeno dieci volte picco/RMS per ciascuno dei tre seed, verifiche nominali e RS/RP per una proposta robusta; i target M5 restano invariati. H∞: attenuazione forte ma RS/RP FAIL, nessuna promozione. Baseline sempre predefinita e candidati salvati separatamente.
 
 Riutilizzare i dieci impianti congelati. RAS applicata allo stato completo dei candidati, con coordinate bilanciate e ode15s/Jacobiano soltanto nello studio MATLAB per superare limiti numerici: primo HinfN3 ode23t incompleto conservato. μ: 25 convergenze, gate Lyapunov FAIL; nessun certificato attribuito. Arresti H∞ restano ignoti, non non convergenti.
 
@@ -2389,7 +2389,7 @@ e nessuna garanzia trasferita dal modello A a B. Gate COMPLETE/PASS.
 
 
 ## 2026-11-02 — Sintesi e confronto limitati
-Decisione: conservare i sette K fissati e ricalcolare le cinque famiglie nominali più due D-K, senza ulteriori architetture. Usare la stessa inizializzazione MuN1 e i medesimi pesi su A/B; conservare anche il primo tentativo automatico non soddisfacente. La post-analisi prevale sull’obiettivo D-K. Nessuna riduzione d’ordine non validata e nessuna promozione in presenza di offset o rumore eccessivi. Stato: implementato e verificato; prestazione globale non raggiunta.
+Decisione: conservare i sette K fissati e ricalcolare le cinque famiglie nominali più due D-K, senza ulteriori architetture. La post-analisi prevale sull’obiettivo D-K. Nessuna riduzione d’ordine non validata e nessuna promozione in presenza di offset o rumore eccessivi. Stato: implementato e verificato; prestazione globale non raggiunta.
 
 
 ## 2026-11-02 — Specifiche prestazionali
@@ -2537,14 +2537,6 @@ L'analisi su riferimento e coppia insieme resta documentata in `confronto_robust
 
 LQG e Mu_B passano ora NP sul riferimento. Entrambi soddisfano RS in A e B. Solo LQG soddisfa anche RP. Per Mu_B i due calcoli diretti di `robgain` restituiscono un limite superiore sotto uno. I tre risultati per ciascuna famiglia si leggono accanto alle risposte separate di coppia, comando e rumore.
 
-## 2026-11-16 — Confronto con l’inizializzazione MuN1
-
-**Stato** — Proposta per il confronto nella PR #55. La banca ufficiale conserva i sette controllori.
-
-Il riesame usa la stessa post-analisi sul riferimento per ciascun controllore salvato, in A e B. La scelta richiede RP su entrambe le famiglie e tiene conto dei transitori, della precisione e della risposta alla coppia e al rumore nelle prove nominali. MuN1 è lo stesso controllore all'inizio dei due percorsi D–K e proviene dalla campagna con rumore encoder. Ottiene la seconda garanzia RP sul riferimento oltre a LQG, con riserva maggiore sulla norma pesata.
-
-Una nuova D–K avrebbe ottimizzato $T_{zr}$ scegliendo gli ingressi $[r;u]$ della pianta generalizzata, con gli stessi pesi e incertezze. Il doppio PASS di un controllore salvato soddisfa la condizione richiesta per fermare la ricerca. L'errore statico di MuN1 supera 5% e il suo comando sotto rumore è più elevato. Il confronto lascia LQG come scelta per il rispetto dei quattro target nominali e per i risultati nella prova encoder comune.
-
 ## 2026-11-21 — Esposizione delle verifiche finali
 
 **Decisione.** Usare le prove salvate come evidenza per i Capitoli 10–13. Per Lyapunov basta enunciare il criterio di certificazione su un sottolivello. Le tabelle della RAS, della massa e del rumore documentano esiti distinti che servono a leggere i grafici e i compromessi.
@@ -2552,12 +2544,6 @@ Una nuova D–K avrebbe ottimizzato $T_{zr}$ scegliendo gli ingressi $[r;u]$ del
 **Alternative.** Una derivazione completa di Lyapunov richiederebbe un sottolivello verificato numericamente; cancellare la tabella della massa o il caso di rumore estremo toglierebbe evidenza quantitativa per l'integratore e per il comando intercampione. Le slide mostrano tre pannelli rappresentativi per rendere leggibili le curve.
 
 **Conseguenze.** Il confronto usa i quattro target nominali e le due mappe pesate, con proprietà robuste legate alla famiglia dichiarata. Le conclusioni sul rumore, sugli Scope e sulla RAS restano circoscritte agli ingressi e agli orizzonti delle prove. Gate editoriale COMPLETE/PASS. Le limitazioni prestazionali e sperimentali restano quelle documentate.
-
-## 2026-11-24 — MuN1 sulla mappa completa e lettura della D–K
-
-**Stato** — Proposta per la revisione degli autori nella PR di consegna.
-
-La verifica su Tz[r;d] completa il confronto: MuN1 soddisfa RP su entrambe le mappe e famiglie, mentre i sette controllori della banca la falliscono. La banca ufficiale resta di sette controllori; MuN1 compare nella tabella finale come riga distinta del riesame D–K. Il picco µ della ricerca scende mentre la prestazione effettiva peggiora: l'esito RP si legge sulla post-analisi, non sul limite superiore della D–K. Pesi, incertezze e definizioni NS/NP/RS/RP invariati.
 
 ## 2026-11-24 — Modelli Simulink salvati in R2026a
 

@@ -25,7 +25,6 @@
 cartella=fileparts(mfilename('fullpath')); addpath(cartella); p=parametri_sea;
 if ~isfile(fullfile(p.risultati,'modello.mat')),run(fullfile(cartella,'modello_sea.m'));end
 a=load(fullfile(p.risultati,'modello.mat')); modello=a.modello;
-a=load(fullfile(p.dati,'banca_validata.mat')); banca=a.banca;
 G=modello.P0(1:2,1:2); s=tf('s');  % da [u1 u2] a [q1 q2], 14 stati
 % W1=We: peso sull'errore, grande a bassa frequenza (precisione statica).
 % W2=Wu: peso sul comando, cresce ad alta frequenza (limita banda e rumore).
@@ -50,7 +49,7 @@ P2=interconnessione_sea(modello.P0,p,2);
 %% 3 - Sintesi (completa) oppure caricamento dei controllori salvati (rapida)
 if p.modalita=="completa"
     statoRng=rng; rng(p.seed,'twister');
-    opt=hinfsynOptions('RelTol',banca.hinfConfig.solverRelTol);
+    opt=hinfsynOptions('RelTol',1e-4);
     % mixsyn(G,W1,W2,W3): sintesi mixed sensitivity diretta, restituisce
     % il controllore sull'errore e il gamma ottenuto.
     [KeMix,~,gammaMix]=mixsyn(G,W1,W2,[],opt);
@@ -82,7 +81,6 @@ if p.modalita=="completa"
     save(fullfile(p.risultati,'sintesi_hinf.mat'),'sintesi','-v7');
 else
     fileH=fullfile(p.risultati,'sintesi_hinf.mat');
-    if ~isfile(fileH),fileH=fullfile(p.dati,'sintesi_hinf.mat');end
     assert(isfile(fileH),'SEA:Cache','Sintesi assente: eseguire completa.');
     a=load(fileH); assert(isfield(a.sintesi,'firma') && isequal(a.sintesi.firma,p.firma),'SEA:Cache','Sintesi non coerente: eseguire completa.');
     origine="CARICATI DALLA CAMPAGNA COMPLETA, nessuna nuova sintesi";

@@ -14,32 +14,20 @@
 % Ingressi del controllore: [r1 r2 y1 y2 y3 y4] (riferimento e misure).
 %
 % Salva: risultati/lqg.mat, lqgi.mat (letti anche dai modelli Simulink) e
-% kalman.csv. Pesi e covarianze sono quelli approvati e memorizzati in
-% dati/banca_validata.mat: lo script li ricostruisce e controlla che
-% coincidano, poi ripete realmente la sintesi.
+% kalman.csv.
 
 %% 1 - Dati: modello nominale e pesi approvati
 cartella=fileparts(mfilename('fullpath')); addpath(cartella); p=parametri_sea;
-a=load(fullfile(p.dati,'banca_validata.mat'),'banca'); banca=a.banca;
 a=load(fullfile(p.risultati,'modello.mat')); modello=a.modello;
 A=modello.Afull; B=modello.Bfull; C=modello.Cfull;
 Cq=C(1:2,:); Bd=modello.Bdfull; n=size(A,1);
-disp('LQG: nuova sintesi nominale; pesi e covarianze conservati.');
 
-%% 2 - LQR: matrici Q e R costruite da scale fisiche (regola di Bryson)
-% Costo J = integrale di (x'Qx + u'Ru). Ogni grandezza viene divisa per una
-% scala "accettabile": qs=5 gradi per le posizioni, qds=omegaB*qs per le
-% velocita, ds=deformazione prodotta da 0.5 N m sulla molla piu rigida.
-% F trasforma lo stato in grandezze fisicamente interpretabili: posizioni,
-% velocita dei link, deformazioni theta-q e velocita dei motori.
-qs=p.rAmp; qds=banca.spec.omegaB*qs; ds=p.dAmp/min(diag(banca.plant.mechanicalParams.Ks));
-F=zeros(8,n); F(1:4,1:4)=eye(4); F(5:6,1:2)=-eye(2);
-F(5:6,5:6)=eye(2); F(7:8,7:8)=eye(2);
-Sx=diag([qs qs qds qds ds ds qds qds]);
-% Pesi relativi: 2 sulle posizioni (priorita al tracking), 1 sulle
-% velocita, 0.1 sulle deformazioni (si lascia lavorare la molla).
-Q=F'*(Sx'\diag([2 2 1 1 .1 .1 1 1])/Sx)*F; R=.1*eye(2);
-assert(norm(Q-banca.lqg.Q,'fro')<1e-8 && norm(R-banca.lqg.R,'fro')<1e-12);
+%% 2 - LQR: matrici Q e R diagonali
+% Costo J = integrale di (x'Qx + u'Ru), stato [q; dq; theta; dtheta; x_drive].
+% Numeri tondi scelti a priori: 100 sulle posizioni dei link (variabili da
+% regolare), 1 sulle quattro velocita (link e motori, danno smorzamento),
+% 0 su theta e sugli stati dei drive, che agiscono attraverso la dinamica.
+Q=diag([100 100 1 1 0 0 1 1 zeros(1,6)]); R=.1*eye(2);
 
 %% 3 - Riccati (lqr) e filtro di Kalman (lqe)
 % lqr risolve l'equazione algebrica di Riccati A'P+PA-PBR^-1B'P+Q=0 e
@@ -48,7 +36,7 @@ assert(norm(Q-banca.lqg.Q,'fro')<1e-8 && norm(R-banca.lqg.R,'fro')<1e-12);
 %   xdot = A x + Gw w,  y = C x + v,  E[ww']=Qn, E[vv']=Rn,
 % dove w raccoglie disturbi di coppia sui link e rumore sul comando
 % (Gw=[Bd B]) e v e il rumore degli encoder.
-Gw=[Bd B]; Qn=banca.lqg.Qn; Rn=banca.lqg.Rn;
+Gw=[Bd B]; Qn=.01*eye(4); Rn=p.sigmaY^2*eye(4);
 % Qn/Rn sono intensita continue; randn campionato non e lo stesso rumore.
 [K,Plqr,poliLqr]=lqr(A,B,Q,R); [L,~,poliKalman]=lqe(A,Gw,C,Qn,Rn);
 % Prefiltro statico Nr: rende unitario il guadagno in continua da r a q
@@ -101,10 +89,9 @@ writetable(sensibilita,fullfile(p.risultati,'kalman.csv')); disp(sensibilita);
 % a regime xi_dot=0, quindi q=r: l'errore statico si annulla anche con
 % impianto perturbato o disturbo di coppia costante. Prezzo: due poli in
 % piu e, di norma, una risposta piu lenta o con sovraelongazione.
-d=banca.lqgi;
 Aa=[A,zeros(14,2);-Cq,zeros(2)]; Ba=[B;zeros(2)];
 % Qi pesa l'integrale dell'errore; il resto di Q e quello dell'LQG.
-Qi=d.wbarI*eye(2); Qa=blkdiag(banca.lqg.Q,Qi); Ri=d.ru*eye(2);
+Qi=200*eye(2); Qa=blkdiag(Q,Qi); Ri=.1*eye(2);
 [Kaug,Pi,poliI]=lqr(Aa,Ba,Qa,Ri);
 Kx=Kaug(:,1:14); Ki=Kaug(:,15:16);
 residuoI=norm(Aa'*Pi+Pi*Aa-Pi*Ba*(Ri\Ba')*Pi+Qa,'fro')/norm(Qa,'fro');

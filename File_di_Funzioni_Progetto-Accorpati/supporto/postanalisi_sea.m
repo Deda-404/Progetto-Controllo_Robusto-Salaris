@@ -46,9 +46,6 @@ a=load(fullfile(p.risultati,'incertezze.mat'),'modelli'); u=a.modelli;
 assert(isequal(u.firma,firma),'SEA:Cache','Modelli incerti incoerenti.');
 piante={u.PA,u.PB}; famiglie=["A_parametrico","B_concentrato"];
 file=fullfile(p.risultati,'confronto_robusto_r.mat');
-if ~ricalcola && ~isfile(file)
-    file=fullfile(p.dati,'confronto_robusto_r.mat');
-end
 if ~ricalcola
     assert(isfile(file),'SEA:CacheRP','Analisi sul riferimento assente: eseguire postanalisi_sea(true).');
     a=load(file);

@@ -22,7 +22,8 @@ MANIFEST = SOURCE / "MANIFEST_SHA256.json"
 DATA_ELABORATO = "01.12.2026"
 OBBLIGATORI = [
     "README.md", "LEGGIMI.txt", "run_all.m", "parametri_sea.m",
-    "dati/banca_validata.mat", "test/seaFinaleTest.m", "test/verifica_sea.m",
+    "test/seaFinaleTest.m", "test/verifica_sea.m",
+    "risultati/sintesi_mu.mat", "risultati/confronto_robusto_r.mat",
     "elaborati/Traccia_ufficiale.pdf", "elaborati/Progetto_CR_Relazione_finale.pdf",
     "elaborati/Progetto_CR_Presentazione.pdf", "elaborati/Progetto_CR_Presentazione.pptx",
 ]

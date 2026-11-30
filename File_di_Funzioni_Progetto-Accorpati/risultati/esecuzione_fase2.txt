@@ -1,0 +1,172 @@
+FASE 2 - MATLAB 26.1.0.3312084 (R2026a) Update 4 - 30-Nov-2026 12:20:37
+
+--- confronto_ras ---
+Rumore ZOH e picchi intercampione: LQG
+Rumore ZOH e picchi intercampione: LQGI
+Rumore ZOH e picchi intercampione: Hinf1
+Rumore ZOH e picchi intercampione: Hinf2
+Rumore ZOH e picchi intercampione: PID
+Rumore ZOH e picchi intercampione: Mu_A
+Rumore ZOH e picchi intercampione: Mu_B
+RAS LQG, punto 1/15
+RAS LQG, punto 2/15
+RAS LQG, punto 3/15
+RAS LQG, punto 4/15
+RAS LQG, punto 5/15
+RAS LQG, punto 6/15
+RAS LQG, punto 7/15
+RAS LQG, punto 8/15
+RAS LQG, punto 9/15
+RAS LQG, punto 10/15
+RAS LQG, punto 11/15
+RAS LQG, punto 12/15
+RAS LQG, punto 13/15
+RAS LQG, punto 14/15
+RAS LQG, punto 15/15
+RAS LQGI, punto 1/15
+RAS LQGI, punto 2/15
+RAS LQGI, punto 3/15
+RAS LQGI, punto 4/15
+RAS LQGI, punto 5/15
+RAS LQGI, punto 6/15
+RAS LQGI, punto 7/15
+RAS LQGI, punto 8/15
+RAS LQGI, punto 9/15
+RAS LQGI, punto 10/15
+RAS LQGI, punto 11/15
+RAS LQGI, punto 12/15
+RAS LQGI, punto 13/15
+RAS LQGI, punto 14/15
+RAS LQGI, punto 15/15
+RAS Hinf1, punto 1/15
+RAS Hinf1, punto 2/15
+RAS Hinf1, punto 3/15
+RAS Hinf1, punto 4/15
+RAS Hinf1, punto 5/15
+RAS Hinf1, punto 6/15
+RAS Hinf1, punto 7/15
+RAS Hinf1, punto 8/15
+RAS Hinf1, punto 9/15
+RAS Hinf1, punto 10/15
+RAS Hinf1, punto 11/15
+RAS Hinf1, punto 12/15
+RAS Hinf1, punto 13/15
+RAS Hinf1, punto 14/15
+RAS Hinf1, punto 15/15
+RAS Hinf2, punto 1/15
+RAS Hinf2, punto 2/15
+RAS Hinf2, punto 3/15
+RAS Hinf2, punto 4/15
+RAS Hinf2, punto 5/15
+RAS Hinf2, punto 6/15
+RAS Hinf2, punto 7/15
+RAS Hinf2, punto 8/15
+RAS Hinf2, punto 9/15
+RAS Hinf2, punto 10/15
+RAS Hinf2, punto 11/15
+RAS Hinf2, punto 12/15
+RAS Hinf2, punto 13/15
+RAS Hinf2, punto 14/15
+RAS Hinf2, punto 15/15
+RAS PID, punto 1/15
+RAS PID, punto 2/15
+RAS PID, punto 3/15
+RAS PID, punto 4/15
+RAS PID, punto 5/15
+RAS PID, punto 6/15
+RAS PID, punto 7/15
+RAS PID, punto 8/15
+RAS PID, punto 9/15
+RAS PID, punto 10/15
+RAS PID, punto 11/15
+RAS PID, punto 12/15
+RAS PID, punto 13/15
+RAS PID, punto 14/15
+RAS PID, punto 15/15
+RAS Mu_A, punto 1/15
+RAS Mu_A, punto 2/15
+RAS Mu_A, punto 3/15
+RAS Mu_A, punto 4/15
+RAS Mu_A, punto 5/15
+RAS Mu_A, punto 6/15
+RAS Mu_A, punto 7/15
+RAS Mu_A, punto 8/15
+RAS Mu_A, punto 9/15
+RAS Mu_A, punto 10/15
+RAS Mu_A, punto 11/15
+RAS Mu_A, punto 12/15
+RAS Mu_A, punto 13/15
+RAS Mu_A, punto 14/15
+RAS Mu_A, punto 15/15
+RAS Mu_B, punto 1/15
+RAS Mu_B, punto 2/15
+RAS Mu_B, punto 3/15
+RAS Mu_B, punto 4/15
+RAS Mu_B, punto 5/15
+RAS Mu_B, punto 6/15
+RAS Mu_B, punto 7/15
+RAS Mu_B, punto 8/15
+RAS Mu_B, punto 9/15
+RAS Mu_B, punto 10/15
+RAS Mu_B, punto 11/15
+RAS Mu_B, punto 12/15
+RAS Mu_B, punto 13/15
+RAS Mu_B, punto 14/15
+RAS Mu_B, punto 15/15
+confronto_ras 167.7 s
+
+--- verifica_sea ---
+                            Verifica                             Stato 
+    _________________________________________________________    ______
+
+    "Equilibrio non lineare"                                     "PASS"
+    "Jacobiano indipendente delle equazioni"                     "PASS"
+    "Nominale A/B e LFT equivalenti"                             "PASS"
+    "Cinque reali / due SISO dinamici e massa; ordine fisico"    "PASS"
+    "Copertura dinamica continua dei campioni SISO"              "PASS"
+    "Replay esatto dei dieci impianti comuni"                    "PASS"
+    "Esito stabilita interna da matrice esplicita"               "PASS"
+    "Controllabilita e osservabilita complete mediante PBH"      "PASS"
+
+verifica_sea 1.6 s
+
+--- collaudo_simulink ---
+Simulink Hinf_linear_sim, corrente, campione 0...
+Simulink Hinf_linear_sim, corrente, campione 1...
+Simulink Hinf_nonlinear_sim, corrente, campione 0...
+Simulink Hinf_nonlinear_sim, corrente, campione 1...
+Simulink LQGI_linear_sim, corrente, campione 0...
+Simulink LQGI_linear_sim, corrente, campione 1...
+Simulink LQGI_nonlinear_sim, corrente, campione 0...
+Simulink LQGI_nonlinear_sim, corrente, campione 1...
+Simulink LQG_linear_sim, corrente, campione 0...
+Simulink LQG_linear_sim, corrente, campione 1...
+Simulink LQG_nonlinear_sim, corrente, campione 0...
+Simulink LQG_nonlinear_sim, corrente, campione 1...
+Simulink mu_linear_sim, Mu_A, campione 0...
+Simulink mu_linear_sim, Mu_A, campione 1...
+Simulink mu_linear_sim, Mu_B, campione 0...
+Simulink mu_linear_sim, Mu_B, campione 1...
+Simulink mu_nonlinear_sim, Mu_A, campione 0...
+Simulink mu_nonlinear_sim, Mu_A, campione 1...
+Simulink mu_nonlinear_sim, Mu_B, campione 0...
+Simulink mu_nonlinear_sim, Mu_B, campione 1...
+collaudo_simulink 557.7 s
+
+--- seaFinaleTest ---
+Running seaFinaleTest
+.....
+Done seaFinaleTest
+__________
+
+                     Name                     Passed    Failed    Incomplete    Duration      Details   
+    ______________________________________    ______    ______    __________    ________    ____________
+
+    {'seaFinaleTest/equilibrioEJacobiano'}    true      false       false       0.32644     {1×1 struct}
+    {'seaFinaleTest/contributoPuntiforme'}    true      false       false       0.75936     {1×1 struct}
+    {'seaFinaleTest/stessaFamigliaAB'    }    true      false       false       0.19193     {1×1 struct}
+    {'seaFinaleTest/massaAiBordi'        }    true      false       false        0.1164     {1×1 struct}
+    {'seaFinaleTest/energiaCoriolis'     }    true      false       false        0.1482     {1×1 struct}
+
+test 6.4 s
+FASE 2 durata totale 733.4 s

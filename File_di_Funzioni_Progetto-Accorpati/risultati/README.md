@@ -11,11 +11,11 @@ Tutti i file sono prodotti dagli script della cartella superiore e corrispondono
 | 6 Specifiche | `candidati_specifiche.csv`, `candidati_riferimento.csv`, `candidati_ritardo.csv` (studio delle soglie) | campagne precedenti, conservate |
 | 7 LQG/LQGI | `lqg.mat`, `lqgi.mat`, `kalman.csv`, `lqg_lqgi_*.png`, `lineare_nonlineare_lqg.png` | `progetto_lqg_lqgi` |
 | 8 H∞ | `sintesi_hinf.mat`, `hinf.csv`, `sensibilita_hinf.png`, `hinf_disturbi.png` | `progetto_hinf_tre_controllori` |
-| 9 µ e D–K | `sintesi_mu.mat`, `dk_1.csv`, `dk_2.csv`, `riesame_mu.csv`, `studio_mu_riferimento/`, `robustezza.png` | `progetto_mu` |
-| 9, 12 Robustezza | `confronto_robusto_r.csv/.mat` (mappa Tzr, ufficiale), `confronto_robusto.csv/.mat` (mappa Tz[r;d]), `confronto_robusto_rd.csv/.mat` e `mappa_completa_nominale.csv` (mappa Tz[r;d] con MuN1) | `progetto_mu` |
+| 9 µ e D–K | `sintesi_mu.mat`, `dk_1.csv`, `dk_2.csv` (7 iterazioni da Hinf1), `robustezza.png` | `progetto_mu` |
+| 9, 12 Robustezza | `confronto_robusto_r.csv/.mat` (mappa Tzr) | `progetto_mu` |
 | 10–11 Validazione | `dieci_impianti.csv/.png`, `parametri_dieci_impianti.csv`, `rumore.csv`, `nonlineare.csv`, `massa_nonlineare.csv`, `simulink.csv`, `simulink_autonomo.csv` | `confronto_ras`, `collaudo_simulink` |
 | 12 RAS | `ras.csv`, `ras.mat`, `ras.png` | `confronto_ras` |
-| Verifiche | `verifiche.csv` (8 controlli), `esecuzione_rapida.txt` (log), `riassunto_numerico.json` | `run_all`, `verifica_sea` |
+| Verifiche | `verifiche.csv` (8 controlli), `esecuzione_rapida.txt`, `esecuzione_fase1.txt`, `esecuzione_fase2.txt` (log), `riassunto_numerico.json` | `run_all`, `verifica_sea` |
 
 ## Come leggere le colonne di robustezza
 
@@ -23,6 +23,5 @@ Tutti i file sono prodotti dagli script della cartella superiore e corrispondono
 
 ## Evidenze datate
 
-- `verifica_numerica_20261104.txt`, `verifica_modellazione_20261104.txt`: campagna completa del 4 novembre 2026, MATLAB R2026b.
+- `esecuzione_fase1.txt`, `esecuzione_fase2.txt`: campagna completa del 30 novembre 2026, MATLAB R2026a (Q semplice, D–K a 7 iterazioni).
 - `esecuzione_rapida.txt`: ultimo log della modalità rapida (la release è riportata nella prima riga).
-- `confronto_robusto.csv` è la mappa riferimento–disturbo calcolata il 4 novembre per i sette controllori; `confronto_robusto_rd.csv` la ripete includendo MuN1 quando viene eseguita la modalità completa.

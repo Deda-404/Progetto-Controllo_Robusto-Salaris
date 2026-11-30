@@ -14,7 +14,6 @@ function p=parametri_sea
 %% Cartelle e modalita di esecuzione
 p.cartella=fileparts(mfilename('fullpath'));
 addpath(fullfile(p.cartella,'supporto'));
-p.dati=fullfile(p.cartella,'dati');            % controllori di riferimento fissati
 p.risultati=fullfile(p.cartella,'risultati');  % CSV, MAT e figure generati
 if ~isfolder(p.risultati),mkdir(p.risultati);end
 % run_all('rapida') o run_all('completa') comunica la modalita tramite una
@@ -71,7 +70,7 @@ p.rasUTol=.05;         % [N m] comando residuo ammesso a convergenza
 p.sogliaPosizione=4*pi; p.sogliaVelocita=1000; % [rad], [rad/s] divergenza osservata
 
 %% Opzioni di sintesi
-p.dkIterazioni=3;  % numero massimo di iterazioni D-K (musyn)
+p.dkIterazioni=7;  % numero di iterazioni D-K (musyn)
 p.dkFit=[2 1];     % ordini di fit delle scalature D e G
 p.pidAvvii=2;      % avvii casuali di hinfstruct
 p.tolNominale=1e-8; p.marginePeso=1.02; p.eccessoPesoMax=1.6; % peso di incertezza B

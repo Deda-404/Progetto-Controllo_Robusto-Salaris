@@ -32,17 +32,17 @@ Regia: Spiegare lo zero destro di Padé prima del fit.
 
 SLIDE 5 — Specifiche: obiettivi temporali e norma pesata
 Studente: Valerio
-Tempo previsto: 0:47 (97 parole a 125 parole/min)
+Tempo previsto: 0:43 (90 parole a 125 parole/min)
 Testo da pronunciare:
-I target del moto si applicano insieme sul nominale. Dopo il confronto fra tre soglie iniziali, abbiamo scelto cinque secondi per l’assestamento. I limiti di sovraelongazione, errore statico e accoppiamento sono quindici, cinque e venticinque per cento. Il modello desiderato è un secondo ordine criticamente smorzato che si assesta in circa un secondo e novantaquattro. Il limite di cinque secondi si applica invece alla risposta del manipolatore in anello chiuso. Per il costo pesato distinguiamo la mappa con riferimento e coppia dalla post-analisi sul solo riferimento. Le coppie richieste restano indicatori diagnostici in assenza di limiti hardware.
+I target del moto si applicano insieme sul nominale. Dopo il confronto fra tre soglie iniziali, abbiamo scelto cinque secondi per l’assestamento. I limiti di sovraelongazione, errore statico e accoppiamento sono quindici, cinque e venticinque per cento. Il modello desiderato è un secondo ordine criticamente smorzato che si assesta in circa un secondo e novantaquattro. Il limite di cinque secondi si applica invece alla risposta del manipolatore in anello chiuso. Il costo pesato della post-analisi usa il solo riferimento. Le coppie richieste restano indicatori diagnostici in assenza di limiti hardware.
 Regia: Distinguere i quattro target nominali dalle due mappe pesate.
 
-SLIDE 6 — LQR: il costo deriva dalle grandezze fisiche
+SLIDE 6 — LQR: pesi diagonali a numeri tondi
 Studente: Valerio
-Tempo previsto: 0:42 (87 parole a 125 parole/min)
+Tempo previsto: 0:41 (86 parole a 125 parole/min)
 Testo da pronunciare:
-Nel costo LQR non sommiamo direttamente quantità con scale molto diverse. Normalizziamo gli angoli rispetto a cinque gradi, le velocità rispetto a una scala coerente e la deformazione elastica rispetto a quella prodotta da mezzo newton metro sulla molla meno rigida. La matrice Q contiene quindi anche termini incrociati fra rotore e link. Il peso R penalizza direttamente il comando. Risolviamo la Riccati sul nominale con carico e controlliamo il suo residuo. Il guadagno così ottenuto stabilizza lo stato completo, comprendendo anche la dinamica interna degli attuatori.
-Regia: Indicare le scale fisiche.
+Per il costo LQR scegliamo una matrice Q diagonale con numeri tondi, decisi prima della sintesi. Mettiamo cento sulle posizioni dei due link, perché sono le variabili da regolare, e uno sulle quattro velocità, di link e motori, che danno smorzamento. Gli angoli dei motori e gli stati dei drive hanno peso zero: agiscono attraverso la dinamica. Il peso R vale zero virgola uno e penalizza il comando. Risolviamo la Riccati sul nominale e controlliamo il residuo. Il guadagno stabilizza lo stato completo, compresi gli attuatori.
+Regia: Indicare i tre valori di Q: cento, uno, zero.
 
 SLIDE 7 — LQG: quattro encoder e stato stimato
 Studente: Valerio
@@ -53,9 +53,9 @@ Regia: Seguire innovazione e comando.
 
 SLIDE 8 — LQGI: memoria dell'errore misurato
 Studente: Alessio
-Tempo previsto: 0:47 (97 parole a 125 parole/min)
+Tempo previsto: 0:47 (98 parole a 125 parole/min)
 Testo da pronunciare:
-LQGI aggiunge la memoria dell’errore misurato. Quando rimane un offset, l’integratore continua a modificare il comando finché quell’errore si riduce. Aumentiamo la pianta con due stati e ricaviamo insieme i guadagni sullo stato e sull’integrale da una sola Riccati. L’osservatore mantiene il nominale ed è alimentato dal comando effettivo. Il sistema chiuso contiene trenta stati. Nei casi stabili otteniamo precisione statica e reiezione della coppia costante, ma nel nominale l’assestamento dura circa cinque secondi e cinque centesimi, poco oltre il limite. Non sono presenti saturazioni, quindi non attribuiamo al modello una gestione dell’anti-windup che non abbiamo implementato.
+LQGI aggiunge la memoria dell’errore misurato. Quando rimane un offset, l’integratore continua a modificare il comando finché quell’errore si riduce. Aumentiamo la pianta con due stati e ricaviamo insieme i guadagni sullo stato e sull’integrale da una sola Riccati. L’osservatore mantiene il nominale ed è alimentato dal comando effettivo. Il sistema chiuso contiene trenta stati. Nei casi stabili otteniamo precisione statica e reiezione della coppia costante, e nel nominale l’assestamento dura circa tre secondi e due decimi, entro il limite dei cinque. Non sono presenti saturazioni, quindi non attribuiamo al modello una gestione dell’anti-windup che non abbiamo implementato.
 Regia: Indicare i due integratori.
 
 SLIDE 9 — H infinito: sensibilità mista e pesi adottati
@@ -86,12 +86,12 @@ Testo da pronunciare:
 Mu cerca la perturbazione strutturata più piccola capace di destabilizzare la chiusura. La struttura conserva il significato dei parametri: copie della stessa massa non possono variare indipendentemente. NS e RS riguardano la stabilità della chiusura completa, sul nominale e sulla famiglia incerta. NP e RP aggiungono la norma dal riferimento verso errore e comando pesati, con coppia di disturbo e rumore nulli. Il calcolo restituisce intervalli dei margini. Se il limite inferiore supera uno, il requisito è garantito; se il superiore è minore di uno, è escluso. Un intervallo che attraversa uno rimane inconcludente, senza arrotondamenti favorevoli.
 Regia: Distinguere margine e mu.
 
-SLIDE 13 — D--K: stessi pesi e stessa inizializzazione
+SLIDE 13 — D--K: sette iterazioni partendo da Hinf1
 Studente: Alessio
-Tempo previsto: 0:43 (89 parole a 125 parole/min)
+Tempo previsto: 0:42 (88 parole a 125 parole/min)
 Testo da pronunciare:
-La D–K alterna la sintesi con scaling fissati e l’analisi della struttura incerta. Manteniamo pesi, modello desiderato e controllore iniziale uguali su A e B. Dopo tre iterazioni il limite superiore di μ scende ma resta sopra uno. La post-analisi sulla pianta originale racconta altro: i controllori finali perdono già la prestazione nominale, mentre MuN1, l’inizializzazione comune, passa RP sia sul solo riferimento sia sulla mappa con le coppie, in entrambe le famiglie. Il suo limite è l’errore statico dell’otto virgola ventiquattro per cento, oltre il target del cinque.
-Regia: Indicare la colonna RP rd e la differenza fra picco μ e post-analisi.
+La D–K alterna la sintesi con scaling fissati e l’analisi della struttura incerta. Manteniamo pesi e modello desiderato uguali su A e B e partiamo in entrambi i casi da Hinf1, che è già robustamente stabile. Facciamo sette iterazioni e musyn restituisce il controllore del passo con picco minimo. Su A il picco resta sopra uno e Mu_A conserva un errore statico del quindici per cento. Su B il picco scende sotto uno: Mu_B rispetta i quattro target e passa la prestazione robusta in A e in B.
+Regia: Indicare il picco finale su B, sotto uno, e la colonna RP.
 
 SLIDE 14 — La post-analisi distingue le due rappresentazioni
 Studente: Alessio
@@ -102,10 +102,10 @@ Regia: Confrontare A e B a controllore fissato.
 
 SLIDE 15 — Robustezza pesata e target temporali sono distinti
 Studente: Alessio
-Tempo previsto: 0:44 (92 parole a 125 parole/min)
+Tempo previsto: 0:35 (73 parole a 125 parole/min)
 Testo da pronunciare:
-La tabella affianca il solo assestamento nominale e gli esiti di stabilità e di prestazione robusta su due mappe: solo riferimento, e riferimento con coppia. LQG passa RP sul riferimento in A e B, ma non sulla mappa completa. Hinf2 e PID rispettano la norma sul nominale e perdono stabilità entro l’incertezza ammessa. Mu_B mantiene la stabilità robusta ma fallisce RP. Nessuno dei sette passa RP con le coppie. L’ultima riga è MuN1, dal riesame D–K: è l’unico che passa tutte le verifiche robuste, con il limite di errore statico già visto.
-Regia: Leggere la tabella per colonne e chiudere sull'ultima riga.
+La tabella affianca il solo assestamento nominale e gli esiti di stabilità e di prestazione robusta sul riferimento, con disturbo e rumore nulli. LQGI e Mu_B passano RP in entrambe le famiglie. LQG passa RP in B, mentre in A l’intervallo calcolato comprende uno e l’esito resta inconcludente. Hinf2 e PID rispettano la norma sul nominale ma perdono stabilità entro l’incertezza ammessa. Hinf1 e Mu_A restano stabili ma falliscono già la prestazione nominale.
+Regia: Leggere la tabella per colonne e chiudere su LQGI e Mu_B.
 
 SLIDE 16 — Dieci impianti: la stessa fisica per tutti
 Studente: Valerio
@@ -116,23 +116,23 @@ Regia: Seguire la stessa quintupla da A alla ricostruzione in B.
 
 SLIDE 17 — Tracking e disturbi sugli impianti incerti
 Studente: Valerio
-Tempo previsto: 0:42 (87 parole a 125 parole/min)
+Tempo previsto: 0:42 (88 parole a 125 parole/min)
 Testo da pronunciare:
-Le curve mostrano il primo giunto con un gradino di cinque gradi. Le metriche comprendono anche il secondo giunto. Il grafico mostra poche curve per Hinf2 perché nove campioni su dieci sono instabili. Il PID ne perde due. Nella prova separata applichiamo mezzo newton metro direttamente a un link e misuriamo il rientro intorno all’equilibrio. LQGI rientra anche nel caso stabile peggiore in circa tre secondi e mezzo. I dieci impianti mostrano la dispersione e i controesempi di stabilità. La garanzia riguarda la famiglia dichiarata nell’analisi robusta.
+Le curve mostrano il primo giunto con un gradino di cinque gradi. Le metriche comprendono anche il secondo giunto. Il grafico mostra poche curve per Hinf2 perché nove campioni su dieci sono instabili. Il PID ne perde due. Nella prova separata applichiamo mezzo newton metro direttamente a un link e misuriamo il rientro intorno all’equilibrio. LQGI rientra anche nel caso stabile peggiore in circa due secondi e sei decimi. I dieci impianti mostrano la dispersione e i controesempi di stabilità. La garanzia riguarda la famiglia dichiarata nell’analisi robusta.
 Regia: Collegare il numero di curve ai casi stabili e distinguere tracking e coppia.
 
 SLIDE 18 — Il rumore encoder può dominare il comando
 Studente: Valerio
-Tempo previsto: 0:41 (85 parole a 125 parole/min)
+Tempo previsto: 0:43 (89 parole a 125 parole/min)
 Testo da pronunciare:
-Il rumore encoder entra nella retroazione come un movimento apparente. Manteniamo ogni campione per due millisecondi. In Hinf2 leggiamo circa diciannove newton metro agli istanti campionati, ma fra campioni emergono impulsi molto più grandi. La posizione può apparire regolare perché i drive e la meccanica attenuano i cambiamenti rapidi. Il picco mostra la massima richiesta osservata e l’RMS sintetizza lo sforzo sull’intera prova. MuN1 chiede più comando di LQG. I valori sono richieste del modello senza saturazione. La stabilità interna viene verificata separatamente sui poli.
+Il rumore encoder entra nella retroazione come un movimento apparente. Manteniamo ogni campione per due millisecondi. In Hinf2 leggiamo circa diciannove newton metro agli istanti campionati, ma fra campioni emergono impulsi molto più grandi. La posizione può apparire regolare perché i drive e la meccanica attenuano i cambiamenti rapidi. Il picco mostra la massima richiesta osservata e l’RMS sintetizza lo sforzo sull’intera prova. I due controllori mu chiedono molto più comando di LQG. I valori sono richieste del modello senza saturazione. La stabilità interna viene verificata separatamente sui poli.
 Regia: Indicare il picco intercampione di Hinf2 e ricordare l’assenza di saturazioni.
 
 SLIDE 19 — Massa del secondo link e movimento non lineare
 Studente: Alessio
-Tempo previsto: 0:39 (82 parole a 125 parole/min)
+Tempo previsto: 0:40 (83 parole a 125 parole/min)
 Testo da pronunciare:
-Ripetiamo il movimento non lineare a tre masse del secondo link, mantenendo nominali i drive. Applichiamo sempre cinque gradi al primo giunto. La tabella mostra il residuo a dodici secondi. LQG usa un prefiltro per la massa nominale e lascia circa sei o sette per cento di scarto agli estremi. LQGI accumula l’errore misurato e lo corregge. Nel nominale lineare il suo assestamento supera di poco cinque secondi. La massa entra in inerzia, Coriolis e gravità e resta fissa durante ciascuna prova.
+Ripetiamo il movimento non lineare a tre masse del secondo link, mantenendo nominali i drive. Applichiamo sempre cinque gradi al primo giunto. La tabella mostra il residuo a dodici secondi. LQG usa un prefiltro per la massa nominale e lascia circa sei o sette per cento di scarto agli estremi. LQGI accumula l’errore misurato e lo corregge. Nel nominale lineare si assesta in circa tre secondi e due decimi. La massa entra in inerzia, Coriolis e gravità e resta fissa durante ciascuna prova.
 Regia: Leggere i residui alle tre masse e richiamare il compromesso sull’assestamento.
 
 SLIDE 20 — Regione di attrazione: una sezione empirica
@@ -158,10 +158,10 @@ Regia: Chiarire il ruolo del campione 1 e la lettura dei due secondi di Scope.
 
 SLIDE 23 — Conclusioni e limiti verificati
 Studente: Valerio
-Tempo previsto: 0:43 (90 parole a 125 parole/min)
+Tempo previsto: 0:48 (101 parole a 125 parole/min)
 Testo da pronunciare:
-A lega le variazioni a frequenze, ritardi e massa. B usa due dinamiche additive pesate e mantiene la massa esplicita. LQG unisce i quattro target nominali alla prestazione robusta sul riferimento e a un comando contenuto sotto rumore. Sulla mappa completa nessuno dei sette passa la prestazione robusta; MuN1 la soddisfa su entrambe le mappe, al prezzo di un errore statico oltre il cinque per cento. Chiudiamo con tre limiti: copertura di B verificata per campioni, regione di attrazione osservata per punti e simulazioni senza saturazioni né prove sul robot.
-Regia: Chiudere con l’esito sulla mappa completa e i limiti sperimentali.
+A lega le variazioni a frequenze, ritardi e massa. B usa due dinamiche additive pesate e mantiene la massa esplicita. Con una Q diagonale a numeri tondi LQG e LQGI rispettano i quattro target; LQGI passa anche la prestazione robusta, LQG la passa in B. La D–K a sette iterazioni da Hinf1 dà Mu_B, che rispetta i target e passa RP in A e B, al prezzo di un ordine elevato e di molto comando sotto rumore. Chiudiamo con tre limiti: copertura di B verificata per campioni, regione di attrazione osservata per punti e simulazioni senza saturazioni né prove sul robot.
+Regia: Chiudere con LQGI e Mu_B e con i limiti sperimentali.
 
 APPENDICE — POSSIBILI DOMANDE E RISPOSTE
 Perché m2 non modifica soltanto G?
@@ -183,7 +183,7 @@ Perché NP e target temporali possono discordare?
 NP impone un limite unitario alla norma dal riferimento verso errore e comando pesati. Assestamento, sovraelongazione ed errore statico si controllano sulle risposte ai gradini.
 
 Quale controllore approfondire per un movimento lento e preciso?
-LQGI è un candidato comprensibile per precisione e stabilità robusta, ma deve essere reso più rapido e verificato con limiti di coppia e anti-windup prima di un uso fisico.
+LQGI è un candidato comprensibile per precisione e prestazione robusta, ma deve essere verificato con limiti di coppia e anti-windup prima di un uso fisico.
 
 Le prove RAS certificano una regione?
 No: mostrano convergenza osservata su una sezione e un orizzonte finiti, con massa e drive nominali.

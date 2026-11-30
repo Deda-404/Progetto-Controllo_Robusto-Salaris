@@ -20,9 +20,6 @@
 
 %% 1 - Meccanica assegnata: due sole masse puntiformi
 cartella=fileparts(mfilename('fullpath')); addpath(cartella); p=parametri_sea;
-% banca_validata.mat contiene i controllori di riferimento fissati: qui
-% serve solo il primo (LQG storico) per un confronto sui valori di m2.
-a=load(fullfile(p.dati,'banca_validata.mat'),'banca'); banca=a.banca;
 fisica=struct('m1',p.m1,'m2',p.m2,'l1',p.l1,'l2',p.l2, ...
     'Jm',p.Jm,'Bm',p.Bm,'Ks',p.Ks,'g',p.g); qbar=p.qbar;
 Ks=fisica.Ks; Jm=fisica.Jm; Bm=fisica.Bm; I=eye(2); Z=zeros(2);
@@ -76,18 +73,14 @@ P0=ss(Afull,[Bfull Bdfull],Cfull,zeros(4));  % ingressi [u1 u2 d1 d2], uscite y
 % meccanica*blkdiag(attuatori,I) su tutta la griglia di frequenza.
 erroreNominale=max(abs(freqresp(P0,p.omega)-freqresp(meccanica*blkdiag(attuatori,I),p.omega)),[],'all');
 assert(erroreNominale<p.tolNominale);
-% Confronto limitato di variazioni della massa m2, prima di interpretare il nominale.
-% Per m2 minimo, nominale e massimo si calcolano M11, la norma di Kg e il
-% polo dominante del chiuso con l'LQG storico (polo<0: chiuso stabile).
-righe=zeros(numel(p.masseCandidate),5);
+% Variazione dei termini meccanici con m2, a parita di configurazione.
+righe=zeros(numel(p.masseCandidate),4);
 for j=1:numel(p.masseCandidate)
     fp=fisica; fp.m2=p.masseCandidate(j);
     [Mj,~,~,Kgj]=matrici_sea(qbar,zeros(2,1),fp);
-    Pj=usubs(meccanicaIncerta,'m2',fp.m2)*blkdiag(attuatori,I);
-    [~,cl]=interconnessione_sea(Pj,p,4,banca.controllers(1).K);
-    righe(j,:)=[fp.m2,fp.m2/fisica.m2,Mj(1,1),norm(Kgj,2),max(real(pole(cl)))];
+    righe(j,:)=[fp.m2,fp.m2/fisica.m2,Mj(1,1),norm(Kgj,2)];
 end
-candidati=array2table(righe,'VariableNames',{'Massa2kg','RapportoNominale','M11','NormaKg','PoloLQGFissato'});
+candidati=array2table(righe,'VariableNames',{'Massa2kg','RapportoNominale','M11','NormaKg'});
 writetable(candidati,fullfile(p.risultati,'candidati_massa.csv')); disp(candidati);
 modello=struct('fisica',fisica,'xbar',xbar,'taubar',taubar,'Am',Am,'Btau',Btau, ...
     'Bd',Bd,'Cm',Cm,'meccanica',meccanica,'meccanicaIncerta',meccanicaIncerta, ...

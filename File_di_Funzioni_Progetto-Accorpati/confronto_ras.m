@@ -38,7 +38,7 @@ cartella=fileparts(mfilename('fullpath')); addpath(cartella); p=parametri_sea;
 if ~isfile(fullfile(p.risultati,'incertezze.mat')),run(fullfile(cartella,'incertezze_attuatori.m'));end
 a=load(fullfile(p.risultati,'modello.mat')); modello=a.modello;
 a=load(fullfile(p.risultati,'incertezze.mat')); modelli=a.modelli;
-[nomi,controllori,~,correnti]=controllori_sea(p);
+[nomi,controllori]=controllori_sea(p);
 firma=p.firma;
 
 %% 2 - Dieci realizzazioni comuni, piu nominale: stessa fisica per tutti
@@ -104,8 +104,6 @@ rumore=cell2table(righe,'VariableNames',{'Controllore','PiccoCampioni','RMSCampi
 writetable(rumore,fullfile(p.risultati,'rumore.csv'));
 
 %% 4 - Non lineare sui sette controllori correnti: tracking e disturbo
-nomiTutti=nomi; risposteTutte=risposte;
-nomi=nomi(correnti); controllori=controllori(correnti); risposte=risposte(correnti,:);
 fileRas=fullfile(p.risultati,'ras.mat');
 if p.modalita=="completa"
     righe=cell(2*numel(nomi),6); traiettorie=cell(numel(nomi),2);
@@ -151,7 +149,6 @@ if p.modalita=="completa"
     ras=cell2table(righe,'VariableNames',{'Controllore','DeltaQ1deg','DeltaQ2deg','Esito','TempoFinale','SecondiCalcolo'});
     save(fileRas,'ras','percorsi','punti','nonlineare','traiettorie','nomi','controllori','firma','-v7');
 else
-    if ~isfile(fileRas),fileRas=fullfile(p.dati,'ras.mat');end
     assert(isfile(fileRas),'SEA:Cache','RAS assente: eseguire modalita completa.');
     a=load(fileRas); ras=a.ras; percorsi=a.percorsi; punti=a.punti;
     assert(isfield(a,'firma') && isequal(a.firma,p.firma) && isequal(nomi,a.nomi) && stessi_controllori(controllori,a.controllori,p.omega), ...
@@ -162,7 +159,7 @@ else
     assert(locale.convergenza,'SEA:RASLocale','Verifica locale non convergente.');
 end
 writetable(ras,fullfile(p.risultati,'ras.csv'));
-save(fullfile(p.risultati,'confronto.mat'),'impianti','rumore','risposte','nomi','nomiTutti','risposteTutte','firma','-v7');
+save(fullfile(p.risultati,'confronto.mat'),'impianti','rumore','risposte','nomi','firma','-v7');
 
 %% 6 - Grafici: origine all'equilibrio, traiettorie e classificazioni separate
 if p.figure
