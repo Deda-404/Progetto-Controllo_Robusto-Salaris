@@ -5,14 +5,14 @@ Tutte le modifiche tecniche rilevanti del progetto sono documentate in questo fi
 ## Unreleased
 
 - Revisione definitiva per l'elaborato del 01.12.2026: cartella di consegna autonoma con `supporto/`, `test/`, `simulink/`, `elaborati/`, README operativo, LEGGIMI, manifest SHA-256 e ZIP. LQG e LQGI accorpati; confronto delle cache a tolleranza.
-- Verifica RP sulla mappa completa Tz[r;d] con MuN1 (PASS in A e B) e nuova sezione del Capitolo 9 sulla lettura della D–K. Motivazione quantitativa delle soglie (Capitolo 6) e varianza di stima (Capitolo 7).
+- Motivazione quantitativa delle soglie (Capitolo 6) e varianza di stima (Capitolo 7).
 - SLX degli autori salvati in R2026a con la callback del progetto. Pulizia del repository da 1300 a 208 file tracciati.
 
 - Rivisti i Capitoli 10–13. Esplicitati il protocollo RAS, il significato di picco e RMS sotto rumore e le condizioni dei collaudi Simulink. La tabella finale distingue NS/RS, target nominali e NP/RP sulle mappe di riferimento e riferimento–coppia.
 - Aggiornati elaborati e note orali. Ingranditi i pannelli scelti per tracking e RAS nelle slide e conservata la tabella PowerPoint modificabile. Il parlato stimato con i cambi di slide è di 17:17.
 
-- Verificati i sei passi D–K salvati su A e B, con cinque controllori distinti. MuN1, inizializzazione comune, passa RP sul riferimento in entrambe le famiglie. Le prove nominali separate mostrano un errore statico dell'8,24%.
-- Aggiunte la diagnosi di Mu_A e Mu_B e la tabella di confronto con MuN1. Tolta la colonna Origine dalla Tabella 9.2 e corretta l'etichettatura del grafico in `progetto_mu.m`. Aggiornati relazione, slide e note orali.
+- Verificati i sei passi D–K salvati su A e B, con cinque controllori distinti.
+- Tolta la colonna Origine dalla Tabella 9.2 e corretta l'etichettatura del grafico in `progetto_mu.m`. Aggiornati relazione, slide e note orali.
 
 - Ricalcolate NP e RP sul solo riferimento per i sette controllori nelle due famiglie. Registrata la mappa `Tzr_v1` in risultati distinti dalla campagna storica. Ricalcolati NS e RS sulla chiusura completa, con margini RS identici.
 - Aggiornati relazione, tabelle, slide e discorso. Rimossi sommario iniziale, elenchi di figure e tabelle e appendici dal PDF. Raggruppate nel Capitolo 10 le figure delle prove di coppia e avvicinati gli Scope al testo.
@@ -55,7 +55,7 @@ Tutte le modifiche tecniche rilevanti del progetto sono documentate in questo fi
 
 - Nuova pianta nominata con encoder esogeni, tre H∞ e una μ separati; W1/W2/Mo, fisica e cinque incertezze conservati.
 - Rumore su tre seed/otto scenari, picchi fra campioni e RMS integrato; nuovi robstab/robgain/mussv sui problemi nuovo e precedente.
-- Otto run Simulink abbinati con identità dei coefficienti salvata; nessuna modifica degli originali. MuN1: picco non lineare ridotto 48.21 volte e RMS 9.446 volte, con RS/RP mantenute e offset q1 peggiore. H∞ respinti come soluzioni robuste.
+- Otto run Simulink abbinati con identità dei coefficienti salvata; nessuna modifica degli originali. H∞ respinti come soluzioni robuste.
 - Stessi dieci impianti, RAS completa dei candidati e fallimento numerico Lyapunov μ esplicito; baseline e 197 MAT/SLX preesistenti invariati.
 - Quattro script rieseguiti, 141 regressioni e sette test dedicati PASS. Audit Code Analyzer senza segnalazioni.
 - Relazione 108 pagine, 23 slide, tre nuovi grafici e schemi autentici; audit LaTeX e controllo visivo. Discorso di 2237 parole, 18:47 stimati, appendice di 25 risposte.
@@ -717,7 +717,7 @@ e nessuna garanzia trasferita dal modello A a B. Gate COMPLETE/PASS.
 
 
 ## 2026-11-02 — Controllori e verifiche con carico
-Sono stati ricalcolati LQG, LQGI, Hinf1, Hinf2 e PID sul nominale con mEE=0.2 kg. Sette controllori fissati restano distinti dai sette correnti; ogni K è analizzato senza modificarlo su A e B (28 post-analisi). La prima D-K automatica è conservata nei file avvio_nominale; il tentativo finale usa MuN1 comune come inizializzazione e tre iterazioni su ciascun modello.
+Sono stati ricalcolati LQG, LQGI, Hinf1, Hinf2 e PID sul nominale con mEE=0.2 kg. Sette controllori fissati restano distinti dai sette correnti; ogni K è analizzato senza modificarlo su A e B (28 post-analisi).
 
 Esiti finali: LQG/LQGI RS PASS A/B, NP/RP FAIL; Hinf1 RS A PASS e B FAIL; Hinf2/PID NP PASS ma RS/RP FAIL; Mu_A e Mu_B RS PASS A/B ma NP/RP FAIL. Mu_A ha ordine 294 e offset DC 99.8%; Mu_B ordine 80, offset 21.9% e picco rumoroso 762 N m. Non sono promossi per il solo nome della sintesi. RAS: 86 convergenze, 12 mancate convergenze, 7 allontanamenti osservati, zero timeout/errori su 105 prove. Completate anche 14 prove non lineari nominali e 21 con solo carico variato.
 
