@@ -35,18 +35,17 @@ Nell'ordine $x=[q^T,\dot q^T,\theta^T,\dot\theta^T,x_a^T]^T$,
 con sei stati interni dei drive in $x_a$, la scelta è
 \[
 Q=\operatorname{blkdiag}
-(\FinQPosizione I_2,\FinQVelocita I_2,0_{2\times2},
- \FinQVelocita I_2,0_{6\times6}).
+(100\,I_2,\ I_2,\ 0_{2\times2},\ I_2,\ 0_{6\times6}).
 \]
 I pesi sono numeri tondi scelti a priori, senza scale fisiche né
-termini misti: \FinQPosizione\ sulle posizioni dei link, che sono le
-variabili da regolare, \FinQVelocita\ sulle quattro velocità (link e
+termini misti: 100 sulle posizioni dei link, che sono le
+variabili da regolare, 1 sulle quattro velocità (link e
 rotori), che danno smorzamento, e zero sulle posizioni dei rotori e
 sugli stati dei drive, che agiscono comunque attraverso la dinamica.
 Il costo vale quindi
 \[
-x^TQx=\FinQPosizione\,(q_1^2+q_2^2)
-+\FinQVelocita\,(\dot q_1^2+\dot q_2^2+\dot\theta_1^2+\dot\theta_2^2),
+x^TQx=100\,(q_1^2+q_2^2)
++(\dot q_1^2+\dot q_2^2+\dot\theta_1^2+\dot\theta_2^2),
 \]
 cioè uno scostamento di posizione costa cento volte una velocità
 dello stesso valore numerico. Per il comando
@@ -57,12 +56,10 @@ più rapida.
 La scelta di $Q$ è libera entro le condizioni che garantiscono una
 soluzione stabilizzante unica dell'equazione di Riccati:
 $Q=Q^T\succeq0$, $R=R^T\succ0$, $(A,B)$ stabilizzabile e
-$(Q^{1/2},A)$ rilevabile. Il codice verifica le ultime due con il
-test PBH sui modi a parte reale non negativa, cioè sui due poli
-instabili dovuti alla gravità. Questi modi compaiono nelle posizioni
-dei link, che sono pesate, quindi la rilevabilità è soddisfatta.
-Dopo la sintesi si controllano anche il residuo della Riccati e i
-poli del chiuso. Le intensità $Q_n$ e $R_n$ del filtro di Kalman
+$(Q^{1/2},A)$ rilevabile. I modi instabili sono i due poli dovuti
+alla gravità e compaiono nelle posizioni dei link, che sono pesate:
+la rilevabilità è quindi soddisfatta. Dopo la sintesi si controllano
+il residuo della Riccati e i poli del chiuso. Le intensità $Q_n$ e $R_n$ del filtro di Kalman
 restano distinte dal costo del regolatore. Le prestazioni ottenute
 con questi pesi si verificano a posteriori nelle prove al gradino
 e nell'analisi robusta.
@@ -325,9 +322,9 @@ ha rango 16, per cui i modi integrali all'origine sono controllabili.
 Nel costo aumentato si conservano $Q$ e $R$ del caso LQG e si aggiunge
 la penalizzazione della memoria $\xi^TQ_i\xi$:
 \[
-Q_a=\operatorname{blkdiag}(Q,Q_i),\qquad Q_i=\FinQIntegrale I_2,\qquad R=0.10 I_2.
+Q_a=\operatorname{blkdiag}(Q,Q_i),\qquad Q_i=200I_2,\qquad R=0.10 I_2.
 \]
-Lo stesso peso vale per entrambi i giunti. Penalizzare la memoria
+Lo stesso peso 200 vale per entrambi i giunti. Penalizzare la memoria
 rende costoso lasciare persistere un errore e modifica il compromesso
 tra dinamica e sforzo. La soluzione stabilizzante $P_a$ soddisfa
 \[
@@ -435,8 +432,8 @@ per ciascun indicatore nei due gradini da $5^\circ$.}
 
 \paragraph{Tracking nominale.}
 La Tabella~\ref{tab:cap7-tracking} mostra che LQG soddisfa i quattro
-target. LQGI riduce cross-coupling e picco di comando in queste prove,
-con un assestamento di \FinLQGITs\ s, entro il limite di \FinTsLimit\ s.
+target. Anche LQGI li soddisfa: riduce cross-coupling e picco di comando
+in queste prove e si assesta in \FinLQGITs\ s, entro il limite di \FinTsLimit\ s.
 L'errore DC si calcola all'equilibrio del modello lineare. L'ultimo
 campione a 12 s può ancora includere una parte del transitorio.
 
@@ -457,10 +454,12 @@ entrambi i controllori nelle rappresentazioni A e B. I limiti inferiori
 dei margini RS sono rispettivamente \FinLQGRSA\ e \FinLQGRSB\ per
 LQG, \FinLQGIRSA\ e \FinLQGIRSB\ per LQGI. Le norme pesate
 nominali sul solo riferimento sono \FinLQGNormaR\ per LQG e
-\FinLQGINormaR\ per LQGI. LQG rispetta la norma nominale, ma il limite superiore
-dei margini RP è sotto uno nelle due famiglie
-(\FinLQGIntervalloRPRA\ e \FinLQGIntervalloRPRB).
-LQGI supera la soglia unitaria già sul nominale. I quattro target di tracking si valutano direttamente
+\FinLQGINormaR\ per LQGI: entrambi soddisfano NP. LQGI soddisfa
+anche RP sul riferimento in A e in B (\FinLQGIIntervalloRPRA\ e
+\FinLQGIIntervalloRPRB). Per LQG la RP è soddisfatta in B
+(\FinLQGIntervalloRPRB), mentre in A l'intervallo
+\FinLQGIntervalloRPRA\ contiene la soglia unitaria e l'esito resta
+inconcludente. I quattro target di tracking si valutano direttamente
 sui gradini. La reiezione della coppia si legge nelle prove dedicate.
 
 \paragraph{Limiti fisici.}

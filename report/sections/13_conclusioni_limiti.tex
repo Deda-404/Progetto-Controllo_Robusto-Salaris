@@ -23,25 +23,20 @@ due rappresentazioni a impianto fisico fissato. Le garanzie
 restano legate alla rispettiva famiglia incerta.
 
 \paragraph*{Prestazioni e scelta}
-La pesatura diagonale di LQG dà priorità alle posizioni dei link
-e usa un unico peso per le velocità. Entrambi i regolatori
-rispettano il limite nominale di assestamento. LQGI
-corregge l'offset dovuto a una coppia costante nei casi stabili.
-Hinf2 e PID mostrano come una buona norma nominale possa
-convivere con la perdita di stabilità.
-
-Le due sintesi $\mu$ percorrono sette iterazioni sulle rispettive
-famiglie. Su A e B il controllore selezionato proviene dai passi
-\FinDkPassoA\ e \FinDkPassoB. I limiti superiori interni alla
-sintesi sono \FinDkA\ e \FinDkB. La garanzia sul riferimento si
-legge nella post-analisi, a controllore fisso: Mu\_A ha esiti RP
-\FinMuARPesitoA/\FinMuARPesitoB\ e Mu\_B
-\FinMuBRPesitoA/\FinMuBRPesitoB, in ordine A/B.
-LQG ottiene \FinLQGRPesitoA/\FinLQGRPesitoB\ con lo stesso
-criterio. Nessuno dei controllori soddisfa RP sul riferimento
-con le specifiche adottate. Le simulazioni a pesi fissati
-documentano questo limite della sintesi e il compromesso
-fra tracking, stabilità e sforzo di controllo.
+LQG, con una matrice $Q$ diagonale a numeri tondi, combina
+rapidità, precisione nominale e RS in A e B; RP passa in B ed
+è inconcludente in A. LQGI corregge l'offset dovuto a una
+coppia costante, resta entro il target di assestamento e passa
+RP in entrambe le famiglie. Hinf2 e PID mostrano quanto la
+buona norma nominale possa convivere con la perdita di
+stabilità nei campioni incerti. Le due D--K partono entrambe
+da Hinf1 e usano sette iterazioni. Mu\_A mantiene RS ma
+conserva un errore statico oltre il 5\%. Mu\_B rispetta i
+quattro target e passa RP in A e B con il margine più alto
+della banca, al prezzo di un ordine elevato e di una forte
+risposta al rumore encoder. Il risultato dipende dalla ricerca
+D--K e dalla mappa scelta: la scelta va fatta sulla
+post-analisi, non sul solo picco $\mu$ della ricerca.
 
 \paragraph*{Limiti sperimentali e modellistici}
 Gli intervalli sono ipotesi di progetto, da confrontare con

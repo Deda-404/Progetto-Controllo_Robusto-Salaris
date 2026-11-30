@@ -1,3 +1,9 @@
+# Stato corrente — 30.11.2026, D–K a sette iterazioni e Q semplice
+
+Campagna completa rigenerata in MATLAB R2026a con Q diagonale (100/1/0) e D–K a sette iterazioni da Hinf1. LQG, LQGI, Hinf2 e Mu_B rispettano i quattro target; LQGI e Mu_B passano RP in A e B, LQG passa RP in B ed è inconcludente in A. 20/20 collaudi Simulink, 5/5 test, 8/8 verifiche PASS. Relazione e slide aggiornate sul branch `claude/project-thread-j1dui4`, in revisione.
+
+---
+
 # Stato corrente — 24.11.2026, revisione definitiva per il 01.12.2026
 
 Cartella di consegna autonoma riorganizzata e commentata; repository ripulito (208 file tracciati). Relazione, slide e PowerPoint aggiornati. Gli SLX sono i modelli degli autori salvati in R2026a con la callback del progetto.

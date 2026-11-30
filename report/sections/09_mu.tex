@@ -242,93 +242,127 @@ $H_\infty$ scalata. La verifica finale usa la pianta originale.}
 \label{fig:cap9-dk}
 \end{figure}
 
-Le due sintesi partono dallo stesso controllore iniziale, Hinf1
-del Capitolo~\ref{cap:hinf}: ha gli stessi ingressi $[r;q]$ della
-pianta generalizzata ed è robustamente stabile su A e su B. Il primo
-passo D valuta quindi Hinf1; i sei passi successivi alternano K e D.
-Senza un controllore iniziale \texttt{musyn} parte da una sintesi con
-scaling unitari che, su B, porta a un controllore quasi nullo e a un
-picco di $\mu$ che non scende. A conserva i parametri reali dei drive, mentre B
-concentra gli scostamenti in due blocchi dinamici indipendenti.
-Per entrambe la pianta generalizzata conserva gli ingressi
-$[r;d]$, i pesi $W_e,W_u$ e il modello desiderato $M_o$.
-Il trattamento misto reale/complesso usa 121 frequenze fra
-$10^{-2}$ e $10^4$ rad/s e ordini massimi di fit $[2,1]$.
+Le due sintesi partono dallo stesso controllore iniziale, Hinf1 del
+Capitolo~\ref{cap:hinf}, che ha gli stessi ingressi $[r;q]$ della
+pianta generalizzata ed è robustamente stabile su A e su B.
+\texttt{musyn} esegue sette iterazioni separate su A e B con gli
+stessi $W_e,W_u,M_o$; il passo 1 valuta Hinf1, i sei successivi
+alternano K e D. Le opzioni \texttt{TolPerf} e \texttt{TargetPerf}
+nulle impediscono l'arresto anticipato. La sintesi mantiene gli
+ingressi $[r;d]$ del problema originale. Il calcolo usa il
+trattamento misto reale/complesso, 121 frequenze tra $10^{-2}$ e
+$10^4$ rad/s e ordini di fit $[2,1]$.
 
-Tre iterazioni possono terminare quando gli scaling consentono
-ancora di migliorare il costo. Con sette il picco di $\mu$ continua a
-scendere in entrambe le sintesi e, per B, scende sotto uno. \texttt{MaxIter}
-vale sette e \texttt{TolPerf} e \texttt{TargetPerf} valgono zero.
-Il fit degli scaling introduce un'approssimazione e il picco di
-$\mu$ può aumentare tra due passi. Un maggior numero di iterazioni
-da solo non garantisce RS o RP.
-
-\begin{figure}[htbp]\centering
-\includegraphics[width=.83\linewidth]{figures/definitiva/convergenza_dk.png}
-\caption{Sette iterazioni sulle due piante. Il campo \texttt{PeakMu}
-è il picco del limite superiore di $\mu$ del passo D sulla mappa
-di sintesi. La linea tratteggiata indica la soglia unitaria.}
-\label{fig:cap9-convergenza}
-\end{figure}
+Nella Tabella~\ref{tab:cap9-dk}, il picco $\mu$ è la stima superiore
+del costo di prestazione robusta nel passo D. La $\gamma$ scalata
+misura il costo ottenuto nel problema $H_\infty$ del passo K,
+con gli scaling fissati. L'ordine di $K$ conta gli stati interni
+del controllore.
 
 \input{generated/finale_dk.tex}
 
-\texttt{musyn} restituisce il controllore associato al miglior
-\texttt{CLperf} osservato. Il codice verifica la corrispondenza con
-il minimo dei \texttt{PeakMu} e con il controllore di quel passo.
-Per A il passo scelto è \FinDkPassoA, con \texttt{CLperf} \FinDkA\
-e ordine \FinMuAOrdine. Per B è il passo \FinDkPassoB, con
-\texttt{CLperf} \FinDkB\ e ordine \FinMuBOrdine. La $\gamma$
-scalata in tabella è il costo del K-step con gli scaling fissati.
-Gli ordini dipendono anche dalle dinamiche del fit.
+Il picco scende a ogni iterazione, fino a \FinDkA\ su A e a
+\FinDkB\ su B. Per B il limite superiore scende sotto uno dal passo 6:
+il risultato atteso dalla sintesi è la prestazione robusta sulla
+famiglia B. Per A resta sopra uno. In entrambi i casi
+\texttt{musyn} restituisce il controllore dell'ultimo passo, che ha
+il picco minimo. Mu\_A e Mu\_B hanno rispettivamente
+\FinMuAOrdine\ e \FinMuBOrdine\ stati: ai pesi e al modello
+desiderato si aggiungono le dinamiche introdotte dal fit degli
+scaling. Un'eventuale riduzione d'ordine richiederebbe di verificare
+di nuovo stabilità, prestazione e risposta al rumore.
 
 \section{Post-analisi e confronto A/B}
 
 \subsection{Leggere i margini e gli esiti}
 
-La Tabella~\ref{tab:cap9-robustezza} valuta ogni controllore
-restituito a coefficienti fissati su entrambe le famiglie. A
-incertezza nulla, A e B hanno la stessa pianta, quindi la norma
-nominale del riferimento coincide. Il picco D--K è riferito alla
-mappa di sintesi con riferimento e coppia. Qui la prestazione
-è verificata da $r$ a $z$, con coppia e rumore nulli. La stabilità
-interna è valutata sul chiuso completo.
+La Tabella~\ref{tab:cap9-robustezza} ha due righe per ciascun
+controllore, valutato a coefficienti fissati su A e B. Tutte le
+chiusure nominali sono stabili. Per lo stesso controllore A e B
+hanno la stessa pianta a incertezza nulla, perciò coincidono le
+norme di $T_{zr}$ alla precisione riportata. La provenienza del
+margine è registrata nei risultati MATLAB. Lo zero indica
+che NP esclude RP già sul nominale. Quando la stabilità è persa
+entro il raggio unitario, l'estremo superiore RS limita anche
+il margine RP.
 
 \input{generated/finale_robustezza.tex}
 
-Mu\_B ha norma nominale \FinMuBNormaR\ sul riferimento, RS
-\FinMuBRSesitoA/\FinMuBRSesitoB\ e RP \FinMuBRPesitoA/\FinMuBRPesitoB:
-è l'unico risultato della D--K che soddisfa tutte e quattro le
-verifiche su entrambe le famiglie. Il picco D--K di B sotto uno
-(\FinDkB) è riferito alla mappa di sintesi con riferimento e coppia
-e indica già la RP sulla famiglia B; la post-analisi la conferma a
-controllore fissato anche sulla famiglia A, che non è stata usata nella
-sintesi. Mu\_A ha norma nominale \FinMuANormaR, RS
-\FinMuARSesitoA/\FinMuARSesitoB\ e RP \FinMuARPesitoA/\FinMuARPesitoB:
-il picco della sua D--K resta sopra uno e la prestazione nominale
-manca di poco la soglia. Un intervallo che attraversa la soglia
-unitaria resta inconcludente.
+\paragraph{NP e RS soddisfatte.}
+LQG, LQGI e Mu\_B soddisfano entrambe le verifiche. Mu\_B ha norma
+\FinMuBNormaR\ sul riferimento e margini RP \FinMuBIntervalloRPRA\
+in A e \FinMuBIntervalloRPRB\ in B: soddisfa RP in entrambe le
+famiglie. È coerente con il picco D--K sotto uno su B, e la
+post-analisi la conferma anche su A, che non era stata usata nella
+sintesi. LQGI ha margini RP \FinLQGIIntervalloRPRA\ in A e
+\FinLQGIIntervalloRPRB\ in B e soddisfa anch'esso RP. Per LQG la
+norma scende da \FinLQGNorma\ su $[r;d]$ a \FinLQGNormaR\ sul solo
+riferimento; il margine RP è \FinLQGIntervalloRPRB\ in B (PASS),
+mentre in A l'intervallo \FinLQGIntervalloRPRA\ contiene la soglia
+unitaria e l'esito resta inconcludente.
+
+\paragraph{RS soddisfatta, NP fallita.}
+Hinf1 e Mu\_A restano stabili in A e B. Hinf1 in B ha limite
+inferiore \FinHinfOneRSB, quindi l'estensione certificata oltre la
+famiglia dichiarata è piccola. La norma di $T_{zr}$ supera uno già
+sul nominale per entrambi (\FinMuANormaR\ per Mu\_A) e chiude la
+verifica RP con esito negativo.
+
+\paragraph{NP soddisfatta, RS fallita.}
+Hinf2 e PID superano il test pesato nominale. I limiti superiori RS
+sono sotto uno in B per Hinf2 e in A e B per il PID; per Hinf2 su A
+\texttt{robstab} restituisce un intervallo invertito, quindi
+inconcludente, comunque attorno a $0.05$. La perdita di stabilità
+esclude RP. Il PID ha \FinPIDOrdine\ stati e norma \FinPIDNormaR\
+sul riferimento.
 
 \subsection{Che cosa cambia fra A e B}
 
 In A aumentare la scala allarga quattro intervalli attuativi
 reali. In B aumenta la norma ammessa delle due dinamiche
-additive. La massa è la stessa in entrambi. Il margine quantifica
-l'allargamento della famiglia dichiarata. Poiché le due famiglie
-hanno geometrie diverse, i margini si interpretano rispetto alla
-perturbazione che ciascuna famiglia ammette.
+additive. La massa è la stessa in entrambi. Per questi sette
+controllori il limite inferiore RS è più piccolo in B, ma il
+confronto riguarda due insiemi differenti e ogni garanzia vale
+nella sola famiglia analizzata.
 
-\begin{figure}[htbp]\centering
-\includegraphics[width=.76\linewidth]{figures/definitiva/robustezza.png}
-\caption{Limiti inferiori RS dei sette controllori a coefficienti
-fissati, su A e su B.}
+\begin{figure}[H]\centering
+\includegraphics[width=.96\linewidth]{figures/definitiva/robustezza.png}
+\caption{A sinistra, limiti inferiori RS a controllore fissato.
+A destra, picchi $\mu$ delle due ricerche D--K sulle sette iterazioni.}
 \label{fig:cap9-robustezza}
 \end{figure}
 
-Una barra sopra uno certifica RS. Se la barra è sotto uno,
-serve anche il limite superiore in tabella per poter escludere
-RS. La frequenza critica restituita da \texttt{robstab} è associata
-alla perturbazione destabilizzante individuata. Per esempio, per
-LQG vale \FinLQGFrequenzaA\ rad/s su A e \FinLQGFrequenzaB\
-rad/s su B. Queste frequenze caratterizzano il chiuso incerto.
-Banda e tempi al gradino sono misurati nelle prove dedicate.
+Nel pannello sinistro della Figura~\ref{fig:cap9-robustezza}, una
+barra sopra uno certifica RS. Una barra sotto uno richiede di
+controllare anche l'estremo superiore in tabella per dichiarare
+\texttt{FAIL}. Nel pannello destro il picco $\mu$ scende perché
+cambiano i controllori e gli scaling a ogni iterazione. La linea
+unitaria indica qui l'obiettivo del costo robusto considerato
+durante la ricerca. I due pannelli rispondono quindi a domande
+diverse.
+
+La frequenza critica RS restituita da \texttt{robstab} è quella
+associata alla perdita di stabilità individuata nella ricerca.
+Per esempio, per LQG vale \FinLQGFrequenzaA\ rad/s su A e
+\FinLQGFrequenzaB\ rad/s su B. Cambiando struttura può cambiare
+la perturbazione critica e quindi la sua frequenza. Queste
+frequenze descrivono la criticità del chiuso incerto, mentre la
+banda del controllore e i tempi al gradino richiedono verifiche
+distinte.
+
+\section{Risultati raggiunti}
+
+L'analisi a controllore fissato e le due D--K rispondono alla parte
+della traccia su metodi e confronto. Con sette iterazioni la D--K su
+B porta il picco di $\mu$ sotto uno e Mu\_B soddisfa NP, RS e RP sul
+riferimento in entrambe le famiglie. Anche LQGI soddisfa RP in A e B,
+LQG in B. La garanzia riguarda il riferimento pesato, con coppia e
+rumore nulli: le risposte al rumore encoder e alle coppie di grande
+ampiezza nel modello non lineare si leggono nelle prove del
+Capitolo 11.
+
+L'estensione teorica del Capitolo~\ref{cap:hinf} aggiungerebbe il
+rumore encoder fra gli ingressi esterni della pianta generalizzata,
+valutando sempre l'errore sulla posizione fisica. Questa modifica
+cambierebbe il costo e richiederebbe una nuova sintesi D--K e
+una nuova verifica robusta.

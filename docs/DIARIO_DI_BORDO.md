@@ -3328,3 +3328,13 @@ Responsabile: Alessio
 - 5/5 test `seaFinaleTest` PASS in R2026a. `run_all('rapida')` sul codice precedente FAIL in `progetto_mu` per il controllo di identità della cache (motivo della correzione sopra).
 - Gli SLX del 4 novembre, salvati in R2026b, non si aprono in R2026a. Su indicazione degli autori sono stati ripresi i loro SLX salvati in R2026a, sostituendo solo la callback `InitFcn` con quella del progetto; massa m2 e drive per campione restano assegnati in memoria da `collaudo_simulink`. `LQG_linear_sim` conserva il ramo di varianza (DSP System Toolbox).
 - Aggiornati Capitoli 6, 7, 9, 12, 13 e appendici B, C, D; slide 13, 15, 23, note orali e PowerPoint con tabella modificabile. Stima del parlato 17:03.
+
+## 2026-11-30 — D–K a sette iterazioni e matrice Q semplificata
+
+Richiesta di Valerio: D–K da tre a sette iterazioni, Q molto più semplice e spiegabile, togliere la colonna RP_rd dalle tabelle e il controllore iniziale storico usato nel riesame.
+
+- `progetto_lqg_lqgi.m`: Q = diag(100 sulle posizioni dei link, 1 sulle quattro velocità, 0 su θ e sui drive), R = 0.1 I. Kalman (Qn = 0.01 I, Rn = σy² I) e LQGI (Qi = 200 I, Ri = 0.1 I) restano quelli già approvati, ora scritti nello script.
+- `progetto_mu.m`: entrambe le D–K partono da Hinf1, robustamente stabile su A e B, con `MaxIter` = 7 e `TolPerf` = `TargetPerf` = 0. Rimossi riesame, mappa completa e studio sul riferimento. Tolti `dati/banca_validata.mat` e i risultati che ne dipendevano.
+- Campagna completa `run_all('completa')` in MATLAB R2026a sul PC di Valerio (fase 1: 1256 s, fase 2: 733 s). 20/20 collaudi Simulink, 5/5 test unitari, 8/8 verifiche PASS.
+- Esiti: LQG, LQGI, Hinf2 e Mu_B rispettano i quattro target. LQGI e Mu_B passano RP in A e B. LQG passa RP in B ed è INCONCLUDENTE in A. Picco D–K: 1.569 su A, 0.833 su B (sotto 1 dal passo 6).
+- Aggiornati Capitoli 6, 7, 9–13 e appendici B, C, D, slide 6, 8, 13, 15, 18, 23, testo orale, scaletta e README.

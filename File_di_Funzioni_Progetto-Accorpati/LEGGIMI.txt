@@ -13,7 +13,7 @@ COME SI USA (3 passi)
 ALTRE ESECUZIONI
   runtests('test/seaFinaleTest.m')   5 test unitari del modello
   run_all('completa')                rigenera sintesi, mu-analysis, RAS e
-                                     collaudi Simulink (ore di calcolo)
+                                     collaudi Simulink (circa 35 minuti)
   simulink/*.slx                     si aprono e si avviano con Run: i dati
                                      vengono caricati automaticamente
 
@@ -30,5 +30,4 @@ DOVE SONO LE COSE
   supporto/          funzioni condivise
   simulink/          8 modelli Simulink e funzioni dei blocchi
   test/              test unitari e controlli scientifici
-  dati/              controllori di riferimento e pesi approvati
   MANIFEST_SHA256.json  impronte SHA-256 per verificare l'integrita
