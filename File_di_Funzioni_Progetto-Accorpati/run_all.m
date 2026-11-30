@@ -8,7 +8,7 @@ function run_all(modalita)
 %       H-infinito e D-K, margini robusti, prove non lineari e RAS.
 %   run_all('completa')
 %       Rigenera davvero tutto: sintesi H-infinito/PID, due D-K, mu-analysis
-%       sulle due mappe e sui passi intermedi, prove non lineari, 105 RAS e
+%       sul riferimento in A/B, prove non lineari, 105 RAS e
 %       20 prove Simulink. Richiede molto tempo (ore).
 %
 % Ogni script gira in un Workspace separato: nessuna variabile viene

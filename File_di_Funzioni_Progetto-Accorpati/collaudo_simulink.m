@@ -24,12 +24,11 @@ cartella=fileparts(mfilename('fullpath')); addpath(cartella); p=parametri_sea;
 modelliDir=fullfile(cartella,'simulink'); support=fullfile(modelliDir,'supporto');
 addpath(modelliDir,support);
 assert(license('test','Simulink'),'SEA:Simulink','Simulink non disponibile.');
-a=load(fullfile(p.dati,'banca_validata.mat')); b=a.banca;
+[nomiK,K]=controllori_sea(p);
 a=load(fullfile(p.risultati,'incertezze.mat')); inc=a.modelli;
 a=load(fullfile(p.risultati,'modello.mat')); modello=a.modello;
 l=load(fullfile(p.risultati,'lqg.mat')); li=load(fullfile(p.risultati,'lqgi.mat'));
 fileH=fullfile(p.risultati,'sintesi_hinf.mat');
-if ~isfile(fileH),fileH=fullfile(p.dati,'sintesi_hinf.mat');end
 h=load(fileH);
 assert(isequal(modello.firma,p.firma) && isequal(inc.firma,p.firma) && ...
     isequal(h.sintesi.firma,p.firma),'SEA:Cache','Modello o controllore non coerente.');
@@ -38,10 +37,7 @@ data=struct('A',modello.Afull,'B',modello.Bfull,'C',modello.Cfull,'D',zeros(4,2)
     'Kx',li.lqgi.Kx,'Ki',li.lqgi.Ki,'xbar',modello.xbar,'taubar',modello.taubar);
 [data.Ak1,data.Bk1,data.Ck1,data.Dk1]=ssdata(h.sintesi.K1(:,1:2));
 [data.Ak2,data.Bk2,data.Ck2,data.Dk2]=ssdata(h.sintesi.K2);
-data.Kpid=h.sintesi.Kpid; data.Kmu=b.controllers(6).K;
-fileMu=fullfile(p.risultati,'sintesi_mu.mat');
-if ~isfile(fileMu),fileMu=fullfile(p.dati,'sintesi_mu.mat');end
-a=load(fileMu); assert(isequal(a.firma,p.firma) && a.inizializzazione=="MuN1",'SEA:Cache','Sintesi mu incoerente.'); candidati=a.candidati;
+data.Kpid=h.sintesi.Kpid; data.Kmu=K{nomiK=="Mu_A"};
 fisica=modello.fisica; nomi=fieldnames(fisica);
 elementi=repmat(Simulink.BusElement,numel(nomi),1);
 for j=1:numel(nomi)
@@ -76,10 +72,7 @@ for k=1:numel(files)
     scelte="corrente";
     if startsWith(nome,'mu_'),scelte=["Mu_A","Mu_B"];end
     for scelta=scelte
-        if scelta=="corrente",data.Kmu=candidati{1}.K;
-        elseif scelta=="Mu_A",data.Kmu=candidati{1}.K;
-        else,data.Kmu=candidati{2}.K;
-        end
+        if scelta=="corrente",data.Kmu=K{nomiK=="Mu_A"};else,data.Kmu=K{nomiK==scelta};end
     campioni=[0 1];if inizializza,campioni=0;end
     for campione=campioni
         if campione==0,Ga=modello.attuatori;else,Ga=inc.campioniAtt(:,:,campione);end
