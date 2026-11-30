@@ -91,7 +91,7 @@ def colonne(pdf, n_colonne, pagina):
         parole = [(float(a), float(b), float(c), html.unescape(t)) for a, b, c, t in re.findall(
             r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="[\d.]+">([^<]*)</word>', out.read_text())]
     testa = next(p for p in parole if p[3] == "Controllore")
-    ultima = max(p[1] for p in parole if p[3] == celle_tabella()[-1][0])
+    ultima = max(p[1] for p in parole if p[3] == celle_tabella()[-1][0] and abs(p[0] - testa[0]) < 1)
     y_dati = next(p[1] for p in parole if p[3] == "LQG")
     riga = sorted([p for p in parole if abs(p[1] - y_dati) < 1], key=lambda p: p[0])
     # Poppler puo dividere il separatore decimale in piu parole.

@@ -3338,3 +3338,4 @@ Richiesta di Valerio: D–K da tre a sette iterazioni, Q molto più semplice e s
 - Campagna completa `run_all('completa')` in MATLAB R2026a sul PC di Valerio (fase 1: 1256 s, fase 2: 733 s). 20/20 collaudi Simulink, 5/5 test unitari, 8/8 verifiche PASS.
 - Esiti: LQG, LQGI, Hinf2 e Mu_B rispettano i quattro target. LQGI e Mu_B passano RP in A e B. LQG passa RP in B ed è INCONCLUDENTE in A. Picco D–K: 1.569 su A, 0.833 su B (sotto 1 dal passo 6).
 - Aggiornati Capitoli 6, 7, 9–13 e appendici B, C, D, slide 6, 8, 13, 15, 18, 23, testo orale, scaletta e README.
+- Rigenerate le figure editoriali e del Capitolo 7 da copie ridotte dei MAT del PC (poi rimosse dal branch). Aggiornata e aggiunta in `presentation/ristrutturata/` la presentazione ristrutturata con il discorso: slide 9 e 27 (Q semplice), 10, 13, 15–21, 24, 25 e note del relatore; la slide 18 ora presenta Mu_B. Ricompilati relazione e beamer, rigenerati PowerPoint, manifest e ZIP (85 file).
