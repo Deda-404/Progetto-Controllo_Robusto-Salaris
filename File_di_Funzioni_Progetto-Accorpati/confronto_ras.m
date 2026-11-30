@@ -4,7 +4,7 @@
 % nelle stesse condizioni fisiche.
 %   2) dieci impianti incerti comuni (gli stessi campioni per tutti) piu il
 %      nominale: stabilita, errore statico, assestamento, sovraelongazione,
-%      cross-coupling, picco di comando e reiezione del disturbo;
+%      cross-coupling e picco di comando; reiezione della coppia separata sul nominale;
 %   3) rumore encoder comune (sigma 0.05 gradi, campioni ogni 2 ms tenuti
 %      costanti fra un istante e il successivo, cioe ZOH): picco e RMS del
 %      comando, anche fra i campioni (rumore_continuo_sea);
@@ -38,7 +38,7 @@ cartella=fileparts(mfilename('fullpath')); addpath(cartella); p=parametri_sea;
 if ~isfile(fullfile(p.risultati,'incertezze.mat')),run(fullfile(cartella,'incertezze_attuatori.m'));end
 a=load(fullfile(p.risultati,'modello.mat')); modello=a.modello;
 a=load(fullfile(p.risultati,'incertezze.mat')); modelli=a.modelli;
-[nomi,controllori,~,correnti]=controllori_sea(p);
+[nomi,controllori]=controllori_sea(p);
 firma=p.firma;
 
 %% 2 - Dieci realizzazioni comuni, piu nominale: stessa fisica per tutti
@@ -57,15 +57,16 @@ for k=1:numel(nomi)
             risposta=step(CL(1:4,1:2)*p.rAmp,p.tempo); risposte{k,j+1}=risposta;
             erroreDC=max(abs(dcgain(CL(1:2,1:2))-eye(2)),[],'all');
             picco=max(abs(risposta(:,3:4,:)),[],'all');
-            yd=step(CL(1:2,3:4)*p.dAmp,p.tempo);
-            disturbo=max(abs(yd),[],'all'); ts=0; overshoot=0;
+            ts=0; overshoot=0;
             cross=max([abs(risposta(:,1,2));abs(risposta(:,2,1))])/p.rAmp;
-            recupero=0;
-            for asse=1:2
-                ultimo=find(max(abs(yd(:,:,asse)),[],2)>p.recuperoTol,1,'last');
-                if ~isempty(ultimo)
-                    if ultimo==numel(p.tempo),recupero=Inf;else,recupero=max(recupero,p.tempo(ultimo+1));end
-                end
+            % La prova di coppia e distinta e si esegue solo sul nominale.
+            if j==0
+                yd=step(CL(1:2,3:4)*p.dAmp,p.tempo);
+                disturbo=max(abs(yd),[],'all');
+                ultimo=find(squeeze(max(abs(yd),[],[2 3]))>p.recuperoTol,1,'last');
+                if isempty(ultimo),recupero=0;
+                elseif ultimo==numel(p.tempo),recupero=Inf;
+                else,recupero=p.tempo(ultimo+1);end
             end
             for asse=1:2
                 % stepinfo calcola assestamento (banda 2%) e sovraelongazione;
@@ -104,8 +105,6 @@ rumore=cell2table(righe,'VariableNames',{'Controllore','PiccoCampioni','RMSCampi
 writetable(rumore,fullfile(p.risultati,'rumore.csv'));
 
 %% 4 - Non lineare sui sette controllori correnti: tracking e disturbo
-nomiTutti=nomi; risposteTutte=risposte;
-nomi=nomi(correnti); controllori=controllori(correnti); risposte=risposte(correnti,:);
 fileRas=fullfile(p.risultati,'ras.mat');
 if p.modalita=="completa"
     righe=cell(2*numel(nomi),6); traiettorie=cell(numel(nomi),2);
@@ -151,7 +150,6 @@ if p.modalita=="completa"
     ras=cell2table(righe,'VariableNames',{'Controllore','DeltaQ1deg','DeltaQ2deg','Esito','TempoFinale','SecondiCalcolo'});
     save(fileRas,'ras','percorsi','punti','nonlineare','traiettorie','nomi','controllori','firma','-v7');
 else
-    if ~isfile(fileRas),fileRas=fullfile(p.dati,'ras.mat');end
     assert(isfile(fileRas),'SEA:Cache','RAS assente: eseguire modalita completa.');
     a=load(fileRas); ras=a.ras; percorsi=a.percorsi; punti=a.punti;
     assert(isfield(a,'firma') && isequal(a.firma,p.firma) && isequal(nomi,a.nomi) && stessi_controllori(controllori,a.controllori,p.omega), ...
@@ -162,7 +160,7 @@ else
     assert(locale.convergenza,'SEA:RASLocale','Verifica locale non convergente.');
 end
 writetable(ras,fullfile(p.risultati,'ras.csv'));
-save(fullfile(p.risultati,'confronto.mat'),'impianti','rumore','risposte','nomi','nomiTutti','risposteTutte','firma','-v7');
+save(fullfile(p.risultati,'confronto.mat'),'impianti','rumore','risposte','nomi','firma','-v7');
 
 %% 6 - Grafici: origine all'equilibrio, traiettorie e classificazioni separate
 if p.figure

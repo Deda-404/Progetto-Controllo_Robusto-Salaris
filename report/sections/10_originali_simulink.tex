@@ -81,7 +81,7 @@ Capitolo 11, cioè la prima quintupla di massa e parametri dei drive
 salvata. Assegna $m_2$ alle equazioni che ne dipendono e frequenza e
 ritardo a ciascun drive. L'inizializzazione automatica permette
 anche una prova nominale aprendo il modello e premendo Run.
-Le 20 esecuzioni salvate durano 2 s. Il conteggio comprende
+Le \FinProveSimulink\ esecuzioni salvate durano 2 s. Il conteggio comprende
 Mu\_A e Mu\_B in entrambi i modelli $\mu$.
 Il collaudo verifica tempo finale, valori finiti e disponibilità
 dei segnali registrati. Le metriche di prestazione richiedono
@@ -89,11 +89,9 @@ prove con ingressi, segnali e durate dedicati.
 
 Nella Figura~\ref{fig:scope-servo} i grafici a sinistra mostrano
 le posizioni e il riferimento del primo giunto, a destra i comandi.
-Nelle configurazioni combinate la coppia e il riferimento iniziano
-a 1 s. Resta un solo secondo per osservare il transitorio. Il comando
-si vede già prima del gradino quando il ramo encoder riceve rumore.
-Nei due rami $\mu$ le oscillazioni dei comandi sono evidenti
-anche con posizioni relativamente regolari.
+Nel collaudo il riferimento interviene a 1 s. Coppia esterna e
+rumori sono posti a zero sia per il nominale sia per il campione
+incerto. Gli Scope mostrano il primo secondo del transitorio.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth,height=.63\textheight,keepaspectratio]{figures/editoriale/scope_salvati.png}
@@ -116,7 +114,7 @@ diversi e quantificano proprietà distinte.
 \begin{figure}[htbp]\centering
 \includegraphics[width=.96\linewidth,height=.53\textheight,keepaspectratio]{figures/editoriale/scope_hinf_salvati.png}
 \caption{Scope nominali del modello $H_\infty$ non lineare con
-ingressi combinati. Il pannello inferiore usa una scala simmetrica
+il solo riferimento attivo. Il pannello inferiore usa una scala simmetrica
 logaritmica con tratto lineare vicino a zero.}
 \label{fig:scope-hinf}
 \end{figure}

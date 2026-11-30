@@ -1,6 +1,14 @@
+# Stato corrente — 30.11.2026, D–K a sette passi
+
+Gate MATLAB PASS: 5 test unitari e 8 controlli del progetto. Eseguite 14 post-analisi, 77 chiusure lineari, 14 simulazioni non lineari nominali, 21 prove di massa e 105 prove RAS. D–K A/B con 7 passi, ordini 298/92 e picchi scelti 1.679/6.628. Collaudo Simulink PASS per 18 esecuzioni R2026b e 2 R2025b sulla copia esportata di LQG lineare con DSP. I collegamenti sono coincidenti. Verificati gli avvii autonomi dei modelli sulle stesse versioni.
+
+Stato scientifico PARTIAL. Le due sintesi µ passano RS e falliscono RP sul riferimento. Anche LQG perde RP rispetto a main. LQGI rientra nei 5 s e mantiene l'offset nominale nullo. La PR documenta la regressione e l'esito del confronto a parità di avvio. Manca il collaudo R2026b dello SLX LQG lineare originale con DSP e resta da verificare la durata orale dal vivo.
+
+---
+
 # Stato corrente — 24.11.2026, revisione definitiva per il 01.12.2026
 
-Cartella di consegna autonoma riorganizzata e commentata; repository ripulito (208 file tracciati). MuN1 soddisfa RP anche sulla mappa completa Tz[r;d] in A e B (verifica R2026a); i sette controllori della banca la falliscono. Relazione, slide e PowerPoint aggiornati. Gli SLX sono i modelli degli autori salvati in R2026a con la callback del progetto.
+Cartella di consegna autonoma riorganizzata e commentata; repository ripulito (208 file tracciati). Relazione, slide e PowerPoint aggiornati. Gli SLX sono i modelli degli autori salvati in R2026a con la callback del progetto.
 
 Verifiche R2026a: 5/5 test unitari, verifica RP sulla mappa completa. Da completare: `run_all('rapida')` e collaudi Simulink sul codice riorganizzato da cartella estratta. Pubblicazione della PR in attesa dell'installazione della GitHub App sul repository.
 
@@ -12,13 +20,12 @@ Gate editoriale COMPLETE/PASS. Relazione integrale di 70 pagine con 13 capitoli 
 
 MATLAB R2026b: 5/5 test del percorso corrente. Controllate le norme sulle due mappe in 16 chiusure nominali, le corrispondenze MAT/CSV per robustezza sul riferimento, RAS, non lineare e riesame D–K, e l'identità dei controllori salvati. Esiti robusti confrontati con gli intervalli salvati. Nuove sintesi, ricalcolo integrale dei margini e nuove campagne non lineari e Simulink NOT RUN.
 
-LQG e Hinf2 rispettano i quattro target nominali. LQG e MuN1 passano RP sul riferimento in A e B, con errore statico di MuN1 oltre il 5%. Tutti i sette controllori della banca falliscono RP sulla mappa completa. Copertura globale di B, RAS certificata e verifica hardware restano aperte. Prossimo passo — lettura finale degli autori sulla PR #55.
+LQG e Hinf2 rispettano i quattro target nominali. Tutti i sette controllori della banca falliscono RP sulla mappa completa. Copertura globale di B, RAS certificata e verifica hardware restano aperte. Prossimo passo — lettura finale degli autori sulla PR #55.
 
 ---
 
-# Stato corrente — 16.11.2026, confronto con MuN1
 
-Gate COMPLETE/PASS per il riesame dei controllori salvati. MuN1 è l'unico fra i cinque controllori distinti del riesame D–K a passare RP sul riferimento su A e B. Nel confronto nominale con LQG riduce il picco di comando di tracking, supera il limite di errore statico e mostra picchi più alti sotto coppia e rumore. LQG resta il riferimento per i quattro target nominali. La condizione per nuove D–K sul riferimento rimane insoddisfatta.
+Gate COMPLETE/PASS per il riesame dei controllori salvati. Nel confronto nominale con LQG riduce il picco di comando di tracking, supera il limite di errore statico e mostra picchi più alti sotto coppia e rumore. LQG resta il riferimento per i quattro target nominali. La condizione per nuove D–K sul riferimento rimane insoddisfatta.
 
 Verificati i sei passi su A/B, le diagnosi dei picchi di Mu_A e Mu_B, il protocollo nominale comune, il percorso rapido con il grafico e cinque test MATLAB. Le due nuove sintesi D–K, la ritaratura LQGI e le nuove prove non lineari/Simulink sono NOT RUN.
 
@@ -211,9 +218,9 @@ Quality gate implementazione, collaudi ed elaborati COMPLETE/PASS. Consegna estr
 
 # Stato corrente — 13.10.2026, revisione con rumore
 
-Implementazione, collaudo ed elaborati COMPLETE/PASS; accettazione scientifica PARTIAL. Tre H∞ con rumore esplicito nominalmente stabili ma RS/RP FAIL, nessuna promozione. MuN1 (82 stati) mantiene NS/NP/RS/RP: RS [1.84622,1.88174], RP [1.59634,1.60036]. Picco μ non lineare 108.526→2.25091 N m (48.21 volte), RMS 12.8223→1.35740 (9.446 volte). Rumore encoder isolato: oltre dieci volte in picco/RMS in tutti i tre seed.
+Implementazione, collaudo ed elaborati COMPLETE/PASS; accettazione scientifica PARTIAL. Tre H∞ con rumore esplicito nominalmente stabili ma RS/RP FAIL, nessuna promozione. Picco μ non lineare 108.526→2.25091 N m (48.21 volte), RMS 12.8223→1.35740 (9.446 volte). Rumore encoder isolato: oltre dieci volte in picco/RMS in tutti i tre seed.
 
-Baseline predefinita; MuN1 è una proposta separata. Target temporali ancora parziali, offset q1 8.243% peggiore, reiezione della coppia moderatamente peggiore. Dieci impianti originali: HinfN3 6/10, MuN1 10/10 stabili. RAS MuN1 25/25 convergenze empiriche; gate Lyapunov FAIL. HinfN3 13 convergenze e 12 arresti numerici; solo un livello nominale minimo accreditato.
+Target temporali ancora parziali, offset q1 8.243% peggiore, reiezione della coppia moderatamente peggiore. HinfN3 13 convergenze e 12 arresti numerici; solo un livello nominale minimo accreditato.
 
 R2026b locale: quattro script identici, 141/141 regressioni e 7/7 test dedicati PASS; otto run baseline/candidato sui quattro SLX interessati. Identità del Workspace salvata e controllata; 197 MAT/SLX precedenti e otto hash di provenienza invariati. I run baseline storici restano intatti. Nuove evidenze in results/data/noise_redesign/.
 

@@ -19,6 +19,7 @@ ALTRE ESECUZIONI
 
 SERVONO
   MATLAB con Control System Toolbox, Robust Control Toolbox, Simulink.
+  LQG_linear_sim richiede anche DSP System Toolbox.
   Non servono Python, Git, la repository o variabili gia presenti nel
   Workspace. Se il path personale crea conflitti:
   restoredefaultpath; rehash toolboxcache   (senza savepath)
@@ -30,5 +31,4 @@ DOVE SONO LE COSE
   supporto/          funzioni condivise
   simulink/          8 modelli Simulink e funzioni dei blocchi
   test/              test unitari e controlli scientifici
-  dati/              controllori di riferimento e pesi approvati
   MANIFEST_SHA256.json  impronte SHA-256 per verificare l'integrita

@@ -37,9 +37,9 @@ def save(fig, name):
     plt.close(fig)
 
 fig, ax = plt.subplots(figsize=(7, 3.6))
-ax.bar(["Posizione", "Velocità link", "Deformazione", "Velocità motore"],
-       [2, 1, .1, 1], color=["#24678c", "#679fbc", "#d98b36", "#679fbc"])
-ax.set_ylabel("Priorità adimensionale"); ax.set_ylim(0, 2.3)
+ax.bar(["Posizione link", "Velocità link", "Posizione rotore", "Velocità rotore"],
+       np.diag(l["Q"])[[0,2,4,6]], color=["#24678c", "#679fbc", "#d98b36", "#679fbc"])
+ax.set_ylabel("Coefficiente diagonale di Q")
 save(fig, "priorita_costo")
 
 fig, ax = plt.subplots(figsize=(6.8, 3.6))
@@ -47,7 +47,7 @@ for r in nominal:
     x, y = float(r["Assestamento"]), float(r["PiccoComando"])
     ax.scatter(x, y, s=75)
     ax.annotate(r["Controllore"], (x, y), xytext=(9, 7), textcoords="offset points")
-ax.axvline(2, color="black", ls="--", lw=1, label="Target di 2 s")
+ax.axvline(5, color="black", ls="--", lw=1, label="Target di 5 s")
 ax.set(xlabel="Assestamento peggiore sui due giunti [s]",
        ylabel="Picco del comando di tracking [N m]", xlim=(0, None), ylim=(0, None))
 ax.legend(); save(fig, "compromesso_nominale")

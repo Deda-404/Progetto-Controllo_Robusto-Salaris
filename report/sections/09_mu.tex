@@ -242,248 +242,90 @@ $H_\infty$ scalata. La verifica finale usa la pianta originale.}
 \label{fig:cap9-dk}
 \end{figure}
 
-Dalla stessa inizializzazione MuN1, \texttt{musyn} esegue tre
-iterazioni separate su A e B con gli stessi $W_e,W_u,M_o$.
-La sintesi mantiene gli ingressi $[r;d]$ del problema originale.
-Il calcolo usa il trattamento misto reale/complesso, 121 frequenze
-tra $10^{-2}$ e $10^4$ rad/s e ordini di fit $[2,1]$.
+Le due sintesi partono dall'inizializzazione nominale di
+\texttt{musyn}. A conserva i parametri reali dei drive, mentre B
+concentra gli scostamenti in due blocchi dinamici indipendenti.
+Per entrambe la pianta generalizzata conserva gli ingressi
+$[r;d]$, i pesi $W_e,W_u$ e il modello desiderato $M_o$.
+Il trattamento misto reale/complesso usa 121 frequenze fra
+$10^{-2}$ e $10^4$ rad/s e ordini massimi di fit $[2,1]$.
 
-Nella Tabella~\ref{tab:cap9-dk}, il picco $\mu$ è la stima superiore
-del costo di prestazione robusta nel passo D. La $\gamma$ scalata
-misura il costo ottenuto nel problema $H_\infty$ del passo K,
-con gli scaling fissati. L'ordine di $K$ conta gli stati interni
-del controllore.
+Tre iterazioni possono terminare quando gli scaling consentono
+ancora di migliorare il costo. Sette danno più occasioni al K-step
+con un costo di calcolo contenuto per questo studio. \texttt{MaxIter}
+vale sette e \texttt{TolPerf} e \texttt{TargetPerf} valgono zero.
+Il fit degli scaling introduce un'approssimazione e il picco di
+$\mu$ può aumentare tra due passi. Un maggior numero di iterazioni
+da solo non garantisce RS o RP.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.83\linewidth]{figures/definitiva/convergenza_dk.png}
+\caption{Sette iterazioni sulle due piante. Il campo \texttt{PeakMu}
+è il picco del limite superiore di $\mu$ del passo D sulla mappa
+di sintesi. La linea tratteggiata indica la soglia unitaria.}
+\label{fig:cap9-convergenza}
+\end{figure}
 
 \input{generated/finale_dk.tex}
 
-I picchi scendono da $6.260$ a \FinDkA\ su A e da $3.456$ a
-\FinDkB\ su B. Entrambi i limiti superiori restano sopra uno
-nelle iterazioni eseguite. La discesa descrive la ricerca, mentre
-l'esito RP si legge nella post-analisi. Mu\_A e Mu\_B hanno rispettivamente
-\FinMuAOrdine\ e \FinMuBOrdine\ stati. Ai pesi e al modello
-desiderato si aggiungono le dinamiche introdotte dal fit degli
-scaling. Un'eventuale riduzione d'ordine richiederebbe di verificare
-di nuovo stabilità, prestazione e risposta al rumore.
+\texttt{musyn} restituisce il controllore associato al miglior
+\texttt{CLperf} osservato. Il codice verifica la corrispondenza con
+il minimo dei \texttt{PeakMu} e con il controllore di quel passo.
+Per A il passo scelto è \FinDkPassoA, con \texttt{CLperf} \FinDkA\
+e ordine \FinMuAOrdine. Per B è il passo \FinDkPassoB, con
+\texttt{CLperf} \FinDkB\ e ordine \FinMuBOrdine. La $\gamma$
+scalata in tabella è il costo del K-step con gli scaling fissati.
+Gli ordini dipendono anche dalle dinamiche del fit.
 
 \section{Post-analisi e confronto A/B}
 
 \subsection{Leggere i margini e gli esiti}
 
-La Tabella~\ref{tab:cap9-robustezza} ha due righe per ciascun
-controllore, valutato a coefficienti fissati su A e B. Tutte le
-chiusure nominali sono stabili. Per lo stesso controllore A e B
-hanno la stessa pianta a incertezza nulla, perciò coincidono le
-norme di $T_{zr}$ alla precisione riportata. La provenienza del
-margine è registrata nei risultati MATLAB. Lo zero indica
-che NP esclude RP già sul nominale. Quando la stabilità è persa
-entro il raggio unitario, l'estremo superiore RS limita anche
-il margine RP.
+La Tabella~\ref{tab:cap9-robustezza} valuta ogni controllore
+restituito a coefficienti fissati su entrambe le famiglie. A
+incertezza nulla, A e B hanno la stessa pianta, quindi la norma
+nominale del riferimento coincide. Il picco D--K è riferito alla
+mappa di sintesi con riferimento e coppia. Qui la prestazione
+è verificata da $r$ a $z$, con coppia e rumore nulli. La stabilità
+interna è valutata sul chiuso completo.
 
 \input{generated/finale_robustezza.tex}
 
-\paragraph{NP e RS soddisfatte.}
-LQG e Mu\_B soddisfano entrambe le verifiche. Per LQG la norma scende da
-\FinLQGNorma\ su $[r;d]$ a \FinLQGNormaR\ sul solo riferimento.
-Il calcolo diretto dà margini RP \FinLQGIntervalloRPRA\ in A
-e \FinLQGIntervalloRPRB\ in B. Entrambi i limiti inferiori
-superano uno, con una riserva più piccola in B. Per Mu\_B la norma
-passa da \FinMuBNorma\ a \FinMuBNormaR, ma il calcolo diretto di RP
-dà \FinMuBIntervalloRPRA\ in A e \FinMuBIntervalloRPRB\ in B.
-In entrambi i casi il limite superiore è sotto uno. Mu\_B perde
-quindi il requisito di guadagno, pur mantenendo RS.
-
-Nei due casi critici salvati di Mu\_B il massimo è a frequenza
-zero in A e a circa $1.6\cdot10^{-5}$ rad/s in B. L'errore
-pesato vale circa $1.00$, a fronte di $0.0089$ per il comando
-pesato, e prevale il secondo giunto. Nei casi trovati il risultato
-è quasi interamente dovuto alla massa $m_2$ di circa $0.7825$ kg.
-Variando solo la massa si ritrova il livello unitario, mentre
-mantenendo la massa nominale e le altre perturbazioni critiche
-il guadagno resta circa $0.985$. È una verifica sui casi critici
-trovati, alla frequenza indicata.
-
-\paragraph{RS soddisfatta, NP fallita.}
-LQGI, Hinf1 e Mu\_A restano stabili in A e B. Hinf1 in B
-ha limite inferiore \FinHinfOneRSB, quindi l'estensione
-certificata oltre la famiglia dichiarata è piccola. La norma di
-$T_{zr}$ supera uno già sul nominale per tutti e tre e chiude
-la verifica RP con esito negativo.
-
-\paragraph{NP soddisfatta, RS fallita.}
-Hinf2 e PID superano il test pesato nominale. Per entrambi i
-limiti superiori RS sono sotto uno nei due modelli. La perdita
-di stabilità esclude RP. Il PID ha \FinPIDOrdine\ stati e norma
-\FinPIDNormaR\ sul riferimento.
+Mu\_A ha norma nominale \FinMuANormaR\ sul riferimento.
+Gli esiti RS su A e B sono \FinMuARSesitoA/\FinMuARSesitoB\
+e quelli RP sono \FinMuARPesitoA/\FinMuARPesitoB.
+Per Mu\_B la norma è \FinMuBNormaR, con RS
+\FinMuBRSesitoA/\FinMuBRSesitoB\ e RP
+\FinMuBRPesitoA/\FinMuBRPesitoB. La colonna del margine RP
+indica se l'esito segue già da NP o RS oppure da
+\texttt{robgain}. Nel confronto corrente entrambe le norme
+nominali superano uno. A rimane vicino alla soglia, mentre B
+lascia un errore statico di \FinMuBEss\% nel canale peggiore.
+La stabilità robusta di entrambi certifica che il sistema resta
+stabile entro la rispettiva famiglia, anche quando il tracking
+pesato è insufficiente. Gli intervalli che attraversano la
+soglia unitaria rimangono inconcludenti.
 
 \subsection{Che cosa cambia fra A e B}
 
 In A aumentare la scala allarga quattro intervalli attuativi
 reali. In B aumenta la norma ammessa delle due dinamiche
-additive. La massa è la stessa in entrambi. Per questi sette
-controllori il limite inferiore RS è più piccolo in B, ma il
-confronto riguarda due insiemi differenti e ogni garanzia vale
-nella sola famiglia analizzata.
+additive. La massa è la stessa in entrambi. Il margine quantifica
+l'allargamento della famiglia dichiarata. Poiché le due famiglie
+hanno geometrie diverse, i margini si interpretano rispetto alla
+perturbazione che ciascuna famiglia ammette.
 
-\begin{figure}[H]\centering
-\includegraphics[width=.96\linewidth]{figures/definitiva/robustezza.png}
-\caption{A sinistra, limiti inferiori RS a controllore fissato.
-A destra, picchi $\mu$ delle due ricerche D--K sulle tre iterazioni.}
+\begin{figure}[htbp]\centering
+\includegraphics[width=.76\linewidth]{figures/definitiva/robustezza.png}
+\caption{Limiti inferiori RS dei sette controllori a coefficienti
+fissati, su A e su B.}
 \label{fig:cap9-robustezza}
 \end{figure}
 
-Nel pannello sinistro della Figura~\ref{fig:cap9-robustezza}, una
-barra sopra uno certifica RS. Una barra sotto uno richiede di
-controllare anche l'estremo superiore in tabella per dichiarare
-\texttt{FAIL}. Nel pannello destro il picco $\mu$ scende perché
-cambiano i controllori e gli scaling a ogni iterazione. La linea
-unitaria indica qui l'obiettivo del costo robusto considerato
-durante la ricerca. I due pannelli rispondono quindi a domande
-diverse.
-
-La frequenza critica RS restituita da \texttt{robstab} è quella
-associata alla perdita di stabilità individuata nella ricerca.
-Per esempio, per LQG vale \FinLQGFrequenzaA\ rad/s su A e
-\FinLQGFrequenzaB\ rad/s su B. Cambiando struttura può cambiare
-la perturbazione critica e quindi la sua frequenza. Queste
-frequenze descrivono la criticità del chiuso incerto, mentre la
-banda del controllore e i tempi al gradino richiedono verifiche
-distinte.
-
-\clearpage
-\subsection{Riesame dei candidati D--K}
-
-Per capire cosa cambia lungo la ricerca, rivalutiamo i tre
-candidati di ogni sintesi sulla stessa interconnessione nominale.
-Le righe del passo 1 della Tabella~\ref{tab:cap9-riesame} coincidono
-perché entrambe le sintesi partono da MuN1. La norma comune riguarda riferimento e
-disturbo. L'errore DC è il massimo scarto, elemento per
-elemento, del guadagno statico di tracking rispetto all'identità.
-Il guadagno rumore--comando è la norma della mappa da rumore
-encoder a coppie richieste.
-
-\input{generated/finale_riesame_mu.tex}
-
-Su A il picco della ricerca diminuisce, mentre la norma nominale
-comune sale da $0.6822$ al valore finale \FinMuANorma. Anche
-l'errore DC e il guadagno rumore--comando sono più alti nel
-candidato finale. Per Mu\_A il massimo della norma sul riferimento
-cade a frequenza zero. Nella direzione più amplificata, dominata
-dal secondo riferimento, il contributo dell'errore pesato vale
-circa $1.885$ e quello del comando circa $0.014$. L'errore
-statico arriva al $28\%$ e pesa soprattutto sul secondo giunto.
-La discesa del picco $\mu$ nella sintesi su riferimento e coppia
-non richiede che diminuisca anche l'errore statico nominale.
-
-\subsection{Confronto del controllore iniziale con i finali}
-
-Abbiamo verificato ciascun controllore salvato su A e B a
-coefficienti fissati. Per scegliere un candidato chiediamo
-prima NP, RS e RP sul riferimento in entrambe le famiglie.
-Poi rileggiamo i risultati con le specifiche temporali e le
-prove di coppia e rumore. Le sei righe dei percorsi D--K
-comprendono cinque controllori distinti. MuN1, comune al passo
-1, proviene dalla precedente sintesi con rumore encoder.
-
-\input{generated/finale_riesame_mu_r.tex}
-
-MuN1 soddisfa RP sia in A sia in B, con intervalli di guadagno
-\FinMuNOneRPA\ e \FinMuNOneRPB. I suoi margini RS sono anch'essi
-sopra uno. Il confronto \hbox{a controllore fissato} permette quindi
-di affiancare a LQG una soluzione $\mu$ già disponibile.
-Una nuova sintesi sul solo riferimento avrebbe selezionato
-in $P$ gli ingressi $[r;u]$, tenendo $[z;r;q]$ in uscita.
-Il costo avrebbe avuto due ingressi esterni al posto di quattro.
-La coppia sui link sarebbe rimasta un ingresso fisico per le
-prove successive. Il PASS di MuN1 in entrambe le famiglie ha
-chiuso la ricerca prima di quel nuovo tentativo.
-
-Nelle prove nominali MuN1 si assesta in \FinMuNOneTs\ s,
-con sovraelongazione \FinMuNOneMp\% e cross-coupling
-\FinMuNOneCross\%. Il suo errore DC di \FinMuNOneDC\%
-supera il limite del $5\%$. Il picco di comando nel tracking
-scende da \FinLQGTrackPeak\ a \FinMuNOnePiccoComando\ N m e
-l'RMS da \FinLQGRMSComando\ a \FinMuNOneRMSComando\ N m.
-A coppia applicata, il picco di posizione sale da
-\FinLQGDisturboStudio$^\circ$ a \FinMuNOneDisturbo$^\circ$.
-Nel caso peggiore entrambi restano fuori fascia a 12 s. Il picco sotto rumore sale da
-\FinLQGPeak\ a \FinMuNOneRumore\ N m e l'RMS da
-\FinLQGRms\ a \FinMuNOneRMSRumore\ N m. LQG resta la scelta
-più equilibrata per le specifiche e le prove considerate.
-
-\subsection{Prestazione robusta sulla mappa completa}
-
-Le verifiche precedenti dichiarano la prestazione robusta su
-$T_{zr}$. Per MuN1 restava aperta la stessa domanda sulla mappa
-$T_{z[r;d]}$, quella usata dalla D--K, che aggiunge le coppie di
-disturbo agli ingressi prestazionali con gli stessi pesi. Abbiamo
-quindi ripetuto NS, NP, RS e RP su $T_{z[r;d]}$ per MuN1 e per i
-sette controllori della banca, con le stesse chiamate
-\texttt{robstab} e \texttt{robgain} della
-Tabella~\ref{tab:cap9-robustezza}. La verifica è del 24.11.2026,
-con MATLAB R2026a.
-
-\input{generated/finale_mappa_completa.tex}
-
-MuN1 è l'unico controllore con NP, RS e RP soddisfatte su
-$T_{z[r;d]}$ in entrambe le famiglie. La norma nominale vale
-\FinMuNOneNorma, con picco a $0.3$ rad/s, cioè al polo di $W_e$.
-In quella direzione prevale il disturbo ($\approx0.97$ del peso di
-ingresso contro $\approx0.24$ del riferimento) e il contributo del
-comando pesato è trascurabile ($\approx0.004$). I margini RP sono
-\FinMuNOneRPrdA\ in A e \FinMuNOneRPrdB\ in B: la prestazione
-pesata resta sotto uno anche con semiampiezze di incertezza
-superiori di oltre il $50\%$ a quelle dichiarate.
-
-Gli altri sette non arrivano al calcolo di RP. LQG, LQGI, Hinf1,
-Mu\_A e Mu\_B falliscono già NP sulla mappa completa; Hinf2 e PID
-passano NP ma perdono RS, che limita il margine RP sotto uno.
-Gli esiti NS, NP e RS coincidono con quelli della campagna del
-4 novembre (MATLAB R2026b). Alcuni intervalli numerici di RS
-differiscono, per esempio Hinf2 su A ($[0.044,\,0.048]$ contro
-$[0.148,\,0.149]$) e Mu\_A su A ($[2.66,\,3.45]$ contro
-$[2.18,\,2.23]$), senza cambiare esito. Per incertezze reali il
-limite inferiore è calcolato su una griglia di frequenze e può
-risultare ottimistico, mentre il limite superiore deriva da una
-perturbazione effettivamente trovata. Per questo leggiamo gli esiti
-e non le cifre oltre la seconda.
-
-\paragraph{Cosa dice questo della D--K.}
-Il passo 1 di entrambe le ricerche è MuN1, con picco $\mu$
-$6.260$ su A e $3.456$ su B (Tabella~\ref{tab:cap9-dk}), cioè
-ben sopra uno. La post-analisi dello stesso controllore sulla
-stessa mappa dà invece RP soddisfatta con margine maggiore di
-$1.5$. Il picco del passo D è un limite superiore costruito con
-scaling D/G adattati da fit di ordine basso su blocchi reali e
-dinamici; su questo problema risulta molto conservativo. La
-ricerca ha poi ridotto il proprio limite superiore (fino a
-\FinDkA\ e \FinDkB) con controllori di ordine $242$ e $106$, che
-sulla pianta originale perdono la prestazione nominale
-(norma $1.895$ e $1.087$). Anche i passi 2 hanno norma nominale
-sopra uno ($1.738$ su A e $1.119$ su B). La discesa del picco
-$\mu$ misura quindi il progresso nel problema scalato, non la
-prestazione effettiva: l'esito RP si legge sulla post-analisi del
-controllore sulla pianta originale. Il controllore migliore per
-$T_{z[r;d]}$ è l'inizializzazione, non il risultato finale delle
-iterazioni.
-
-\section{Risultati raggiunti e limite sul costo robusto}
-
-L'analisi a controllore fissato e le due D--K rispondono alla parte
-della traccia su metodi e confronto. Fra i sette controllori
-del confronto principale, LQG soddisfa RP sul riferimento nelle due
-famiglie, ma nessuno soddisfa RP sulla mappa completa. MuN1, fuori
-dalla banca ufficiale, soddisfa RP su entrambe le mappe e in
-entrambe le famiglie. Il suo limite è nominale: l'errore statico
-dell'$8.24\%$ supera il target del $5\%$, pur restando entro il
-$15\%$ ammesso dal peso $W_e$.
-
-La garanzia su $T_{z[r;d]}$ riguarda il riferimento e le coppie
-pesate, con rumore nullo. Le risposte al rumore encoder e le
-coppie di grande ampiezza nel modello non lineare si leggono nelle
-prove del Capitolo 11.
-
-L'estensione teorica del Capitolo~\ref{cap:hinf} aggiungerebbe il
-rumore encoder fra gli ingressi esterni della pianta generalizzata,
-valutando sempre l'errore sulla posizione fisica. Questa modifica
-cambierebbe il costo e richiederebbe una nuova sintesi D--K e
-una nuova verifica robusta.
+Una barra sopra uno certifica RS. Se la barra è sotto uno,
+serve anche il limite superiore in tabella per poter escludere
+RS. La frequenza critica restituita da \texttt{robstab} è associata
+alla perturbazione destabilizzante individuata. Per esempio, per
+LQG vale \FinLQGFrequenzaA\ rad/s su A e \FinLQGFrequenzaB\
+rad/s su B. Queste frequenze caratterizzano il chiuso incerto.
+Banda e tempi al gradino sono misurati nelle prove dedicate.

@@ -23,26 +23,25 @@ due rappresentazioni a impianto fisico fissato. Le garanzie
 restano legate alla rispettiva famiglia incerta.
 
 \paragraph*{Prestazioni e scelta}
-LQG combina rapidità, precisione nominale, RS e RP sul solo
-riferimento in A e B. LQGI corregge l'offset dovuto a una
-coppia costante nei casi stabili, con un tempo di risposta
-oltre il target. Hinf2 e PID mostrano quanto la buona norma
-nominale possa convivere con la perdita di stabilità nei
-campioni incerti. Mu\_A e Mu\_B mantengono RS, con limiti
-nella precisione e nella risposta al rumore.
-Le due D--K sono state limitate a tre passi salvati
-per rappresentazione. Il risultato dipende da quella
-ricerca e dalla mappa scelta. Nessuno dei sette controllori
-della banca passa RP sulla mappa completa riferimento--disturbo.
-MuN1, inizializzazione comune delle due D--K, è l'unico a
-soddisfare RP su entrambe le mappe e in entrambe le famiglie,
-con margini \FinMuNOneRPrdA\ e \FinMuNOneRPrdB\ su
-$T_{z[r;d]}$. Il prezzo è un errore statico dell'$8.24\%$, oltre
-il 5\%, e una maggiore esposizione al rumore e al picco di
-coppia rispetto a LQG nelle prove dedicate. Le iterazioni
-successive hanno ridotto il limite superiore della D--K
-peggiorando la prestazione effettiva: la scelta va fatta sulla
-post-analisi, non sul picco $\mu$ della ricerca.
+La pesatura diagonale di LQG dà priorità alle posizioni dei link
+e usa un unico peso per le velocità. Entrambi i regolatori
+rispettano il limite nominale di assestamento. LQGI
+corregge l'offset dovuto a una coppia costante nei casi stabili.
+Hinf2 e PID mostrano come una buona norma nominale possa
+convivere con la perdita di stabilità.
+
+Le due sintesi $\mu$ percorrono sette iterazioni sulle rispettive
+famiglie. Su A e B il controllore selezionato proviene dai passi
+\FinDkPassoA\ e \FinDkPassoB. I limiti superiori interni alla
+sintesi sono \FinDkA\ e \FinDkB. La garanzia sul riferimento si
+legge nella post-analisi, a controllore fisso: Mu\_A ha esiti RP
+\FinMuARPesitoA/\FinMuARPesitoB\ e Mu\_B
+\FinMuBRPesitoA/\FinMuBRPesitoB, in ordine A/B.
+LQG ottiene \FinLQGRPesitoA/\FinLQGRPesitoB\ con lo stesso
+criterio. Nessuno dei controllori soddisfa RP sul riferimento
+con le specifiche adottate. Le simulazioni a pesi fissati
+documentano questo limite della sintesi e il compromesso
+fra tracking, stabilità e sforzo di controllo.
 
 \paragraph*{Limiti sperimentali e modellistici}
 Gli intervalli sono ipotesi di progetto, da confrontare con

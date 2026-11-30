@@ -33,6 +33,9 @@ corrispondente coppia fisica di frequenza e ritardo, e la
 copertura dell'intero box A resta da dimostrare. Il confronto
 dei margini del Capitolo 9 valuta l'effetto di queste differenze
 sull'intera famiglia dichiarata.
+I dieci campioni danno evidenza empirica, mentre la
+$\mu$-analysis del Capitolo 9 valuta la famiglia lineare dichiarata.
+Un campione instabile basta a escludere la stabilità su A.
 
 \section{Stabilità interna e tracking}
 Prima di misurare il tracking si controllano tutti i poli
@@ -45,13 +48,10 @@ comando usano soltanto i casi stabili.
 \input{generated/finale_impianti.tex}
 
 Hinf2 resta stabile in \FinHinfTwoStable/10 campioni e PID in
-\FinPIDStable/10. Il basso errore DC riportato per Hinf2
-riguarda quindi un solo impianto incerto stabile. LQG, LQGI,
-Hinf1, Mu\_A e Mu\_B sono stabili in tutti e dieci.
-LQGI conserva un errore DC praticamente nullo nei campioni,
-mentre il massimo di LQG sale al 5.41\%. La precisione statica
-dei finali D--K è inferiore in questi casi, pur con tutti i
-campioni stabili.
+\FinPIDStable/10. LQG e LQGI sono stabili rispettivamente in
+\FinLQGStable/10 e \FinLQGIStable/10. Per Mu\_A e Mu\_B
+i conteggi sono \FinMuAStable/10 e \FinMuBStable/10.
+I confronti sui campioni usano coppia esterna e rumore nulli.
 
 La Figura~\ref{fig:dieci-impianti} mostra quanto si allargano
 i transitori al variare della pianta. Le metriche usano prove
@@ -59,10 +59,8 @@ con gradini separati sui due giunti. Si leggono assestamento
 rispetto al valore finale, sovraelongazione rispetto al gradino,
 errore statico rispetto al riferimento e cross-coupling,
 ossia il picco del giunto non comandato diviso per i $5^\circ$
-richiesti al giunto comandato. Mu\_A, per esempio, sposta
-poco il secondo giunto ma manca il riferimento anche nel
-nominale. La Tabella~\ref{tab:quattro-target} riporta il nominale
-separatamente dai dieci campioni.
+richiesti al giunto comandato. La Tabella~\ref{tab:quattro-target}
+riporta il nominale separatamente dai dieci campioni.
 
 \input{generated/finale_temporali.tex}
 
@@ -74,25 +72,12 @@ ridotto per via delle instabilità registrate in tabella.}
 \label{fig:dieci-impianti}
 \end{figure}
 
-\section{Rigetto di coppia sui campioni stabili}
-Con riferimento nullo applichiamo 0.5 N\,m a un link alla volta.
-Il tempo di recupero misura il rientro di entrambi i giunti entro
-$0.5^\circ$ dall'equilibrio per il resto della prova. In tabella,
-$\infty$ indica rientro mancato entro l'orizzonte di 12 s.
+\section{Rigetto di coppia sul nominale}
+In prove separate, con riferimento e rumore nulli, applichiamo
+0.5 N\,m a un link alla volta. Il recupero misura il rientro di
+entrambi i giunti entro $0.5^\circ$ per il resto della prova.
+$\infty$ indica rientro mancato entro 12 s.
 
 \input{generated/finale_disturbo.tex}
 
-Nel peggiore dei dieci casi LQGI rientra in circa 3.56 s,
-mentre LQG manca il rientro già nel nominale. Hinf2
-rientra in meno di un secondo nell'unico campione stabile.
-Il picco di posizione e lo sforzo di comando completano
-la lettura dei tempi di recupero.
-
-\paragraph*{Portata della verifica.}
-Dieci successi sono un riscontro empirico, mentre anche un solo
-campione instabile esclude la garanzia di stabilità su A.
-La $\mu$-analysis valuta la famiglia lineare dichiarata, incluse
-dinamiche di B senza un corrispondente drive fisico della campagna.
-Per valutare insieme variazioni parametriche e rumore encoder
-servirebbe una campagna abbinata.
 \FloatBarrier

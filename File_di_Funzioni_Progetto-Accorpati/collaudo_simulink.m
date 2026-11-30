@@ -11,7 +11,8 @@ function risultati=collaudo_simulink(nomeModello)
 %       superiore).
 %   collaudo_simulink  (senza argomenti, usato da run_all('completa'))
 %       simula ogni modello per 2 s sul nominale e sul primo impianto
-%       campionato, controlla che stati e Scope siano finiti e salva
+%       campionato, con coppia esterna e rumori disattivati. Controlla
+%       che stati e Scope siano finiti e salva
 %       risultati/simulink.csv. E un test di esecuzione: RS/RP e specifiche
 %       sono valutate negli script MATLAB.
 % Gli SLX non vengono mai salvati: le modifiche (massa m2 dei blocchi
@@ -24,12 +25,11 @@ cartella=fileparts(mfilename('fullpath')); addpath(cartella); p=parametri_sea;
 modelliDir=fullfile(cartella,'simulink'); support=fullfile(modelliDir,'supporto');
 addpath(modelliDir,support);
 assert(license('test','Simulink'),'SEA:Simulink','Simulink non disponibile.');
-a=load(fullfile(p.dati,'banca_validata.mat')); b=a.banca;
+[nomiK,K]=controllori_sea(p);
 a=load(fullfile(p.risultati,'incertezze.mat')); inc=a.modelli;
 a=load(fullfile(p.risultati,'modello.mat')); modello=a.modello;
 l=load(fullfile(p.risultati,'lqg.mat')); li=load(fullfile(p.risultati,'lqgi.mat'));
 fileH=fullfile(p.risultati,'sintesi_hinf.mat');
-if ~isfile(fileH),fileH=fullfile(p.dati,'sintesi_hinf.mat');end
 h=load(fileH);
 assert(isequal(modello.firma,p.firma) && isequal(inc.firma,p.firma) && ...
     isequal(h.sintesi.firma,p.firma),'SEA:Cache','Modello o controllore non coerente.');
@@ -38,10 +38,7 @@ data=struct('A',modello.Afull,'B',modello.Bfull,'C',modello.Cfull,'D',zeros(4,2)
     'Kx',li.lqgi.Kx,'Ki',li.lqgi.Ki,'xbar',modello.xbar,'taubar',modello.taubar);
 [data.Ak1,data.Bk1,data.Ck1,data.Dk1]=ssdata(h.sintesi.K1(:,1:2));
 [data.Ak2,data.Bk2,data.Ck2,data.Dk2]=ssdata(h.sintesi.K2);
-data.Kpid=h.sintesi.Kpid; data.Kmu=b.controllers(6).K;
-fileMu=fullfile(p.risultati,'sintesi_mu.mat');
-if ~isfile(fileMu),fileMu=fullfile(p.dati,'sintesi_mu.mat');end
-a=load(fileMu); assert(isequal(a.firma,p.firma) && a.inizializzazione=="MuN1",'SEA:Cache','Sintesi mu incoerente.'); candidati=a.candidati;
+data.Kpid=h.sintesi.Kpid;
 fisica=modello.fisica; nomi=fieldnames(fisica);
 elementi=repmat(Simulink.BusElement,numel(nomi),1);
 for j=1:numel(nomi)
@@ -70,16 +67,18 @@ for k=1:numel(files)
     end
     if ~inizializza && contains(nome,'nonlinear'),assert(aggiornati>0,'SEA:SLX','Parametro meccanico non aggiornato.');end
     scope=find_system(nome,'BlockType','Scope');
+    if ~inizializza
+        coppie=find_system(nome,'RegExp','on','BlockType','Step','Name','^Disturb');
+        rumori=find_system(nome,'BlockType','RandomNumber');
+        assert(~isempty(coppie) && ~isempty(rumori),'SEA:SLX','Ingressi esogeni non identificati.');
+    end
     att=find_system(nome,'LookUnderMasks','all','MaskType','LTI Block');
     if isempty(att),att=find_system(nome,'LookUnderMasks','all','ReferenceBlock','cstblocks_lti/LTI System');end
     att=att(cellfun(@(blocco)strcmp(get_param(blocco,'sys'),'Gact'),att));
     scelte="corrente";
     if startsWith(nome,'mu_'),scelte=["Mu_A","Mu_B"];end
     for scelta=scelte
-        if scelta=="corrente",data.Kmu=candidati{1}.K;
-        elseif scelta=="Mu_A",data.Kmu=candidati{1}.K;
-        else,data.Kmu=candidati{2}.K;
-        end
+        if scelta~="corrente",data.Kmu=K{nomiK==scelta};end
     campioni=[0 1];if inizializza,campioni=0;end
     for campione=campioni
         if campione==0,Ga=modello.attuatori;else,Ga=inc.campioniAtt(:,:,campione);end
@@ -128,6 +127,23 @@ for k=1:numel(files)
             if contains(etichetta,'1'),sistema='Gact1';else,sistema='Gact2';end
             in=in.setBlockParameter(att{j},'sys',sistema);
         end
+        % Stesso gradino di riferimento originale, senza ingressi esogeni.
+        % Le dimensioni dei generatori vettoriali vengono conservate.
+        for j=1:numel(coppie)
+            parametriStep=get_param(coppie{j},'DialogParameters');
+            if isfield(parametriStep,'InitialValue')
+                iniziale='InitialValue'; finale='FinalValue';
+            else
+                iniziale='Before'; finale='After';
+            end
+            in=in.setBlockParameter(coppie{j},iniziale,'[0 0]');
+            in=in.setBlockParameter(coppie{j},finale,'[0 0]');
+        end
+        for j=1:numel(rumori)
+            varianza=get_param(rumori{j},'Variance');
+            in=in.setBlockParameter(rumori{j},'Variance',['0*(' varianza ')']);
+            assert(all(str2num(get_param(rumori{j},'Mean'))==0)); %#ok<ST2NM>
+        end
         % Il logger dello Scope e un override della prova, non una modifica SLX.
         for j=1:numel(scope)
             in=in.setBlockParameter(scope{j},'DataLogging','on');
@@ -153,14 +169,14 @@ for k=1:numel(files)
         assert(isfinite(massimo) && ~isempty(scope),'SEA:Scope','Scope non acquisiti o non finiti.');
         riga=riga+1; risultati{riga}=struct('modello',nome,'campione',campione, ...
             'stato',"PASS",'tempoFinale',fine,'controllore',scelta,'massimoScope',massimo, ...
-            'segnali',{segnali},'overrideInit',true,'attuatori',numel(att),'massa2',massa,'generatoriAggiornati',aggiornati);
+            'segnali',{segnali},'overrideInit',true,'attuatori',numel(att),'massa2',massa,'generatoriAggiornati',aggiornati,'release',string(version('-release')));
         tracce{riga}=struct('scope',acquisizione,'parametri',parametri,'dati',data);
     end
     end
     clear cleanup
 end
 risultati=struct2table([risultati{1:riga}]);
-writetable(risultati(:,[1:6 8:11]),fullfile(p.risultati,'simulink.csv'));
+writetable(risultati(:,[1:6 8:12]),fullfile(p.risultati,'simulink.csv'));
 tracce=tracce(1:riga);
 save(fullfile(p.risultati,'simulink.mat'),'risultati','tracce','-v7');
 end

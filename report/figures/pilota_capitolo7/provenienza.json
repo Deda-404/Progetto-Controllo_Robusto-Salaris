@@ -1,11 +1,11 @@
 {
   "input_sha256": {
-    "lqg.mat": "7dad53f62643c01dcc82a40a4ac79c501228c2264ccce26f69cad1b82bd42160",
-    "lqgi.mat": "479b58e4c7d14620af5b1f5341457dc58f888ab6af6eb503ffcede6940cb0f58",
-    "modello.mat": "4552887a794602d959b8bda2def94cec377c84d9d2158a294782f7d45cc82dec",
-    "confronto.mat": "9ed244731610c4074c7f9c2630b1f85ff3a7e34922f57f9d7deca645006fef71",
-    "kalman.csv": "a9a47e94b2442cdf813ed384e06a0773655e50f191dcbcebaa173a69aaa24910",
-    "dieci_impianti.csv": "84da2f55731854ada3b10b9ac38352dc7523a55e99048dc898eea65587eafa29"
+    "lqg.mat": "992a416dafa59abf8a00e87a6cfc2f3df55cbc72dd5020d724293f5b6b8ac8d2",
+    "lqgi.mat": "eb2d68f872c8a73ee8c8fb85d4af39ac3d7b79e8c4c20c9f141c2e58c64ef348",
+    "modello.mat": "b87a8f02f600f31de586b29e4cef977bbc4e0feefbe2ce1b34e4e21a3b7cc561",
+    "confronto.mat": "64fc1ab569cd4d1a9d0c8645406fe48db7e73d3dfddbe196671e4ca59dc46312",
+    "kalman.csv": "0f4d32fbe624321420249809cabe7d41a4bee0e5cf354c387ceeb557fd545cdb",
+    "dieci_impianti.csv": "c5711a73510c865031d7a4211bf180a23cddee1088c0330236b6e99c24dcce83"
   },
   "operazioni": [
     "lettura dati salvati",
@@ -15,6 +15,6 @@
   ],
   "nuove_sintesi": false,
   "nuove_simulazioni": false,
-  "alpha_regolatore": 6.218530077516474,
+  "alpha_regolatore": 2.2798272493849066,
   "alpha_kalman": 9.318739887136978
 }

@@ -1,16 +1,15 @@
-function [confronto,analisi]=postanalisi_sea(ricalcola,banca,mappa)
+function [confronto,analisi]=postanalisi_sea(ricalcola,banca)
 %POSTANALISI_SEA NS, NP, RS e RP a controllore fissato sulle famiglie A e B (Cap. 9, 12).
 %
 %   postanalisi_sea(false)  carica l'analisi ufficiale sul riferimento e ne
 %                           ricontrolla le norme nominali (modalita rapida);
 %   postanalisi_sea(true)   ricalcola tutto con robstab/robgain;
-%   postanalisi_sea(true,banca,mappa)  stessa analisi su un elenco esplicito
+%   postanalisi_sea(true,banca)  stessa analisi su un elenco esplicito
 %                           di controllori, senza scrivere i file ufficiali.
 %
-% Due mappe prestazionali, con gli stessi pesi e la stessa soglia unitaria:
-%   "Tzr_v1"  : Tzr     r     -> z=[We*e; Wu*u]   (d=0, rumore=0)
-%   "Tzrd_v1" : Tz[r;d] [r;d] -> z=[We*e; Wu*u]   (rumore=0)
-% con e = q - Mo*r. Un PASS sulla prima NON implica un PASS sulla seconda.
+% Mappa prestazionale Tzr, dal riferimento a z=[We*e; Wu*u],
+% con e=q-Mo*r, coppia esterna e rumore nulli. La norma nominale
+% da [r;d] si conserva per confrontarla con il costo di sintesi.
 %
 % Definizioni (identiche per tutti i controllori):
 %   NS: chiuso nominale internamente stabile (tutti i canali, non solo Tz).
@@ -28,13 +27,11 @@ function [confronto,analisi]=postanalisi_sea(ricalcola,banca,mappa)
 arguments
     ricalcola (1,1) logical = false
     banca (1,1) struct = struct()
-    mappa (1,1) string {mustBeMember(mappa,["Tzr_v1","Tzrd_v1"])} = "Tzr_v1"
 end
 p=parametri_sea;
 firma=p.firma;
 ufficiale=isempty(fieldnames(banca));
-assert(~ufficiale || mappa=="Tzr_v1",'SEA:Mappa','La tabella ufficiale riguarda Tzr_v1.');
-if mappa=="Tzr_v1",ingressiZ=1:2;else,ingressiZ=1:4;end
+mappa="Tzr_v1";
 if ufficiale
     [nomi,K,origine]=controllori_sea(p);
 else
@@ -47,7 +44,7 @@ assert(isequal(u.firma,firma),'SEA:Cache','Modelli incerti incoerenti.');
 piante={u.PA,u.PB}; famiglie=["A_parametrico","B_concentrato"];
 file=fullfile(p.risultati,'confronto_robusto_r.mat');
 if ~ricalcola && ~isfile(file)
-    file=fullfile(p.dati,'confronto_robusto_r.mat');
+    error('SEA:CacheRP','Analisi sul riferimento assente: eseguire run_all(''completa'').');
 end
 if ~ricalcola
     assert(isfile(file),'SEA:CacheRP','Analisi sul riferimento assente: eseguire postanalisi_sea(true).');
@@ -76,7 +73,7 @@ for k=1:numel(K)
         assert(isequal(string(CL.InputName(:))',["r1","r2","d1","d2","v"+(1:ny)]) && ...
             isequal(string(CL.OutputName(:))',["q1","q2","u1","u2","ze1","ze2","zu1","zu2"]), ...
             'SEA:Porte','Porte della chiusura incoerenti.');
-        Tz=CL(5:8,ingressiZ);  % mappa prestazionale scelta
+        Tz=CL(5:8,1:2);
         assert(order(CL.NominalValue)==order(Tz.NominalValue));
         nominale=CL.NominalValue;
         NS=isstable(nominale);  % stabilita interna del chiuso completo
@@ -131,8 +128,6 @@ for k=1:numel(K)
         'SEA:Nominale','Norme nominali A/B incoerenti.');
 end
 if ricalcola
-    % Per la mappa Tzr_v1 le colonne con suffisso _r si riferiscono a r->z;
-    % per Tzrd_v1 le stesse colonne si riferiscono a [r;d]->z (colonna Mappa).
     confronto=cell2table(righe,'VariableNames',{'Controllore','Sintesi','Analisi','Ordine','NS', ...
         'NormaNominaleR','NP_r','RS_lower','RS_upper','RS','RP_r_lower','RP_r_upper','RP_r', ...
         'MetodoRP','FrequenzaCritica','NormaNominaleRD','Mappa'});

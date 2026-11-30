@@ -4,11 +4,8 @@
 I quattro target nominali si applicano simultaneamente:
 $T_s\leq \FinTsLimit$ s, sovraelongazione $\leq15\%$,
 errore statico $\leq5\%$ e cross-coupling $\leq25\%$.
-Nella banca originaria li soddisfano LQG e Hinf2.
-LQGI e Mu\_A superano il limite di assestamento. PID e
-Mu\_B rientrano nei \FinTsLimit\ s, con un superamento
-rispettivamente nell'accoppiamento e nell'errore statico.
-Le misure sono nella Tabella~\ref{tab:quattro-target}.
+La Tabella~\ref{tab:quattro-target} riporta le misure e l'esito
+congiunto per ciascun controllore.
 
 NS richiede stabilità interna al nominale. RS la richiede su
 tutta la famiglia incerta scelta, A o B. NP richiede NS e
@@ -23,16 +20,11 @@ canale di misura a parte.
 
 \input{generated/finale_confronto_finale.tex}
 
-La Tabella~\ref{tab:confronto-per-ruolo} affianca gli esiti.
-Tutti i sette controllori sono nominalmente stabili. Per
-la mappa completa Hinf2 e PID passano NP ma perdono RS
-e quindi RP. Negli altri cinque casi è già il nominale a
-escludere RP. LQG passa RP sul solo riferimento in entrambe
-le rappresentazioni. La sua riserva in B è piccola
-(margine \FinLQGIntervalloRPRB). Mu\_B passa NP sul
-riferimento e RS, ma uno scostamento della pianta può
-portare il costo a uno. Il Capitolo 9 riporta gli intervalli
-e i motivi dei singoli esiti.
+La Tabella~\ref{tab:confronto-per-ruolo} affianca i target
+temporali a NS, NP, RS e RP. Hinf2 e PID soddisfano NP e
+perdono RS, che esclude RP. Per i due finali D--K la colonna
+RP si legge insieme alla norma nominale e agli intervalli del
+Capitolo 9.
 
 \section{Quali compromessi mostra ogni controllore}
 \begin{description}
@@ -44,7 +36,8 @@ nelle prove corrispondenti.
 \item[LQGI.] Due stati integrali correggono l'errore persistente
 nei casi stabili. Il vantaggio emerge con la massa variata
 e con la coppia costante, con assestamento nominale di circa
-\FinLQGITs\ s e NP sul riferimento fallita.
+\FinLQGITs\ s. La norma pesata sul riferimento è
+\FinLQGINormaR.
 \item[$H_\infty$ 1-DoF.] La sensibilità mista dà RS su A e B
 e una bassa richiesta di comando sotto encoder rumorosi.
 Sul gradino la sovraelongazione supera il limite e il
@@ -57,64 +50,31 @@ rumore è il maggiore della campagna.
 leggibile. Il tracking nominale ha offset DC nullo, con
 cross-coupling eccessivo. I margini RS e i casi instabili
 indicano la fragilità al variare della pianta.
-\item[Mu\_A e Mu\_B.] I finali D--K danno RS in A e B.
-Mu\_A ha il margine RS più alto della banca in A, ma
-l'errore statico del canale peggiore è circa \FinMuAEss\%.
-Mu\_B riduce l'errore a circa \FinMuBEss\% e passa NP
-sul riferimento, con RP sul riferimento fallita.
-Gli ordini \FinMuAOrdine\ e \FinMuBOrdine\ e i picchi
-encoder \FinMuAPeak\ e \FinMuBPeak\ N\,m pesano sulla
-possibilità di realizzazione.
+\item[Mu\_A e Mu\_B.] Le due sintesi danno ordini
+\FinMuAOrdine\ e \FinMuBOrdine\ e norme nominali di tracking
+\FinMuANormaR\ e \FinMuBNormaR. I picchi di comando sotto rumore
+sono \FinMuAPeak\ e \FinMuBPeak\ N\,m. Gli esiti RS e RP
+riportano il risultato su ciascuna famiglia a controllore fissato.
 \end{description}
-
-\section{MuN1 nel riesame D--K}
-MuN1 è il controllore iniziale comune dei due percorsi D--K.
-Il riesame lo valuta separatamente dai sette. Passa NS e RS
-e soddisfa NP e RP sul riferimento in A e B
-(Tabella~\ref{tab:cap9-riesame-r}). La norma sul
-riferimento è \FinMuNOneNormaR, con margine RP
-\FinMuNOneRPA\ in A e \FinMuNOneRPB\ in B.
-Sulla mappa completa $T_{z[r;d]}$ la norma nominale è
-\FinMuNOneNorma\ e i margini RP sono \FinMuNOneRPrdA\ in A
-e \FinMuNOneRPrdB\ in B (Tabella~\ref{tab:cap9-mappa-completa}):
-è l'unico controllore verificato con RP su entrambe le mappe.
-
-Nelle prove lineari nominali MuN1 si assesta in
-\FinMuNOneTs\ s e limita il picco di comando di
-tracking a \FinMuNOnePiccoComando\ N\,m, rispetto
-a \FinLQGTrackPeak\ N\,m di LQG. L'errore statico
-di \FinMuNOneDC\% supera il 5\%. Sotto coppia espone
-il braccio a un picco di \FinMuNOneDisturbo$^\circ$,
-contro \FinLQGDisturboStudio$^\circ$ di LQG, e
-entrambi mancano il rientro entro 12 s nel caso peggiore.
-Nel rumore comune il suo picco e RMS sono
-\FinMuNOneRumore\ e \FinMuNOneRMSRumore\ N\,m,
-contro \FinLQGPeak\ e \FinLQGRms\ N\,m. Sono prove
-separate dalla campagna non lineare e dai dieci impianti.
 
 \section{Scelta rispetto all'obiettivo}
 A permette di ricondurre un modo critico a un parametro
 come $m_2$ o il ritardo. B concentra i drive in
 perturbazioni dinamiche e rende diretto il confronto
-con l'inviluppo in frequenza, al prezzo di ammettere
-dinamiche più libere. Per LQG e i finali D--K i limiti
-inferiori RS sono più piccoli in B, mentre per MuN1
-risultano vicini e il limite inferiore in B è leggermente
-superiore. Il margine dipende dal controllore e
-dall'insieme ammesso, oltre che dalla mappa prestazionale
-quando si valuta RP.
+con l'inviluppo in frequenza, ammettendo dinamiche più libere.
+I margini sono riferiti alla famiglia effettivamente analizzata.
 
-LQG è la scelta per soddisfare i quattro target nominali
-insieme a RS, RP sul riferimento e basso comando
-nella prova encoder. Per un compito dominato da
-precisione sotto carico costante, LQGI documenta il
-vantaggio dell'integratore con un transitorio più lento.
-MuN1 è la scelta quando conta la garanzia robusta che include
-le coppie di disturbo e uno sforzo contenuto durante il tracking,
-con il limite sulla precisione statica.
-I casi di perdita di stabilità e le richieste teoriche
-di coppia elevate restano ostacoli per la scelta
-operativa. L'inclusione del rumore nella sintesi e la
-verifica con saturazioni richiederebbero un nuovo
-confronto sugli stessi ingressi e impianti.
+LQG ha assestamento \FinLQGTs\ s e picco di comando sotto
+rumore \FinLQGPeak\ N\,m. Gli esiti RP sul riferimento
+sono \FinLQGRPesitoA\ in A e \FinLQGRPesitoB\ in B.
+Quando la priorità è annullare l'errore persistente sotto
+carico costante, le prove con LQGI mostrano il contributo
+dell'integratore e il relativo tempo di risposta.
+Per i controllori con perdita di stabilità o richieste elevate
+di coppia, l'impiego operativo richiederebbe ulteriori verifiche
+dell'attuatore e dei sensori.
+Le prove temporali del Capitolo 11 misurano tracking e accoppiamento.
+Reiezione della coppia e comando sotto rumore sono valutati sul
+nominale. Includere il rumore nella sintesi, come nel Capitolo~\ref{cap:hinf},
+richiederebbe un nuovo costo e una nuova verifica robusta.
 \FloatBarrier

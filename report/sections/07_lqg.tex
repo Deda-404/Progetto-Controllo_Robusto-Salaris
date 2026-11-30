@@ -25,83 +25,33 @@ dell'errore di posizione.
 
 \section{Pesi del regolatore LQR}
 
-\subsection{Costo e scale fisiche}
+\subsection{Costo e scelta dei pesi}
 
-Per stabilizzare l'equilibrio, LQR determina la legge $u=-Kx$ minimizzando
+Sul nominale il regolatore usa $u=-Kx$ e minimizza
 \[
-J=\int_0^\infty \left(x^TQx+u^TRu\right)\,dt.
+J=\int_0^\infty (x^TQx+u^TRu)\,dt,\qquad R=0.10I_2 .
 \]
-$Q$ pesa gli scostamenti delle grandezze di stato. Rafforzare il peso sulle
-posizioni rende più costoso allontanarsi dall'equilibrio. $R$ pesa le coppie
-di comando. Rafforzare questo peso rende più costoso usare il comando.
-
-Per confrontare radianti, radianti al secondo e deformazioni elastiche
-dividiamo ogni grandezza per una scala nelle sue unità. Per esempio,
-uno spostamento di $5^\circ$ vale uno dopo la divisione per la scala di
-posizione. I pesi relativi stabiliscono poi quanta importanza assegnare
-a questi scostamenti adimensionali.
-
-Usiamo $q_s=5\pi/180$ rad, pari all'ampiezza del riferimento.
-Per link e rotori adottiamo la stessa scala di velocità,
-$\dot\theta_s=\dot q_s=(12\,\mathrm{s}^{-1})q_s\simeq 1.047$ rad/s.
-Il fattore 12 è la scala di banda adottata per il costo LQR.
-Dalla relazione elastica $\delta=\tau/k$, con la coppia di prova di
-$0.5$ N m e la rigidezza della molla più cedevole di $40$ N m/rad,
-ricaviamo $\delta_s=0.0125$ rad, circa $0.716^\circ$.
-È una deformazione di riferimento per il costo. Un limite fisico
-richiederebbe dati sulla molla.
-
-\subsection{Deformazione elastica e matrice Q}
-
-Scriviamo lo stato come
-$x=[q^T,\dot q^T,\theta^T,\dot\theta^T,x_a^T]^T$,
-dove $x_a$ contiene i sei stati dei drive. Nel costo vogliamo pesare
-posizioni e velocità dei link, deformazioni delle molle e velocità dei
-rotori. Se link e rotore si spostano dello stesso angolo, la deformazione
-resta costante. Per questo usiamo $\theta-q$ nel posto che occuperebbe
-la posizione del rotore. La trasformazione è
+Nell'ordine $x=[q^T,\dot q^T,\theta^T,\dot\theta^T,x_a^T]^T$,
+con sei stati interni dei drive in $x_a$, la scelta è
 \[
-Fx=\begin{bmatrix}q\\\dot q\\\theta-q\\\dot\theta\end{bmatrix},
-\qquad
-F=\begin{bmatrix}
-I_2&0&0&0&0\\0&I_2&0&0&0\\-I_2&0&I_2&0&0\\0&0&0&I_2&0
-\end{bmatrix}.
+Q=\operatorname{blkdiag}
+(\FinQPosizione I_2,\FinQVelocita I_2,0_{2\times2},
+ \FinQVelocita I_2,0_{6\times6}).
 \]
-Dividiamo per le scale tramite $S_x$ e assegniamo le priorità con $W_q$,
-\[
-S_x=\operatorname{diag}(q_sI_2,\dot q_sI_2,\delta_sI_2,\dot\theta_sI_2),
-\qquad
-W_q=\operatorname{diag}(w_qI_2,w_vI_2,w_\delta I_2,w_vI_2).
-\]
-Il costo sulle grandezze normalizzate $\tilde z=S_x^{-1}Fx$ è
-$\tilde z^TW_q\tilde z=x^TQx$. Si ottiene così
-\[
-Q=F^TS_x^{-T}W_qS_x^{-1}F.
-\]
-Poiché $(\theta_i-q_i)^2=\theta_i^2+q_i^2-2\theta_iq_i$,
-la penalizzazione elastica genera elementi $Q_{q_i,\theta_i}
-=Q_{\theta_i,q_i}=-640$. Il contributo completo è un quadrato
-con peso positivo.
-Il blocco di $Q$ relativo ai drive è nullo. I sei stati restano nella
-dinamica usata per calcolare il feedback.
+La posizione dei link ha il peso maggiore perché è la variabile
+da regolare. Le velocità dei link e dei motori hanno lo stesso peso
+minore per contenere il moto. Le posizioni dei rotori e gli stati
+dei drive contribuiscono alla legge di controllo attraverso la
+dinamica accoppiata. I coefficienti sono espressi nelle coordinate del
+modello, in radianti e radianti al secondo. Sono fissati a priori con
+pochi valori arrotondati e verificati nelle simulazioni.
 
-\subsection{Scelta dei pesi}
-
-Nel percorso corrente la sintesi riprende i pesi della banca validata.
-Si usano $w_q=2$, $w_v=1$ e $w_\delta=0.1$: a parità di scostamento
-normalizzato, la posizione dei link pesa di più delle velocità, e anche
-la deformazione contribuisce al costo. Per il comando si usa
-$R=r_u I_2$ con $r_u=0.10$, così $u^TRu=0.10(u_1^2+u_2^2)$.
-È un costo applicato alle coppie richieste. L'eventuale saturazione
-dipende invece dai limiti dell'attuatore.
-
-Nel lavoro preliminare la griglia di 36 combinazioni variava le priorità
-a scale fisse, considerando anche penalizzazioni del comando più basse
-($r_u=0.01$ e $0.05$). Sul nominale di questa relazione si sintetizza
-direttamente con i pesi fissati. Le prestazioni discusse nel seguito
-riguardano i candidati LQG e LQGI così ottenuti. L'accoppiamento del
-sistema richiede di leggere le risposte dei due giunti per giudicare il
-compromesso tra precisione, rapidità e sforzo.
+$Q$ è simmetrica semidefinita positiva e $R$ è definita positiva.
+Il test PBH verifica la stabilizzabilità di $(A,B)$ e la
+rilevabilità di $(Q^{1/2},A)$ sui modi a parte reale non negativa.
+I residui delle equazioni di Riccati e i poli del chiuso sono
+controllati dopo entrambe le sintesi. Le intensità $Q_n$ e $R_n$
+del modello di rumore restano distinte dal costo del regolatore.
 
 \subsection{Riccati, guadagno e prefiltro}
 
@@ -361,9 +311,9 @@ ha rango 16, per cui i modi integrali all'origine sono controllabili.
 Nel costo aumentato si conservano $Q$ e $R$ del caso LQG e si aggiunge
 la penalizzazione della memoria $\xi^TQ_i\xi$:
 \[
-Q_a=\operatorname{blkdiag}(Q,Q_i),\qquad Q_i=200I_2,\qquad R=0.10 I_2.
+Q_a=\operatorname{blkdiag}(Q,Q_i),\qquad Q_i=\FinQIntegrale I_2,\qquad R=0.10 I_2.
 \]
-Lo stesso peso 200 vale per entrambi i giunti. Penalizzare la memoria
+Lo stesso peso vale per entrambi i giunti. Penalizzare la memoria
 rende costoso lasciare persistere un errore e modifica il compromesso
 tra dinamica e sforzo. La soluzione stabilizzante $P_a$ soddisfa
 \[
@@ -472,7 +422,7 @@ per ciascun indicatore nei due gradini da $5^\circ$.}
 \paragraph{Tracking nominale.}
 La Tabella~\ref{tab:cap7-tracking} mostra che LQG soddisfa i quattro
 target. LQGI riduce cross-coupling e picco di comando in queste prove,
-ma richiede \FinLQGITs\ s per assestarsi e supera il limite di \FinTsLimit\ s.
+con un assestamento di \FinLQGITs\ s, entro il limite di \FinTsLimit\ s.
 L'errore DC si calcola all'equilibrio del modello lineare. L'ultimo
 campione a 12 s può ancora includere una parte del transitorio.
 
@@ -493,9 +443,10 @@ entrambi i controllori nelle rappresentazioni A e B. I limiti inferiori
 dei margini RS sono rispettivamente \FinLQGRSA\ e \FinLQGRSB\ per
 LQG, \FinLQGIRSA\ e \FinLQGIRSB\ per LQGI. Le norme pesate
 nominali sul solo riferimento sono \FinLQGNormaR\ per LQG e
-\FinLQGINormaR\ per LQGI. LQG soddisfa NP e RP sul riferimento
-in entrambe le famiglie. LQGI supera la soglia unitaria già sul
-nominale. I quattro target di tracking si valutano direttamente
+\FinLQGINormaR\ per LQGI. LQG rispetta la norma nominale, ma il limite superiore
+dei margini RP è sotto uno nelle due famiglie
+(\FinLQGIntervalloRPRA\ e \FinLQGIntervalloRPRB).
+LQGI supera la soglia unitaria già sul nominale. I quattro target di tracking si valutano direttamente
 sui gradini. La reiezione della coppia si legge nelle prove dedicate.
 
 \paragraph{Limiti fisici.}
