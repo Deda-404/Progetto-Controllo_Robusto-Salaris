@@ -56,7 +56,7 @@ def tabella_phantom():
 def celle_tabella():
     """Testo delle celle in Unicode semplice per PowerPoint."""
     sostituzioni = [(r"$T_s$", "Tₛ"), (r"$\mathrm{NP}_r$", "NPᵣ"), (r"$\mathrm{RP}_r$", "RPᵣ"),
-                    (r"$\mathrm{RP}_{rd}$", "RP rd"), (r"Norma $r$", "Norma r"), (r"\_", "_")]
+                    (r"Norma $r$", "Norma r"), (r"\_", "_")]
     righe = []
     for riga in (PRES / "generated/finale_slide_esiti.tex").read_text(encoding="utf-8").splitlines():
         if "&" not in riga:
@@ -91,12 +91,17 @@ def colonne(pdf, n_colonne, pagina):
         parole = [(float(a), float(b), float(c), html.unescape(t)) for a, b, c, t in re.findall(
             r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="[\d.]+">([^<]*)</word>', out.read_text())]
     testa = next(p for p in parole if p[3] == "Controllore")
-    ultima = min(p[1] for p in parole if p[3] == "MuN1")
+    ultima = max(p[1] for p in parole if p[3] == celle_tabella()[-1][0])
     y_dati = next(p[1] for p in parole if p[3] == "LQG")
     riga = sorted([p for p in parole if abs(p[1] - y_dati) < 1], key=lambda p: p[0])
-    assert len(riga) == n_colonne, riga
-    destre = [p[2] for p in riga]
-    estensioni = [[p[0], p[2]] for p in riga]
+    # Poppler puo dividere il separatore decimale in piu parole.
+    # Le spaziature maggiori identificano i confini fra celle.
+    assert len(riga) >= n_colonne, riga
+    spazi = [destra[0] - sinistra[2] for sinistra, destra in zip(riga, riga[1:])]
+    tagli = sorted(sorted(range(len(spazi)), key=spazi.__getitem__, reverse=True)[:n_colonne - 1])
+    indici = [0, *[j + 1 for j in tagli], len(riga)]
+    estensioni = [[riga[a][0], riga[b - 1][2]] for a, b in zip(indici, indici[1:])]
+    destre = [estensione[1] for estensione in estensioni]
     for x0, y, x1, _ in parole:
         if not testa[1] - 1 <= y <= ultima + 1:
             continue

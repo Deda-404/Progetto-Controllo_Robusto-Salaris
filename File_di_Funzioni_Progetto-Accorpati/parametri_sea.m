@@ -70,15 +70,8 @@ p.rasUTol=.05;         % [N m] comando residuo ammesso a convergenza
 p.sogliaPosizione=4*pi; p.sogliaVelocita=1000; % [rad], [rad/s] divergenza osservata
 
 %% Opzioni di sintesi
-p.dkIterazioni=7;  % numero massimo di iterazioni D-K (musyn)
+p.dkIterazioni=7;  % numero di iterazioni D-K (musyn)
 p.dkFit=[2 1];     % ordini di fit delle scalature D e G
-% Pesi del costo LQR, scelti a priori come numeri tondi:
-% 100 sulle posizioni dei link (variabile da regolare), 1 sulle quattro
-% velocita (link e motori), 0 sul resto; R=0.1*I; 200 sull'integrale (LQGI).
-p.pesoPosizione=100; p.pesoVelocita=1;
-p.pesoIntegrale=200; p.pesoComando=.1;
-% Intensita continue per il modello di Kalman e tolleranza del solutore H-inf.
-p.sigmaProcesso=.1; p.hinfRelTol=1e-4;
 p.pidAvvii=2;      % avvii casuali di hinfstruct
 p.tolNominale=1e-8; p.marginePeso=1.02; p.eccessoPesoMax=1.6; % peso di incertezza B
 
@@ -115,13 +108,12 @@ p.recuperoTol=deg2rad(.5); % Diagnostica, non soglia di robustezza.
 % Posizione storica della soglia Ts nella firma v3. Il valore riservato
 % conserva il formato delle cache validate. p.Ts si applica solo agli esiti.
 slotTsFirmaV3=2;
-p.firma=[4 p.m1 p.m2 p.rm2 p.l1 p.l2 p.g diag(p.Jm)' diag(p.Bm)' diag(p.Ks)' ...
+p.firma=[3 p.m1 p.m2 p.rm2 p.l1 p.l2 p.g diag(p.Jm)' diag(p.Bm)' diag(p.Ks)' ...
     p.wn p.zeta p.ritardo p.rwn p.rritardo ...
     p.omegaW1 p.As p.Ms p.ku p.omegaU p.alpha p.omegaM p.seed ...
     p.campioni p.dkIterazioni p.dkFit p.pidAvvii slotTsFirmaV3 p.Mp p.ess p.cross ...
     p.rAmp p.dAmp p.sigmaY p.tempo(end) p.rasTempo(end) p.rasRaggi ...
-    p.rasPosTol p.rasVelTol p.rasUTol p.timeout p.pesoPosizione p.pesoVelocita ...
-    p.pesoIntegrale p.pesoComando p.sigmaProcesso p.hinfRelTol];
+    p.rasPosTol p.rasVelTol p.rasUTol p.timeout];
 assert(license('test','Control_Toolbox'),'SEA:Toolbox','Manca Control System Toolbox.');
 assert(license('test','Robust_Toolbox'),'SEA:Toolbox','Manca Robust Control Toolbox.');
 end

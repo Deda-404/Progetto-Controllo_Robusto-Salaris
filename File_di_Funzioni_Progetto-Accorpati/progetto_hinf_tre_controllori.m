@@ -49,7 +49,7 @@ P2=interconnessione_sea(modello.P0,p,2);
 %% 3 - Sintesi (completa) oppure caricamento dei controllori salvati (rapida)
 if p.modalita=="completa"
     statoRng=rng; rng(p.seed,'twister');
-    opt=hinfsynOptions('RelTol',p.hinfRelTol);
+    opt=hinfsynOptions('RelTol',1e-4);
     % mixsyn(G,W1,W2,W3): sintesi mixed sensitivity diretta, restituisce
     % il controllore sull'errore e il gamma ottenuto.
     [KeMix,~,gammaMix]=mixsyn(G,W1,W2,[],opt);

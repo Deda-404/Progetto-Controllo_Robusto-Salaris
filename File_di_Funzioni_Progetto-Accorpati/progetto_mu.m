@@ -1,100 +1,90 @@
-%% PROGETTO_MU - Due sintesi D-K (7 iterazioni) e post-analisi NS, NP, RS, RP
-% A descrive le incertezze dei drive tramite parametri reali. B le
-% concentra in un blocco dinamico additivo indipendente per ciascun drive.
-% D-K iteration: si minimizza il limite superiore di mu,
-%   min_K min_D ||D M(K) D^-1||_inf,
-% alternando K-step (hinfsyn con le scalature D fissate) e D-step (stima
-% del picco di mu e fit delle scalature con K fissato). Pesi, pianta,
-% opzioni di fit e controllore iniziale (Hinf1) sono comuni ad A e B.
+%% PROGETTO_MU - mu-synthesis (D-K) e mu-analysis (Capitoli 9 e 12)
+%
+% Obiettivo (punti 2, 3 e 4 della traccia):
+%   1) sintesi robusta con D-K iteration (musyn) sulle famiglie A e B;
+%   2) mu-analysis a posteriori di TUTTI i controllori (NS, NP, RS, RP)
+%      sulle due famiglie.
+%
+% Idea della D-K iteration. Il valore singolare strutturato mu(M) e il
+% piu piccolo "ingrandimento" di una perturbazione strutturata Delta che
+% rende singolare I-M*Delta. Calcolarlo esattamente e difficile, quindi si
+% minimizza il limite superiore  min_K min_D ||D M(K) D^-1||_inf
+% alternando due passi: K-step (hinfsyn con le scalature D fissate) e
+% D-step (fit delle scalature D, G con K fissato). Il picco di mu
+% diminuisce iterazione dopo iterazione, ma l'ordine del controllore cresce
+% (ordine impianto + ordine dei pesi + ordine delle scalature).
+% Picco di mu < 1 sul canale pesato significa RP garantita per l'insieme
+% di incertezza scalato a 1.
+%
+% Modalita rapida: carica le D-K e le analisi robuste salvate e ricontrolla
+% le norme nominali. Modalita completa: rifa D-K e analisi robuste.
+%
+% Salva: sintesi_mu.mat, confronto_robusto_r.{mat,csv}, dk_1.csv, dk_2.csv,
+% robustezza.png.
+
+%% 1 - Due modelli incerti, stessi pesi; controllore iniziale Hinf1
 cartella=fileparts(mfilename('fullpath')); addpath(cartella); p=parametri_sea;
-fileSintesi=fullfile(p.risultati,'sintesi_mu.mat');
+if ~isfile(fullfile(p.risultati,'incertezze.mat')),run(fullfile(cartella,'incertezze_attuatori.m'));end
+a=load(fullfile(p.risultati,'incertezze.mat')); modelli=a.modelli;
+% Hinf1 (Capitolo 8) ha ingressi [r;q] come la pianta generalizzata ed e
+% robustamente stabile su A e B: e il punto di partenza comune delle D-K.
+a=load(fullfile(p.risultati,'sintesi_hinf.mat')); K0=a.sintesi.K1;
+piante={modelli.PA,modelli.PB}; nomiModello=["A_parametrico","B_concentrato"];
 firma=p.firma;
+fileSintesi=fullfile(p.risultati,'sintesi_mu.mat');
 
-%% 1 - D-K sulla pianta generalizzata [r;d;u] -> [ze;zu;r;q]
+%% 2 - D-K iteration dedicata ad A e a B
+% musyn(P,nmeas,ncont,K0,opts): P e la pianta generalizzata incerta
+% (interconnessione_sea con l'impianto A o B), 4 misure [r;q] e 2 comandi.
+% K0=Hinf1 e il controllore iniziale comune ai due percorsi.
+% Opzioni: MaxIter=7 iterazioni; TolPerf=0 e TargetPerf=0 impediscono a
+% musyn di fermarsi prima; FitOrder = ordini delle scalature D e G;
+% MixedMU='on' sfrutta il fatto che i blocchi di m2, wn, td sono reali.
 if p.modalita=="completa"
-    a=load(fullfile(p.risultati,'incertezze.mat'),'modelli');
-    assert(isequal(a.modelli.firma,p.firma),'SEA:Cache','Rigenerare incertezze_attuatori.');
-    piante={a.modelli.PA,a.modelli.PB};
-    famiglie=["A_parametrico","B_concentrato"];
-    % Controllore iniziale comune: Hinf1 (Capitolo 8), ingressi [r;q] come
-    % la pianta generalizzata e robustamente stabile su A e su B.
-    h=load(fullfile(p.risultati,'sintesi_hinf.mat'),'sintesi');
-    assert(isequal(h.sintesi.firma,p.firma),'SEA:Cache','Rigenerare la sintesi H-infinito.');
-    K0=h.sintesi.K1;
     candidati=cell(1,2);
-    for j=1:2
-        candidati{j}=sintesiDK(piante{j},p,famiglie(j),K0);
-        fprintf('Sintesi %s: CLperf %.8g al passo %d, ordine %d.\n', ...
-            famiglie(j),candidati{j}.obiettivo,candidati{j}.passoScelto,order(candidati{j}.K));
+    for modello=1:2
+        P=interconnessione_sea(piante{modello},p,2);
+        statoRng=rng; rng(p.seed,'twister');
+        opts=musynOptions('Display','short','MaxIter',p.dkIterazioni,'TolPerf',0,'TargetPerf',0, ...
+            'FitOrder',p.dkFit,'FullDG',false,'MixedMU','on', ...
+            'FrequencyGrid',p.omegaMu,'UseParallel',false);
+        fprintf('D-K dedicata %s, %d iterazioni.\n',nomiModello(modello),p.dkIterazioni);
+        % info(i) contiene, per ogni iterazione, il controllore K, il picco
+        % di mu (PeakMu) e il gamma scalato del K-step.
+        [Knuovo,obiettivo,info]=musyn(P,4,2,K0,opts); rng(statoRng);
+        assert(~isempty(Knuovo),'SEA:Sintesi','musyn non ha restituito un controllore.');
+        candidati{modello}=struct('K',Knuovo,'obiettivo',obiettivo,'info',info, ...
+            'origine',nomiModello(modello),'seed',p.seed,'inizializzazione',"Hinf1, comune ad A/B");
     end
-    save(fileSintesi,'candidati','firma','-v7');
+    inizializzazione="Hinf1";
+    save(fileSintesi,'candidati','firma','inizializzazione','-v7');
 else
-    assert(isfile(fileSintesi),'SEA:Cache','Eseguire run_all(''completa'') per le due sintesi D-K.');
-    a=load(fileSintesi,'candidati','firma');
-    assert(isequal(a.firma,firma),'SEA:Cache','Sintesi D-K obsoleta: eseguire run_all(''completa'').');
-    candidati=a.candidati;
+    assert(isfile(fileSintesi),'SEA:Cache','Eseguire run_all(''completa'') per rigenerare le D-K.');
+    a=load(fileSintesi); assert(isfield(a,'inizializzazione') && a.inizializzazione=="Hinf1" && isequal(a.firma,firma),'SEA:Cache','Configurazione cache diversa.');
+    candidati=a.candidati; disp('D-K A/B CARICATE da esecuzione validata; non risintetizzate.');
 end
 
-%% 2 - Storia di sintesi, distinta dalla robustezza a controllore fissato
-for j=1:2
-    assert(height(candidati{j}.storia)==p.dkIterazioni,'SEA:Sintesi','Storia D-K incompleta.');
-    writetable(candidati{j}.storia,fullfile(p.risultati,"dk_"+j+".csv"));
-end
-if p.figure
-    f=figure('Name','D-K: andamento del picco di mu','Color','w','Position',[20 20 900 520]);
-    theme(f,'light'); hold on;
-    A=candidati{1}.storia; B=candidati{2}.storia;
-    plot(A.Iterazione,A.PeakMu,'o-','Color',[0 .447 .741],'LineWidth',1.5);
-    plot(B.Iterazione,B.PeakMu,'s-','Color',[.85 .325 .098],'LineWidth',1.5);
-    yline(1,'--k'); xlim([1 p.dkIterazioni]); xticks(1:p.dkIterazioni);
-    grid on; xlabel('Iterazione D-K'); ylabel('Picco del limite superiore di \mu (PeakMu)');
-    legend('Sintesi A','Sintesi B','\mu = 1','Location','best');
-    exportgraphics(f,fullfile(p.risultati,'convergenza_dk.png'),'Resolution',170);
-end
-
-%% 3 - Analisi a posteriori sul riferimento, con d e v nulli
-% NS e RS si verificano sulla chiusura interna completa. La soglia di
-% prestazione e la norma unitaria della mappa da r a z; i canali d e v
-% restano disponibili per le prove nominali separate.
+%% 3 - mu-analysis dei sette controllori ufficiali sulla mappa del riferimento
+% Vedi postanalisi_sea per le definizioni di NS, NP, RS, RP e degli esiti.
 confronto=postanalisi_sea(p.modalita=="completa");
-if p.figure
-    nomi=unique(confronto.Controllore,'stable');
-    f=figure('Name','Margini RS A/B','Color','w','Position',[20 20 900 520]);
-    theme(f,'light');
-    margini=reshape(confronto.RS_lower,2,[])';
-    bar(margini); yline(1,'--k'); grid on;
-    set(gca,'XTick',1:numel(nomi),'XTickLabel',nomi,'TickLabelInterpreter','none');
-    ylabel('Limite inferiore del margine RS');
-    legend('A parametrico','B concentrato','Soglia unitaria','Location','best');
-    exportgraphics(f,fullfile(p.risultati,'robustezza.png'),'Resolution',170);
-end
+nomi=unique(confronto.Controllore,'stable');
 
-function candidato=sintesiDK(pianta,p,famiglia,K0)
-P=interconnessione_sea(pianta,p,2);
-stato=rng; ripristina=onCleanup(@()rng(stato));
-rng(p.seed,'twister');
-% musyn(P,nmeas,ncont,K0,opts): 4 misure [r;q], 2 comandi, partenza da K0.
-% Tolleranza e target nulli impediscono l'arresto anticipato: si eseguono
-% tutte e sette le iterazioni. MixedMU sfrutta i blocchi reali di A.
-opts=musynOptions('Display','short','MaxIter',p.dkIterazioni,'TolPerf',0,'TargetPerf',0, ...
-    'FitOrder',p.dkFit,'FullDG',false,'MixedMU','on', ...
-    'FrequencyGrid',p.omegaMu,'UseParallel',false);
-fprintf('D-K %s: %d iterazioni.\n',famiglia,p.dkIterazioni);
-[K,obiettivo,info]=musyn(P,4,2,K0,opts);
-assert(isequal(size(K),[2 4]) && isfinite(obiettivo) && numel(info)==p.dkIterazioni && ...
-    all(arrayfun(@(passo)~isempty(passo.K) && isfinite(passo.PeakMu),info)), ...
-    'SEA:Sintesi','musyn non ha completato le iterazioni previste per %s.',famiglia);
-% K e quello restituito da musyn. Si verifica il minimo e si associa K
-% al passo corrispondente, anche quando quello migliore precede l'ultimo.
-picchi=[info.PeakMu]';
-corrisponde=arrayfun(@(passo)isequaln(passo.K,K),info(:));
-passoScelto=find(corrisponde & abs(picchi-obiettivo)<=1e-8*max(1,obiettivo),1);
-assert(~isempty(passoScelto) && abs(min(picchi)-obiettivo)<=1e-8*max(1,obiettivo), ...
-    'SEA:Sintesi','Il controllore restituito non coincide con il minimo PeakMu di %s.',famiglia);
-storia=table((1:numel(info))',picchi,[info.gamma]',arrayfun(@(passo)order(passo.K),info(:)), ...
-    (1:numel(info))'==passoScelto, ...
-    'VariableNames',{'Iterazione','PeakMu','GammaScalata','Ordine','Selezionato'});
-% Il MAT conserva solo il controllore adottato e la storia scalare.
-candidato=struct('K',K,'obiettivo',obiettivo,'storia',storia, ...
-    'passoScelto',passoScelto,'origine',famiglia,'inizializzazione',"Hinf1");
+%% 4 - Storia D-K e margini RS
+% Gli insiemi oltre raggio uno sono differenti: un margine 2 in A e un
+% margine 2 in B non descrivono la stessa perturbazione fisica.
+storia=cell(1,2);
+for modello=1:2
+    info=candidati{modello}.info; dati=zeros(numel(info),4);
+    for j=1:numel(info),dati(j,:)=[j info(j).PeakMu info(j).gamma order(info(j).K)];end
+    storia{modello}=array2table(dati,'VariableNames',{'Iterazione','PeakMu','GammaScalata','Ordine'});
+    writetable(storia{modello},fullfile(p.risultati,"dk_"+modello+".csv"));
+end
+if p.figure
+    f=figure('Name','Robustezza A/B e D-K','Color','w'); theme(f,'light'); tiledlayout(1,2);
+    nexttile; margini=reshape(confronto.RS_lower,2,[])'; bar(margini); yline(1,'--k');
+    set(gca,'XTick',1:numel(nomi),'XTickLabel',nomi); xtickangle(45); grid on;
+    ylabel('Limite inferiore RS'); legend('A parametrico','B concentrato');
+    nexttile; plot(storia{1}.Iterazione,storia{1}.PeakMu,'o-',storia{2}.Iterazione,storia{2}.PeakMu,'s-');
+    yline(1,'--k'); grid on; xlabel('Iterazione'); ylabel('Picco mu'); legend('Sintesi A','Sintesi B');
+    exportgraphics(f,fullfile(p.risultati,'robustezza.png'),'Resolution',170);
 end

@@ -15,7 +15,7 @@ $M^{-1}$ nelle accelerazioni dei link e non attraverso $J_m^{-1}$.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{File:} \path{modello_sea.m}.
-\lstinputlisting[firstline=35,lastline=60]{../File_di_Funzioni_Progetto-Accorpati/modello_sea.m}
+\lstinputlisting[firstline=33,lastline=58]{../File_di_Funzioni_Progetto-Accorpati/modello_sea.m}
 \end{minipage}\par\medskip
 
 La struttura a blocchi rende leggibile l'ordine $[q;\dot q;\theta;\dot\theta]$.
@@ -31,7 +31,7 @@ una porta distinta e non attraversa la cascata.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{File:} \path{modello_sea.m}.
-\lstinputlisting[firstline=68,lastline=82]{../File_di_Funzioni_Progetto-Accorpati/modello_sea.m}
+\lstinputlisting[firstline=66,lastline=80]{../File_di_Funzioni_Progetto-Accorpati/modello_sea.m}
 \end{minipage}\par\medskip
 
 Il controllo dell'interconnessione confronta il modello assemblato con
@@ -54,20 +54,19 @@ e dei fit; la perturbazione di ogni drive fisico viene ricostruita e
 verificata, non soltanto confrontata in modulo su una griglia.
 
 \section{LQR, filtro di Kalman e controllore LQG}
-$Q$ nasce dalle scale delle grandezze meccaniche e include i termini
-misti della deformazione. Kalman usa gli ingressi di processo e le quattro
-misure. Le due Riccati risolvono domande diverse: costo di regolazione e
+$Q$ è diagonale e dà priorità alle posizioni dei link. Il filtro di
+Kalman usa gli ingressi di processo e le quattro misure. Le due Riccati risolvono domande diverse: costo di regolazione e
 covarianza dell'errore. Il prefiltro nominale viene calcolato soltanto
 dopo avere stabilizzato il modello.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{File:} \path{progetto_lqg_lqgi.m}.
-\lstinputlisting[firstline=35,lastline=41]{../File_di_Funzioni_Progetto-Accorpati/progetto_lqg_lqgi.m}
+\lstinputlisting[firstline=26,lastline=33]{../File_di_Funzioni_Progetto-Accorpati/progetto_lqg_lqgi.m}
 \end{minipage}\par\medskip
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{File:} \path{progetto_lqg_lqgi.m}.
-\lstinputlisting[firstline=51,lastline=63]{../File_di_Funzioni_Progetto-Accorpati/progetto_lqg_lqgi.m}
+\lstinputlisting[firstline=42,lastline=56]{../File_di_Funzioni_Progetto-Accorpati/progetto_lqg_lqgi.m}
 \end{minipage}\par\medskip
 
 Il disturbo ignoto è incluso nel modello stocastico del filtro, mentre
@@ -82,12 +81,12 @@ quello misurato, quindi comprende anche il rumore encoder.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{File:} \path{progetto_lqg_lqgi.m}.
-\lstinputlisting[firstline=105,lastline=109]{../File_di_Funzioni_Progetto-Accorpati/progetto_lqg_lqgi.m}
+\lstinputlisting[firstline=95,lastline=101]{../File_di_Funzioni_Progetto-Accorpati/progetto_lqg_lqgi.m}
 \end{minipage}\par\medskip
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{File:} \path{progetto_lqg_lqgi.m}.
-\lstinputlisting[firstline=116,lastline=119]{../File_di_Funzioni_Progetto-Accorpati/progetto_lqg_lqgi.m}
+\lstinputlisting[firstline=108,lastline=111]{../File_di_Funzioni_Progetto-Accorpati/progetto_lqg_lqgi.m}
 \end{minipage}\par\medskip
 
 Il termine $-BK_i$ nell'osservatore usa il comando effettivo prodotto
@@ -102,12 +101,12 @@ confrontare \texttt{mixsyn} e \texttt{hinfsyn} sul medesimo problema.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{File:} \path{progetto_hinf_tre_controllori.m}.
-\lstinputlisting[firstline=32,lastline=33]{../File_di_Funzioni_Progetto-Accorpati/progetto_hinf_tre_controllori.m}
+\lstinputlisting[firstline=31,lastline=32]{../File_di_Funzioni_Progetto-Accorpati/progetto_hinf_tre_controllori.m}
 \end{minipage}\par\medskip
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{File:} \path{progetto_hinf_tre_controllori.m}.
-\lstinputlisting[firstline=42,lastline=46]{../File_di_Funzioni_Progetto-Accorpati/progetto_hinf_tre_controllori.m}
+\lstinputlisting[firstline=41,lastline=45]{../File_di_Funzioni_Progetto-Accorpati/progetto_hinf_tre_controllori.m}
 \end{minipage}\par\medskip
 
 L'accordo delle norme verifica la formulazione, mentre il confronto
@@ -121,12 +120,12 @@ una sola memoria: le partizioni $K_r,K_y$ condividono questi stati.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{File:} \path{progetto_hinf_tre_controllori.m}.
-\lstinputlisting[firstline=48,lastline=48]{../File_di_Funzioni_Progetto-Accorpati/progetto_hinf_tre_controllori.m}
+\lstinputlisting[firstline=47,lastline=47]{../File_di_Funzioni_Progetto-Accorpati/progetto_hinf_tre_controllori.m}
 \end{minipage}\par\medskip
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{File:} \path{progetto_hinf_tre_controllori.m}.
-\lstinputlisting[firstline=61,lastline=61]{../File_di_Funzioni_Progetto-Accorpati/progetto_hinf_tre_controllori.m}
+\lstinputlisting[firstline=60,lastline=60]{../File_di_Funzioni_Progetto-Accorpati/progetto_hinf_tre_controllori.m}
 \end{minipage}\par\medskip
 
 Le ultime quattro uscite della pianta sono quelle accessibili a $K$,
@@ -141,7 +140,7 @@ convenzione comune $[r_1;r_2;q_1;q_2]$.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{File:} \path{progetto_hinf_tre_controllori.m}.
-\lstinputlisting[firstline=72,lastline=77]{../File_di_Funzioni_Progetto-Accorpati/progetto_hinf_tre_controllori.m}
+\lstinputlisting[firstline=71,lastline=76]{../File_di_Funzioni_Progetto-Accorpati/progetto_hinf_tre_controllori.m}
 \end{minipage}\par\medskip
 
 Il numero degli avvii casuali è due, oltre all'avvio iniziale.
@@ -151,11 +150,11 @@ la stabilità vengono ricontrollate sulla realizzazione risultante.
 \section{Pianta incerta, analisi e sintesi robusta correnti}
 La stessa interconnessione riceve A oppure B senza estrarne soltanto
 le matrici nominali: altrimenti le incertezze sparirebbero prima della
-sintesi. Entrambe le D--K usano il punto iniziale comune e tre iterazioni.
+sintesi. Entrambe le D--K usano l'avvio nominale e sette iterazioni.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{File:} \path{progetto_mu.m}.
-\lstinputlisting[firstline=50,lastline=56]{../File_di_Funzioni_Progetto-Accorpati/progetto_mu.m}
+\lstinputlisting[firstline=68,lastline=75]{../File_di_Funzioni_Progetto-Accorpati/progetto_mu.m}
 \end{minipage}\par\medskip
 
 La post-analisi tiene fisso $K$ e studia entrambe le famiglie. Il
@@ -165,7 +164,7 @@ e interpretare le risposte.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{File:} \path{supporto/postanalisi_sea.m}.
-\lstinputlisting[firstline=97,lastline=108]{../File_di_Funzioni_Progetto-Accorpati/supporto/postanalisi_sea.m}
+\lstinputlisting[firstline=96,lastline=107]{../File_di_Funzioni_Progetto-Accorpati/supporto/postanalisi_sea.m}
 \end{minipage}\par\medskip
 
 Quando NP fallisce, RP è già esclusa dal nominale. Quando RS fallisce,
@@ -195,7 +194,7 @@ che arrivano effettivamente al controllore.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{File:} \path{confronto_ras.m}.
-\lstinputlisting[firstline=92,lastline=93]{../File_di_Funzioni_Progetto-Accorpati/confronto_ras.m}
+\lstinputlisting[firstline=93,lastline=94]{../File_di_Funzioni_Progetto-Accorpati/confronto_ras.m}
 \end{minipage}\par\medskip
 
 Per $\dot x=Ax+Bv_k$ a ingresso costante vale

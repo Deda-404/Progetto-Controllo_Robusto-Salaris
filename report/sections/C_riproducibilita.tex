@@ -2,8 +2,8 @@
 \section{Struttura della consegna}
 La cartella \texttt{File\_di\_Funzioni\_Progetto-Accorpati} è autonoma:
 contiene gli script del progetto, le funzioni condivise in
-\texttt{supporto/}, gli otto SLX in \texttt{simulink/}, i dati fissati in
-\texttt{dati/}, i risultati citati in \texttt{risultati/}, i test in
+\texttt{supporto/}, gli otto SLX in \texttt{simulink/}, i risultati
+citati in \texttt{risultati/}, i test in
 \texttt{test/} e gli elaborati in \texttt{elaborati/}. Il suo
 \texttt{README.md} indica per ogni script capitolo, ingressi, uscite e
 possibilità di esecuzione isolata; \texttt{LEGGIMI.txt} riassume l'avvio
@@ -32,7 +32,7 @@ controllore diverso viene rifiutato. Un errore di coerenza richiede una
 campagna compatibile, non di rimuovere il controllo.
 
 La modalità completa ripete le due D--K, la $\mu$-analysis su
-$T_{zr}$ e $T_{z[r;d]}$, le 105 prove RAS, le simulazioni non lineari e
+$T_{zr}$ su A e B, le 105 prove RAS, le simulazioni non lineari e
 i 20 collaudi Simulink. Il tempo maggiore è assorbito dalla D--K e
 dall'analisi robusta. I parametri modificabili sono centralizzati in
 \texttt{parametri\_sea.m}.
@@ -51,13 +51,12 @@ riguarda la correttezza del software; non implica che un controllore
 soddisfi le specifiche.
 
 \section{Release e verifiche effettivamente eseguite}
-La campagna completa del 4 novembre 2026 (sintesi, $\mu$-analysis, RAS,
-Simulink) è stata eseguita con MATLAB R2026b. Le verifiche successive
-alla riorganizzazione del codice, comprese quelle sulla mappa
-$T_{z[r;d]}$ di MuN1, sono state eseguite con MATLAB R2026a; il loro
-esito è riportato nel \texttt{README.md} della consegna. Tra le due
-release non sono attese differenze di contenuto, ma ogni prova riporta
-la release con cui è stata ottenuta.
+Sintesi, analisi robusta e RAS sono eseguite con MATLAB
+R2026b. Diciotto collaudi Simulink usano la stessa release.
+I due casi di \texttt{LQG\_linear\_sim} sono eseguiti con
+R2025b e DSP System Toolbox su una copia esportata, verificando
+blocchi e collegamenti rispetto al sorgente consegnato.
+La release di ciascuna prova è in \texttt{simulink.csv}.
 
 \section{Gli originali Simulink}
 Gli otto SLX sono i modelli costruiti dagli autori, salvati con MATLAB

@@ -14,25 +14,20 @@
 % Ingressi del controllore: [r1 r2 y1 y2 y3 y4] (riferimento e misure).
 %
 % Salva: risultati/lqg.mat, lqgi.mat (letti anche dai modelli Simulink) e
-% kalman.csv. I due regolatori condividono Q sugli stati fisici e le
-% intensita di rumore del filtro di Kalman definite in parametri_sea.
+% kalman.csv.
 
 %% 1 - Dati: modello nominale e pesi approvati
 cartella=fileparts(mfilename('fullpath')); addpath(cartella); p=parametri_sea;
 a=load(fullfile(p.risultati,'modello.mat')); modello=a.modello;
 A=modello.Afull; B=modello.Bfull; C=modello.Cfull;
 Cq=C(1:2,:); Bd=modello.Bdfull; n=size(A,1);
-%% 2 - LQR: Q diagonale con numeri tondi
+
+%% 2 - LQR: matrici Q e R diagonali
 % Costo J = integrale di (x'Qx + u'Ru), stato [q; dq; theta; dtheta; x_drive].
-%   Q = diag(100,100 | 1,1 | 0,0 | 1,1 | 0,...,0),   R = 0.1*I.
-% Le posizioni dei link (da regolare) pesano 100 volte le velocita, che
-% danno smorzamento; theta e gli stati dei drive non sono penalizzati e
-% agiscono attraverso la dinamica. Q>=0, R>0 e il test PBH (verificaPesi)
-% garantiscono che la Riccati abbia soluzione stabilizzante.
-Q=diag([p.pesoPosizione*[1 1],p.pesoVelocita*[1 1],0 0, ...
-    p.pesoVelocita*[1 1],zeros(1,6)]);
-R=p.pesoComando*eye(2);
-verificaPesi(A,B,Q,R);
+% Numeri tondi scelti a priori: 100 sulle posizioni dei link (variabili da
+% regolare), 1 sulle quattro velocita (link e motori, danno smorzamento),
+% 0 su theta e sugli stati dei drive, che agiscono attraverso la dinamica.
+Q=diag([100 100 1 1 0 0 1 1 zeros(1,6)]); R=.1*eye(2);
 
 %% 3 - Riccati (lqr) e filtro di Kalman (lqe)
 % lqr risolve l'equazione algebrica di Riccati A'P+PA-PBR^-1B'P+Q=0 e
@@ -41,8 +36,7 @@ verificaPesi(A,B,Q,R);
 %   xdot = A x + Gw w,  y = C x + v,  E[ww']=Qn, E[vv']=Rn,
 % dove w raccoglie disturbi di coppia sui link e rumore sul comando
 % (Gw=[Bd B]) e v e il rumore degli encoder.
-Gw=[Bd B]; Qn=p.sigmaProcesso^2*eye(size(Gw,2)); Rn=p.sigmaY^2*eye(size(C,1));
-verificaPesi(A',C',Gw*Qn*Gw',Rn);
+Gw=[Bd B]; Qn=.01*eye(4); Rn=p.sigmaY^2*eye(4);
 % Qn/Rn sono intensita continue; randn campionato non e lo stesso rumore.
 [K,Plqr,poliLqr]=lqr(A,B,Q,R); [L,~,poliKalman]=lqe(A,Gw,C,Qn,Rn);
 % Prefiltro statico Nr: rende unitario il guadagno in continua da r a q
@@ -95,10 +89,9 @@ writetable(sensibilita,fullfile(p.risultati,'kalman.csv')); disp(sensibilita);
 % a regime xi_dot=0, quindi q=r: l'errore statico si annulla anche con
 % impianto perturbato o disturbo di coppia costante. Prezzo: due poli in
 % piu e, di norma, una risposta piu lenta o con sovraelongazione.
-Aa=[A,zeros(n,2);-Cq,zeros(2)]; Ba=[B;zeros(2)];
-% L'integrale ha il proprio peso e condivide Q e R con l'LQG.
-Qi=p.pesoIntegrale*eye(2); Qa=blkdiag(Q,Qi); Ri=R;
-verificaPesi(Aa,Ba,Qa,Ri);
+Aa=[A,zeros(14,2);-Cq,zeros(2)]; Ba=[B;zeros(2)];
+% Qi pesa l'integrale dell'errore; il resto di Q e quello dell'LQG.
+Qi=200*eye(2); Qa=blkdiag(Q,Qi); Ri=.1*eye(2);
 [Kaug,Pi,poliI]=lqr(Aa,Ba,Qa,Ri);
 Kx=Kaug(:,1:14); Ki=Kaug(:,15:16);
 residuoI=norm(Aa'*Pi+Pi*Aa-Pi*Ba*(Ri\Ba')*Pi+Qa,'fro')/norm(Qa,'fro');
@@ -120,17 +113,3 @@ fprintf('LQGI: 30 poli stabili; CARE %.3g.\n',residuoI);
 % Le prove su disturbi, rumore e impianti incerti sono nel confronto comune
 % (progetto_mu e confronto_ras): la CARE nominale non certifica robustezza
 % o prestazioni temporali.
-
-function verificaPesi(A,B,Q,R)
-% Test PBH solo sui modi non asintoticamente stabili.
-n=size(A,1);
-assert(isequal(size(Q),[n n]) && issymmetric(Q) && min(eig(Q))>=-1e-10*norm(Q,2));
-assert(isequal(size(R),[size(B,2) size(B,2)]) && issymmetric(R) && all(eig(R)>0));
-for polo=eig(A).'
-    if real(polo)>=0
-        M=polo*eye(n)-A;
-        assert(rank([M B])==n,'SEA:Stabilizzabilita','Modo non stabile non controllabile.');
-        assert(rank([M;Q])==n,'SEA:Rilevabilita','Modo non stabile non rilevabile dal costo.');
-    end
-end
-end

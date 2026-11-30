@@ -108,20 +108,17 @@ Assestamento del modello circa 1.94 s, risposta monotona.
 \medskip\bad{La post-analisi NP e RP sul riferimento usa $T_{zr}$. Il costo completo include la coppia.}
 \end{frame}
 
-\begin{frame}{LQR: il costo deriva dalle grandezze fisiche}
+\begin{frame}{LQR: peso maggiore alle posizioni dei link}
 \small
-\[v=[\delta q;\delta\dot q;\delta\theta-\delta q;\delta\dot\theta]=Fx,
-\quad Q=F^TS_x^{-T}W_qS_x^{-1}F\]
-\[J=\int_0^\infty(x^TQx+u^TRu)dt,\qquad R=0.1I_2\]
-\begin{columns}[T]
-\column{.48\textwidth}
-Scale: $q_s=5^\circ$, $\dot q_s=12q_s$, $\delta_s=0.5/40$ rad.
-\par\medskip $Q$ contiene la deformazione $(\theta-q)^2$.
-\column{.48\textwidth}
-Pesi: posizione 2, velocità 1, deformazione 0.1.
-\par\medskip Sintesi sul nominale della traccia; residuo CARE \FinCARELQG.
-\end{columns}
-\[A^TX+XA-XBR^{-1}B^TX+Q=0,\qquad K_x=R^{-1}B^TX\]
+\[x=[q;\dot q;\theta;\dot\theta;x_a],\qquad
+ Q=\mathrm{diag}(\FinQPosizione I_2,\FinQVelocita I_2,0_2,\FinQVelocita I_2,0_6)\]
+\[J=\int_0^\infty(x^TQx+u^TRu)\,dt,\qquad R=0.1I_2\]
+\begin{itemize}
+\item Le posizioni dei link guidano il tracking.
+\item Le velocità di link e rotori hanno lo stesso peso, più piccolo.
+\item Due pesi scelti a priori e verificati nelle prove nominali.
+\end{itemize}
+\good{La pesatura dell'LQR e le intensità del filtro di Kalman hanno ruoli separati.}
 \end{frame}
 
 \begin{frame}{LQG: quattro encoder e stato stimato}
@@ -143,12 +140,12 @@ Pesi: posizione 2, velocità 1, deformazione 0.1.
 \[\dot\xi=r-q_{\rm mis},\qquad u=-K_x\hat x-K_i\xi\]
 \small
 \[A_a=\begin{bmatrix}A&0\\-C_q&0\end{bmatrix},\quad B_a=\begin{bmatrix}B\\0\end{bmatrix},
-\quad Q_a=\mathrm{diag}(Q,200I_2)\]
+\quad Q_a=\mathrm{diag}(Q,\FinQIntegrale I_2)\]
 \begin{itemize}
 \item Una CARE determina insieme $K_x$ e $K_i$.
 \item 14 stati fisici, 14 stimati, 2 integratori.
 \item Offset DC nullo nei casi lineari stabili.
-\item Nominale: $T_s=\FinLQGITs$ s, oltre il limite di $\FinTsLimit$ s.
+\item Nominale: $T_s=\FinLQGITs$ s, entro il limite di $\FinTsLimit$ s.
 \end{itemize}
 \bad{Nessuna saturazione o anti-windup nel modello.}
 \end{frame}
@@ -207,39 +204,32 @@ Pesi: posizione 2, velocità 1, deformazione 0.1.
 \medskip\good{Margine inferiore $>1$: garanzia. Superiore $<1$: requisito escluso.}
 \end{frame}
 
-\begin{frame}{D--K: stessi pesi e stessa inizializzazione}
+\begin{frame}{D--K: sette passi per ciascuna modellazione}
 \begin{columns}[T]
-\column{.40\textwidth}
+\column{.38\textwidth}\small
 \resizebox{\linewidth}{!}{\input{../report/figures/schemes/dk.tex}}
-\small Tre iterazioni, \texttt{MixedMU=on}, fit $[2,1]$, 121 frequenze.
-\column{.58\textwidth}\small
-{\footnotesize\setlength{\tabcolsep}{2pt}
-\begin{tabular}{lrrrr}\toprule
-Candidato & Ordine & Norma $r$ & $\mathrm{RP}_r$ & $\mathrm{RP}_{rd}$\\\midrule
-Mu\_A &\FinMuAOrdine&\FinMuANormaR&\FinMuARPesitoA/\FinMuARPesitoB&FAIL/FAIL\\
-Mu\_B &\FinMuBOrdine&\FinMuBNormaR&\FinMuBRPesitoA/\FinMuBRPesitoB&FAIL/FAIL\\
-MuN1 &\FinMuNOneOrdine&\FinMuNOneNormaR&\FinMuNOneEsitoRPA/\FinMuNOneEsitoRPB&\FinMuNOneEsitoRPrd\\\bottomrule
-\end{tabular}}
-\par\medskip Obiettivo D--K: \FinDkA\ su A, \FinDkB\ su B. Soglia desiderata: 1.
-\par\medskip D--K su $[r;d]$. MuN1 è il controllore iniziale comune.
+\par\medskip D valuta $\mu$ e ricava le scalature. K risolve una sintesi $H_\infty$ scalata.
+\par\medskip Passi scelti da \texttt{musyn}: A \FinDkPassoA, B \FinDkPassoB.
+\column{.60\textwidth}
+\includegraphics[width=\linewidth]{../report/figures/definitiva/convergenza_dk.png}
 \end{columns}
-\medskip\bad{Il picco $\mu$ scende, la prestazione no: MuN1 passa RP su $r$ e su $rd$.}
+\medskip\small Il grafico mostra \texttt{PeakMu} sulla mappa di sintesi $[r;d]$.
+La RP sul riferimento si verifica a controllore fissato.
 \end{frame}
 
 \begin{frame}{La post-analisi distingue le due rappresentazioni}
 \centering\small\input{generated/finale_slide_rs.tex}
 \par\medskip Margini inferiori RS, controllore identico su A e B.
-\par\medskip\good{LQG e LQGI mantengono RS nei due modelli.}
+\par\medskip\good{I margini sono calcolati a controllore fissato.}
 \par\medskip\bad{Gli insiemi espansi oltre il raggio uno hanno geometrie differenti.}
 \end{frame}
 
 \begin{frame}{Robustezza pesata e target temporali sono distinti}
 \centering\footnotesize{\setlength{\tabcolsep}{3pt}\input{generated/finale_slide_esiti.tex}}
 \begin{itemize}\small
-\item $T_s$ entro $\FinTsLimit$ s; $r$: solo riferimento; $rd$: riferimento e coppia.
-\item Hinf2 e PID perdono stabilità nella famiglia.
+\item $T_s$ entro $\FinTsLimit$ s. NP e RP sul riferimento, con coppia e rumore nulli.
+\item Per RS e RP l'ordine delle famiglie è A/B. La soglia del margine è 1.
 \end{itemize}
-\good{LQG soddisfa RP sul riferimento; MuN1 anche sulla mappa completa.}
 \end{frame}
 
 
@@ -262,14 +252,14 @@ Mu\_B &\FinMuBStable\\\bottomrule
 \small B ricostruisce gli stessi drive. I margini A/B si riferiscono alle rispettive famiglie.
 \end{frame}
 
-\begin{frame}{Tracking e disturbi sugli impianti incerti}
+\begin{frame}{Tracking sugli impianti incerti}
 \centering
-% Tre pannelli alla scala originale del grafico completo, uno per controllore.
+% Pannelli LQG, Mu_A e Mu_B dal confronto sugli stessi impianti.
 \includegraphics[width=.29\linewidth,trim=0 281 670 0,clip]{../report/figures/definitiva/dieci_impianti.png}\hfill
-\includegraphics[width=.29\linewidth,trim=222 281 446 0,clip]{../report/figures/definitiva/dieci_impianti.png}\hfill
-\includegraphics[width=.29\linewidth,trim=668 281 0 0,clip]{../report/figures/definitiva/dieci_impianti.png}
-\par\medskip\raggedright\small Gradino $5^\circ$, 12 s. Hinf2 è stabile in \FinHinfTwoStable/10 campioni e PID in \FinPIDStable/10.
-\par\small Sotto coppia di 0.5 N\,m, LQGI rientra in circa \FinLQGIRecuperoMax\ s nel caso peggiore.
+\includegraphics[width=.29\linewidth,trim=222 0 446 281,clip]{../report/figures/definitiva/dieci_impianti.png}\hfill
+\includegraphics[width=.29\linewidth,trim=446 0 222 281,clip]{../report/figures/definitiva/dieci_impianti.png}
+\par\medskip\raggedright\small Gradino $5^\circ$, 12 s, con coppia esterna e rumore nulli.
+\par\small Mu\_A segue il riferimento meglio di Mu\_B. Entrambi sono stabili nei dieci campioni.
 \end{frame}
 
 \begin{frame}{Il rumore encoder può dominare il comando}
@@ -282,8 +272,7 @@ LQG &\FinLQGPeak&\FinLQGRms\\
 LQGI &\FinLQGIPeak&\FinLQGIRms\\
 Hinf2 &\FinHinfTwoPeak&\FinHinfTwoRms\\
 Mu\_A &\FinMuAPeak&\FinMuARms\\
-Mu\_B &\FinMuBPeak&\FinMuBRms\\
-MuN1 &\FinMuNOneRumore&\FinMuNOneRMSRumore\\\bottomrule
+Mu\_B &\FinMuBPeak&\FinMuBRms\\\bottomrule
 \end{tabular}
 \end{center}
 \small Hinf2: a 2 ms si leggono \FinHinfTwoPiccoCampioni\ N\,m. Fra campioni emergono impulsi più grandi.
@@ -322,7 +311,7 @@ MuN1 &\FinMuNOneRumore&\FinMuNOneRMSRumore\\\bottomrule
 \begin{frame}{Simulink non lineare: la stessa legge di controllo}
 \includegraphics[width=\textwidth,height=.56\textheight,keepaspectratio,trim=0 0 580 110,clip]{../report/figures/student_exports/LQGI_nonlinear_sim.png}
 \par\small Il Workspace fornisce $m_2$ ai generatori incorporati; frequenza e ritardo variano, $\zeta$ resta noto.
-\par\small 20 esecuzioni da 2 s. Nominale e campione 1, Mu\_A e Mu\_B nei modelli $\mu$.
+\par\small \FinProveSimulink\ collaudi da 2 s. Stesso riferimento, coppia e rumori nulli.
 \par\small Scope acquisiti. Per assestamento e picchi intercampione servono le prove dedicate.
 \end{frame}
 
@@ -330,9 +319,9 @@ MuN1 &\FinMuNOneRumore&\FinMuNOneRMSRumore\\\bottomrule
 \begin{itemize}
 \item A conserva le dipendenze dei cinque parametri fisici.
 \item B concentra i drive in due dinamiche pesate; la massa resta esplicita.
-\item LQG soddisfa i quattro target nominali e RP sul riferimento in A e B.
-\item Sulla mappa riferimento--coppia nessuno dei sette passa RP.
-\item MuN1 passa RP su entrambe le mappe in A e B, con errore statico \FinMuNOneDC\%.
+\item LQG e LQGI rispettano il limite nominale di assestamento.
+\item Mu\_A e Mu\_B soddisfano RS in A e B.
+\item Entrambe le sintesi $\mu$ falliscono RP sul riferimento già sul nominale.
 \item Restano aperte copertura globale di B, RAS certificata e prove con saturazioni sul robot.
 \end{itemize}
 \end{frame}
