@@ -26,6 +26,17 @@ def save(fig, name):
     plt.close(fig)
 
 
+def plain(obj):
+    """Converte ricorsivamente i mat_struct annidati in dizionari."""
+    if hasattr(obj, '_fieldnames'):
+        return {k: plain(getattr(obj, k)) for k in obj._fieldnames}
+    if isinstance(obj, dict):
+        return {k: plain(v) for k, v in obj.items()}
+    if isinstance(obj, np.ndarray) and obj.dtype == object:
+        return [plain(v) for v in obj]
+    return obj
+
+
 def field(obj, key):
     return obj[key] if isinstance(obj, dict) else getattr(obj, key)
 
@@ -107,7 +118,7 @@ def export():
     save(fig, 'rumore_confronto.png')
 
     # Scope già acquisiti: nessuna estrapolazione oltre i due secondi salvati.
-    traces = loadmat(DATA / 'simulink.mat', simplify_cells=True)['tracce']
+    traces = plain(loadmat(DATA / 'simulink.mat', simplify_cells=True)['tracce'])
     with (DATA / 'simulink.csv').open(encoding='utf-8-sig', newline='') as f:
         metadata = list(csv.DictReader(f))
     selected = [(i, r) for i, r in enumerate(metadata)
