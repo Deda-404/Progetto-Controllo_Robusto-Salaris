@@ -3339,3 +3339,12 @@ Richiesta di Valerio: D–K da tre a sette iterazioni, Q molto più semplice e s
 - Esiti: LQG, LQGI, Hinf2 e Mu_B rispettano i quattro target. LQGI e Mu_B passano RP in A e B. LQG passa RP in B ed è INCONCLUDENTE in A. Picco D–K: 1.569 su A, 0.833 su B (sotto 1 dal passo 6).
 - Aggiornati Capitoli 6, 7, 9–13 e appendici B, C, D, slide 6, 8, 13, 15, 18, 23, testo orale, scaletta e README.
 - Rigenerate le figure editoriali e del Capitolo 7 da copie ridotte dei MAT del PC (poi rimosse dal branch). Aggiornata e aggiunta in `presentation/ristrutturata/` la presentazione ristrutturata con il discorso: slide 9 e 27 (Q semplice), 10, 13, 15–21, 24, 25 e note del relatore; la slide 18 ora presenta Mu_B. Ricompilati relazione e beamer, rigenerati PowerPoint, manifest e ZIP (85 file).
+
+## 2026-12-01 — Presentazione ristrutturata: rumore solo nelle slide nascoste
+
+Richiesta di Valerio: non mostrare nella presentazione e nel discorso il comando elevato sotto rumore encoder di Hinf2, PID e controllori μ; tenerlo solo come risposta a eventuali domande. Codice, risultati e relazione non cambiano.
+
+- Diagnosi registrata: Hinf2, PID e D–K sono sintetizzati sulla pianta 2-DoF di `interconnessione_sea` con ingressi [r;d;u], senza canale di rumore sulla misura; il guadagno misura → comando ad alta frequenza non è penalizzato (Hinf2 1.7·10⁸, PID 2.5·10⁵ da `risultati/hinf.csv`; picchi in `risultati/rumore.csv`). Hinf1 (1-DoF) resta limitato. Rimedio descritto nel paragrafo 8.10 della relazione, non eseguito.
+- `presentation/ristrutturata/`: la slide "Rumore sugli encoder e sforzo di comando" e quella degli Scope Simulink sono spostate in fondo come slide nascoste (29 visibili + 2 nascoste; il PDF contiene solo le visibili). Tolte la riga "Guadagno rumore → comando" (slide 13), la riga del rumore e il "comando sotto rumore" (slide 18), le menzioni in quadro finale, conclusioni, slide 2 e note del relatore. Sviluppi: controllori di ordine ridotto e prove sperimentali.
+- Discorso: rimossa la parte parlata sul rumore (circa 21 minuti), slide rinumerate, aggiunte quattro domande e risposte sul rumore.
+- Nessun numero nuovo: le cifre citate nelle risposte vengono dai CSV della campagna del 30.11.
