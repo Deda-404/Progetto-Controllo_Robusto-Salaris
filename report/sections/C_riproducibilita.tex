@@ -1,16 +1,16 @@
 \chapter{Riproducibilità}
 \section{Struttura della consegna}
-La cartella \texttt{File\_di\_Funzioni\_Progetto-Accorpati} è autonoma:
-contiene gli script del progetto, le funzioni condivise in
-\texttt{supporto/}, gli otto SLX in \texttt{simulink/}, i risultati citati in \texttt{risultati/}, i test in
-\texttt{test/} e gli elaborati in \texttt{elaborati/}. Il suo
-\texttt{README.md} indica per ogni script capitolo, ingressi, uscite e
-possibilità di esecuzione isolata; \texttt{LEGGIMI.txt} riassume l'avvio
-in tre passi. Non sono richiesti la repository, Python o variabili
+La cartella \texttt{Esame} è autonoma e ha tre sottocartelle:
+\texttt{Elaborati} (relazione e presentazione), \texttt{Matlab} (script
+del progetto, funzioni condivise in \texttt{supporto/}, risultati citati
+in \texttt{risultati/}, test in \texttt{test/}) e \texttt{Simulink} (gli
+otto SLX, \texttt{collaudo\_simulink.m} e le funzioni dei blocchi in
+\texttt{supporto/}). Il \texttt{README.md} della cartella descrive ogni
+file e l'avvio. Non sono richiesti la repository, Python o variabili
 preesistenti nel Workspace.
 
 \section{Le due modalità}
-Dopo aver estratto lo ZIP e selezionato la cartella in MATLAB si esegue
+Dopo aver estratto lo ZIP e selezionato \texttt{Esame/Matlab} come cartella corrente in MATLAB si esegue
 \begin{lstlisting}
 run_all            % equivale a run_all('rapida')
 run_all('completa')
@@ -75,7 +75,7 @@ Nel repository \texttt{tools/esporta\_definitiva.py} aggiorna tabelle e
 figure dai dati MATLAB; relazione e slide si compilano con
 \texttt{latexmk -pdf main.tex} nelle cartelle \texttt{report} e
 \texttt{presentation}. Lo script \texttt{tools/consegna\_definitiva.py}
-elenca i file della cartella di consegna, scrive
-\texttt{MANIFEST\_SHA256.json} e crea lo ZIP, verificandone integrità e
+elenca i file della cartella \texttt{Esame}, scrive
+\texttt{delivery/MANIFEST\_SHA256.json} e crea lo ZIP, verificandone integrità e
 impronte. Il collaudo da una cartella estratta esterna alla repository
 controlla che l'esecuzione non dipenda da percorsi di sviluppo.

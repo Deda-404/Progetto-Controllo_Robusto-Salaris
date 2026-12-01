@@ -8,7 +8,7 @@ Il progetto modella un manipolatore planare 2R con attuatori elastici in serie (
 
 | Cartella | Contenuto |
 |---|---|
-| [`File_di_Funzioni_Progetto-Accorpati/`](File_di_Funzioni_Progetto-Accorpati) | **Consegna autonoma**: codice MATLAB, 8 modelli Simulink, dati, risultati, test, relazione e presentazione. Il suo [README](File_di_Funzioni_Progetto-Accorpati/README.md) è l'indice operativo. |
+| [`Esame/`](Esame) | **Consegna autonoma per il docente**: `Elaborati/` (relazione e presentazione), `Matlab/` (codice, test, risultati), `Simulink/` (8 modelli). Il suo [README](Esame/README.md) descrive ogni file. |
 | `report/` | Sorgenti LaTeX della relazione (13 capitoli + appendici). |
 | `presentation/` | Sorgenti LaTeX delle 23 slide, tempi dell'esposizione. |
 | `tools/` | `esporta_definitiva.py` (tabelle LaTeX dai CSV), `consegna_definitiva.py` (ZIP e manifest SHA-256). |
@@ -18,7 +18,7 @@ Il progetto modella un manipolatore planare 2R con attuatori elastici in serie (
 ## Esecuzione
 
 ```matlab
-cd File_di_Funzioni_Progetto-Accorpati
+cd Esame/Matlab
 run_all              % rapida: ricalcola il percorso leggero, carica le sintesi onerose validate
 run_all('completa')  % rigenera sintesi, mu-analysis, simulazioni, RAS e collaudi Simulink
 ```
@@ -33,4 +33,4 @@ cd presentation && latexmk -pdf main.tex    # slide (usa ../report per figure e 
 python tools/consegna_definitiva.py         # delivery/Progetto_Controllo_Robusto_SEA_01-12-2026.zip
 ```
 
-I PDF e il PowerPoint definitivi sono in `File_di_Funzioni_Progetto-Accorpati/elaborati/`. Le versioni precedenti del codice, dei risultati e della documentazione intermedia restano consultabili nella cronologia Git.
+I PDF e il PowerPoint definitivi sono in `Esame/Elaborati/`. Le versioni precedenti del codice, dei risultati e della documentazione intermedia restano consultabili nella cronologia Git.

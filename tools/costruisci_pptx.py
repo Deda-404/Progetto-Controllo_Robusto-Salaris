@@ -27,7 +27,7 @@ from pptx.util import Emu, Pt
 
 ROOT = Path(__file__).resolve().parents[1]
 PRES = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "presentation"
-OUT = ROOT / "File_di_Funzioni_Progetto-Accorpati" / "elaborati"
+OUT = ROOT / "presentation"  # PPTX della versione beamer; quella d'esame e in Esame/Elaborati
 SLIDE_TABELLA = 15
 W_PX, H_PX = 1928, 1085
 W_EMU, H_EMU = 15240000, 8572500

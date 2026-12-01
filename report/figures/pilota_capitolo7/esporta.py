@@ -16,7 +16,7 @@ from scipy.integrate import cumulative_trapezoid
 
 OUT = Path(__file__).resolve().parent
 ROOT = OUT.parents[2]
-DATA = ROOT / "File_di_Funzioni_Progetto-Accorpati/risultati"
+DATA = ROOT / "Esame/Matlab/risultati"
 GEN = ROOT / "report/generated"
 plt.rcParams.update({"font.size": 10, "axes.grid": True,
                      "figure.facecolor": "white", "savefig.facecolor": "white"})
