@@ -18,6 +18,8 @@ arguments
 end
 cartella=fileparts(mfilename('fullpath'));
 addpath(cartella,fullfile(cartella,'supporto'),fullfile(cartella,'test'));
+% collaudo_simulink.m e gli otto SLX sono nella cartella affiancata ../Simulink.
+addpath(fullfile(cartella,'..','Simulink'));
 precedente=getenv('SEA_MODALITA'); cleanup=onCleanup(@()setenv('SEA_MODALITA',precedente));
 setenv('SEA_MODALITA',modalita); p=parametri_sea;
 fileLog=fullfile(p.risultati,"esecuzione_"+modalita+".txt");

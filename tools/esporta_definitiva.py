@@ -8,7 +8,7 @@ import shutil
 from collections import Counter
 
 ROOT = Path(__file__).resolve().parents[1]
-MATLAB = ROOT / "File_di_Funzioni_Progetto-Accorpati"
+MATLAB = ROOT / "Esame" / "Matlab"
 DATA = MATLAB / "risultati"
 GEN = ROOT / "report/generated"
 FIG = ROOT / "report/figures/definitiva"

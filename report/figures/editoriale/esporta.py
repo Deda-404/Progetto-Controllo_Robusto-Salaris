@@ -13,7 +13,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[3]
-DATA = ROOT / 'File_di_Funzioni_Progetto-Accorpati' / 'risultati'
+DATA = ROOT / 'Esame' / 'Matlab' / 'risultati'
 OUT = Path(__file__).resolve().parent
 NAMES = ['LQG', 'LQGI', 'Hinf1', 'Hinf2', 'PID', 'Mu_A', 'Mu_B']
 plt.rcParams.update({'font.size': 11, 'axes.grid': True,

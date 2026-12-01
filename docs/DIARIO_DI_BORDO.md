@@ -3349,3 +3349,13 @@ Richiesta di Valerio: non mostrare nella presentazione e nel discorso il comando
 - Discorso: rimossa la parte parlata sul rumore (circa 21 minuti), slide rinumerate, aggiunte quattro domande e risposte sul rumore.
 - Nessun numero nuovo: le cifre citate nelle risposte vengono dai CSV della campagna del 30.11.
 - Discorso, slide 7 (modello B): blocco riscritto con il testo approvato da Valerio (incertezza mista, motivo della forma additiva, verifica della copertura, costruzione del peso con fitmagfrd), anche nelle note del relatore. Affermazioni controllate su `incertezze_attuatori.m` e `risultati/ordini_peso.csv` (peso stabile e a fase minima per assert; 0.980 su 25 campioni, 0.944 su 30 indipendenti; ordine 3 scelto perché ordini 1 e 2 hanno eccesso mediano 116 e 6.6). Corretta una frase: il peso copre "tutti i casi provati", non "tutta l'incertezza", perché la copertura del rettangolo non è dimostrata.
+
+## 2026-12-01 — Cartella `Esame` per il docente
+
+Richiesta di Valerio: sostituire `File_di_Funzioni_Progetto-Accorpati` con una cartella `Esame` ordinata, con tre sottocartelle (Elaborati, Matlab, Simulink), solo i file essenziali e un README con al massimo due righe per file.
+
+- `Esame/Matlab/`: gli 8 script di progetto, `supporto/`, `test/` e `risultati/` invariati nei contenuti. Unica modifica al codice: `run_all.m` aggiunge al path la cartella affiancata `../Simulink`.
+- `Esame/Simulink/`: gli 8 SLX, `collaudo_simulink.m` e le 4 funzioni dei blocchi MATLAB Function in `supporto/`. `collaudo_simulink.m` cerca i modelli nella propria cartella e aggiunge al path `../Matlab`; nella callback `InitFcn` degli 8 SLX è stato sostituito solo il percorso (ora `addpath(seaDir, ../Matlab)`), modificando il solo `blockdiagram.xml` interno, senza risalvare i modelli.
+- `Esame/Elaborati/`: relazione finale (ricompilata con i nuovi percorsi nelle appendici B, C, D e nel Capitolo 1) e presentazione ristrutturata del 01.12.2026 (PPTX e PDF, identici a `presentation/ristrutturata/`).
+- Non inclusi nella consegna: `risultati/candidati_riferimento.csv`, `candidati_specifiche.csv` (campagne precedenti, non prodotti dal codice attuale), `simulink_autonomo.csv` (prova manuale), `risultati/README.md`, `LEGGIMI.txt`, `MANIFEST_SHA256.json` (ora scritto in `delivery/`), testo orale e traccia. `Presentazione_orale.txt` spostato in `presentation/`. Restano nella cronologia Git.
+- Aggiornati i percorsi in README, AGENTS.md, `.gitignore`, `tools/` ed esportatori delle figure.

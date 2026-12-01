@@ -4,24 +4,26 @@ function risultati=collaudo_simulink(nomeModello)
 % Due usi:
 %   collaudo_simulink('LQG_linear_sim')  chiamata automatica dalla callback
 %       InitFcn di ogni SLX: assegna al Model Workspace matrici del modello,
-%       controllori e drive nominali letti da risultati/, senza simulare.
-%       Per questo un SLX si apre e si avvia con Run senza preparare il
-%       Workspace: basta che la cartella simulink/ stia dentro la cartella
-%       di consegna (la callback cerca collaudo_simulink.m nella cartella
-%       superiore).
+%       controllori e drive nominali letti da Matlab/risultati/, senza
+%       simulare. Per questo un SLX si apre e si avvia con Run senza
+%       preparare il Workspace: basta che le cartelle Simulink/ e Matlab/
+%       stiano affiancate nella cartella Esame (la callback aggiunge al
+%       path questa cartella e ../Matlab).
 %   collaudo_simulink  (senza argomenti, usato da run_all('completa'))
 %       simula ogni modello per 2 s sul nominale e sul primo impianto
 %       campionato, controlla che stati e Scope siano finiti e salva
-%       risultati/simulink.csv. E un test di esecuzione: RS/RP e specifiche
+%       Matlab/risultati/simulink.csv. E un test di esecuzione: RS/RP e specifiche
 %       sono valutate negli script MATLAB.
 % Gli SLX non vengono mai salvati: le modifiche (massa m2 dei blocchi
 % MATLAB Function, sistema Gact dei drive) restano in memoria.
 if nargin==0,nomeModello="";end
 inizializza=strlength(string(nomeModello))>0;
-cartella=fileparts(mfilename('fullpath')); addpath(cartella); p=parametri_sea;
+cartella=fileparts(mfilename('fullpath'));
+addpath(cartella,fullfile(cartella,'..','Matlab')); p=parametri_sea;
 % Modelli e funzioni esterne dei blocchi MATLAB Function (sea_link_inertia,
-% sea_coriolis, sea_gravity, sea_elastic_torque) sono nella cartella simulink/.
-modelliDir=fullfile(cartella,'simulink'); support=fullfile(modelliDir,'supporto');
+% sea_coriolis, sea_gravity, sea_elastic_torque) sono in questa cartella
+% (Simulink/) e nella sua sottocartella supporto/.
+modelliDir=cartella; support=fullfile(modelliDir,'supporto');
 addpath(modelliDir,support);
 assert(license('test','Simulink'),'SEA:Simulink','Simulink non disponibile.');
 [nomiK,K]=controllori_sea(p);

@@ -53,7 +53,7 @@ Queste regole sono permanenti e si applicano a ogni attività nel repository.
 ## Documentazione obbligatoria
 
 - Semplicita didattica prioritaria: pochi ingressi e funzioni locali; funzioni esterne solo per correttezza, riuso effettivo o leggibilita. Evitare proliferazione di file e cache.
-- Il percorso corrente e `File_di_Funzioni_Progetto-Accorpati/run_all.m` con gli script accorpati; la cartella e autonoma e costituisce la consegna. I runner storici (`analysis/`, `src/`, `controllers/`, `results/`) sono stati rimossi dalla versione corrente il 24.11.2026 e restano consultabili nella cronologia Git.
+- Il percorso corrente e `Esame/Matlab/run_all.m`; la cartella `Esame/` (Elaborati, Matlab, Simulink) e autonoma e costituisce la consegna (dal 01.12.2026 sostituisce `File_di_Funzioni_Progetto-Accorpati/`). I runner storici (`analysis/`, `src/`, `controllers/`, `results/`) sono stati rimossi dalla versione corrente il 24.11.2026 e restano consultabili nella cronologia Git.
 - La consegna deriva dagli stessi sorgenti. Tracciabilita, seed e test reali restano obbligatori; non richiedono infrastrutture sproporzionate.
 
 - `README.md`: scopo, struttura, prerequisiti, esecuzione e stato sintetico; non è un diario.
