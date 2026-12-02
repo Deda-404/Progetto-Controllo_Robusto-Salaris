@@ -9,6 +9,7 @@ Solo libreria standard Python. Mantiene identici tutti i contenuti interni
 del PowerPoint tranne il corpo testuale delle note. Non rigenera le slide.
 """
 import argparse
+import copy
 import io
 import posixpath
 import re
@@ -140,7 +141,7 @@ def synchronize(data, rows):
             for info in src.infolist():
                 original = src.read(info.filename)
                 new = replace_body(original, notes[info.filename]) if info.filename in notes else original
-                dst.writestr(info, new)
+                dst.writestr(copy.copy(info), new)
         result = out.getvalue()
         with zipfile.ZipFile(io.BytesIO(result)) as dst:
             assert src.namelist() == dst.namelist()
