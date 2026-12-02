@@ -1,167 +1,225 @@
 PRESENTAZIONE ORALE — PROGETTO SEA
 Alessio de Dato e Valerio Rebechi
-Testo coerente con le 23 slide; durata stimata, da provare ad alta voce.
+Sequenza della presentazione ristrutturata: 25 slide principali e 6 di approfondimento (inclusa quella sul rumore). Durata stimata, da provare ad alta voce.
 
 SLIDE 1 — Titolo
 Studente: Alessio
 Tempo previsto: 0:41 (85 parole a 125 parole/min)
 Testo da pronunciare:
 Il nostro lavoro riguarda il controllo di un manipolatore planare a due gradi di libertà con attuatori elastici in serie, detti SEA. La domanda da cui siamo partiti è semplice: come possiamo garantire stabilità e prestazioni quando il modello non è conosciuto esattamente? Per rispondere, abbiamo descritto le incertezze degli attuatori in due modi diversi, mantenendo invariata la parte meccanica. Vedremo prima il modello e le specifiche, poi i controllori LQG, H infinito e mu, e infine confronteremo i risultati delle analisi e delle simulazioni.
-Regia: Indicare lo scopo del confronto.
+Regia: Introdurre la domanda centrale.
 
-SLIDE 2 — Manipolatore SEA: le due masse della traccia
+SLIDE 2 — Il percorso del lavoro
 Studente: Alessio
-Tempo previsto: 0:48 (101 parole a 125 parole/min)
+Tempo previsto: 0:29 (60 parole a 125 parole/min)
 Testo da pronunciare:
-Partiamo dalla struttura del manipolatore. Come si vede in figura, tra ogni motore e il relativo link è presente una molla, che trasmette una coppia proporzionale alla differenza tra i due angoli. Il comando agisce sui motori attraverso la dinamica degli attuatori, mentre il disturbo di coppia agisce sui link. Abbiamo mantenuto le due masse indicate nella traccia e considerato incerta soltanto la seconda, pari a 0,8 chilogrammi, con una tolleranza del dieci per cento. Questa massa compare nell'inerzia, nei termini di Coriolis e nella gravità. Nella configurazione verticale la gravità si annulla, ma il suo Jacobiano dipende ancora dalla massa.
-Regia: Indicare massa e due equazioni.
+Il lavoro segue sei passaggi, a partire dalla modellazione del manipolatore. Definiamo poi le incertezze e le specifiche di prestazione, sintetizziamo i controllori e ne analizziamo la robustezza. Infine, verifichiamo i risultati su dieci impianti campione, sul modello non lineare e in Simulink. Il punto centrale è confrontare i sette controllori usando criteri comuni e le due rappresentazioni di incertezza.
+Regia: Seguire i sei passaggi nella slide.
 
-SLIDE 3 — Sei stati di attuatore completano il modello
+SLIDE 3 — Il sistema: manipolatore 2R con giunti elastici
 Studente: Alessio
-Tempo previsto: 0:46 (95 parole a 125 parole/min)
+Tempo previsto: 0:39 (81 parole a 125 parole/min)
 Testo da pronunciare:
-Alla dinamica meccanica aggiungiamo quella degli attuatori. Ciascuno è modellato come un sistema del secondo ordine con ritardo di trasporto, approssimato mediante Padé del primo ordine. Abbiamo scelto una pulsazione naturale di 40 radianti al secondo, uno smorzamento di 0,8 e un ritardo di 15 millisecondi. Consideriamo incerti la pulsazione naturale, del quindici per cento, e il ritardo, del venti per cento, perché influenzano rispettivamente la rapidità e lo sfasamento della risposta. Le variazioni dei due attuatori sono indipendenti. Ogni attuatore aggiunge tre stati agli otto della meccanica, ottenendo un modello complessivo di ordine quattordici.
-Regia: Seguire i due drive verso la meccanica.
+Partiamo dal manipolatore della traccia. Ogni motore è collegato al relativo link attraverso una molla torsionale. Per questo distinguiamo gli angoli dei link, q, da quelli dei rotori, theta. La prima equazione descrive la dinamica dei link, con inerzia, Coriolis e gravità; la seconda quella dei motori. La coppia elastica compare con segno opposto nelle due equazioni. Il comando raggiunge i rotori attraverso gli attuatori, mentre il disturbo di coppia agisce direttamente sui link. Misuriamo le quattro posizioni angolari mediante encoder.
+Regia: Indicare le coordinate e i segni della coppia elastica.
 
-SLIDE 4 — A e B: stessa massa, diversa descrizione dei drive
+SLIDE 4 — Parametri ed equilibrio verticale instabile
+Studente: Alessio
+Tempo previsto: 0:39 (81 parole a 125 parole/min)
+Testo da pronunciare:
+Manteniamo i parametri meccanici della traccia e scegliamo la configurazione verticale verso l'alto come punto di equilibrio. In questa posizione la coppia gravitazionale si annulla per ogni valore della massa, ma il Jacobiano della gravità varia con la massa. La linearizzazione della meccanica presenta due poli a parte reale positiva, circa 4 e 7: l'equilibrio è instabile in anello aperto. Dobbiamo quindi prima stabilizzare il sistema e poi ottenere le prestazioni richieste. Per il modello completo abbiamo verificato controllabilità e osservabilità.
+Regia: Indicare i poli instabili e le proprietà del modello.
+
+SLIDE 5 — Gli attuatori: secondo ordine con ritardo
+Studente: Alessio
+Tempo previsto: 0:39 (82 parole a 125 parole/min)
+Testo da pronunciare:
+Alla dinamica meccanica aggiungiamo quella degli attuatori. Ciascuno è modellato come un secondo ordine con ritardo di trasporto. I valori nominali sono 40 radianti al secondo per la pulsazione naturale, 0,8 per lo smorzamento e 15 millisecondi per il ritardo. Per ottenere un modello razionale utilizziamo Padé del primo ordine, che introduce uno zero a parte reale positiva. Ogni attuatore aggiunge tre stati agli otto della meccanica, ottenendo complessivamente quattordici stati. Lo zero di Padé sarà importante nella scelta della rappresentazione dell'incertezza.
+Regia: Indicare il modello e lo zero di Padé.
+
+SLIDE 6 — Incertezze, modello A: cinque parametri reali
+Studente: Alessio
+Tempo previsto: 0:42 (87 parole a 125 parole/min)
+Testo da pronunciare:
+Nel modello A descriviamo direttamente le incertezze parametriche. La pulsazione naturale varia del quindici per cento e il ritardo del venti, indipendentemente per i due attuatori. Lo smorzamento rimane noto. Rendiamo incerta anche la massa del secondo link, del dieci per cento, perché influenza inerzia, Coriolis e gravità. Abbiamo quindi cinque parametri reali incerti, normalizzati tra meno uno e uno. Nella rappresentazione LFT separiamo la parte nota dal blocco Delta, ripetendo lo stesso parametro ogni volta che compare nelle equazioni. Ponendo Delta a zero ritroviamo il nominale.
+Regia: Mostrare i cinque parametri e la struttura ripetuta.
+
+SLIDE 7 — Modello B: incertezza dinamica additiva sui drive
 Studente: Valerio
-Tempo previsto: 0:48 (100 parole a 125 parole/min)
-Testo da pronunciare:
-Una volta definita la famiglia degli impianti, la rappresentiamo in due modi. Nel modello A manteniamo espliciti i cinque parametri reali incerti: due pulsazioni, due ritardi e la massa. Nel modello B manteniamo la massa come incertezza parametrica, ma aggreghiamo le variazioni di ciascun attuatore in un'incertezza dinamica additiva, normalizzata e pesata. Preferiamo la forma additiva perché l'inversione del nominale, nella forma moltiplicativa diretta, introdurrebbe un polo instabile a causa dello zero di Padé. Abbiamo scelto un peso di ordine tre, verificato su 25 casi di costruzione e altri 30 indipendenti. La copertura dell'intero insieme parametrico continuo non è dimostrata.
-Regia: Spiegare lo zero destro di Padé prima del fit.
-
-SLIDE 5 — Specifiche: obiettivi temporali e norma pesata
-Studente: Valerio
-Tempo previsto: 0:49 (103 parole a 125 parole/min)
-Testo da pronunciare:
-Definito l'insieme di incertezza, passiamo alle specifiche. Sul nominale richiediamo un tempo di assestamento entro cinque secondi, una sovraelongazione entro il quindici per cento, un errore a regime entro il cinque e un accoppiamento tra i giunti entro il venticinque. Quest'ultimo misura quanto il movimento richiesto a un giunto influenza l'altro. Il modello di riferimento è un secondo ordine criticamente smorzato, con assestamento di circa 1,94 secondi: non va confuso con il limite di cinque secondi imposto al manipolatore. Per la post-analisi usiamo la norma pesata dal solo riferimento. Non disponendo di limiti hardware, valutiamo le coppie come indicatori dello sforzo di controllo.
-Regia: Distinguere i quattro target nominali dalle due mappe pesate.
-
-SLIDE 6 — LQR: pesi diagonali a numeri tondi
-Studente: Valerio
-Tempo previsto: 0:41 (86 parole a 125 parole/min)
-Testo da pronunciare:
-Il primo approccio è il controllo LQR. Abbiamo scelto una matrice Q diagonale molto semplice: peso cento sulle posizioni dei link, che sono le grandezze da controllare, e peso uno sulle velocità di link e motori, per favorire lo smorzamento. Agli altri stati assegniamo peso nullo, ma questi rimangono nel modello e nella dinamica del sistema. Con R pari a 0,1 penalizziamo invece lo sforzo di controllo. La soluzione dell'equazione di Riccati sul modello nominale fornisce il guadagno di retroazione, che abbiamo verificato stabilizzare l'intero sistema.
-Regia: Indicare i tre valori di Q: cento, uno, zero.
-
-SLIDE 7 — LQG: quattro encoder e stato stimato
-Studente: Valerio
-Tempo previsto: 0:48 (99 parole a 125 parole/min)
-Testo da pronunciare:
-Il controllo LQR richiede la conoscenza dello stato, ma noi misuriamo soltanto quattro posizioni angolari, mediante due encoder sui link e due sui motori. Per questo introduciamo il filtro di Kalman. L'osservatore confronta le misure con le uscite previste dal modello e utilizza la differenza, chiamata innovazione, per correggere la stima dello stato. Le covarianze dei rumori sono ipotesi di progetto; abbiamo confrontato cinque livelli di fiducia nelle misure a parità di rumore applicato. Verifichiamo il principio di separazione sul sistema completo. Infine il prefiltro permette l'inseguimento nominale, ma non garantisce l'annullamento dell'errore a regime quando cambia la massa.
-Regia: Seguire innovazione e comando.
-
-SLIDE 8 — LQGI: memoria dell'errore misurato
-Studente: Alessio
-Tempo previsto: 0:46 (96 parole a 125 parole/min)
-Testo da pronunciare:
-Per superare questo limite introduciamo l'azione integrale. L'idea è integrare la differenza tra riferimento e posizione misurata, così che un errore persistente continui a influenzare il comando. Aggiungiamo quindi due stati integrali e calcoliamo insieme i guadagni di stato e integrali attraverso una Riccati sul modello aumentato. L'osservatore conserva il modello nominale e riceve il comando effettivo. Il sistema in anello chiuso ha trenta stati. Nei casi stabili osserviamo una migliore precisione a regime e la reiezione del disturbo costante. Sul nominale il tempo di assestamento è circa 3,2 secondi. Non abbiamo introdotto saturazioni né anti-windup.
-Regia: Indicare i due integratori.
-
-SLIDE 9 — H infinito: sensibilità mista e pesi adottati
-Studente: Alessio
-Tempo previsto: 0:43 (89 parole a 125 parole/min)
-Testo da pronunciare:
-Passiamo ora al controllo H infinito. In questo caso esprimiamo gli obiettivi attraverso funzioni di trasferimento pesate. Nella sensibilità mista utilizziamo un peso che penalizza maggiormente l'errore a bassa frequenza e un secondo peso che penalizza il comando alle frequenze più alte. Per la struttura a un grado di libertà risolviamo lo stesso problema con mixsyn e hinfsyn, verificando che i risultati di sintesi coincidano numericamente. La minimizzazione della norma H infinito non impone direttamente il tempo di assestamento o la sovraelongazione. Per questo verifichiamo anche le risposte temporali.
-Regia: Leggere il ruolo dei pesi.
-
-SLIDE 10 — Due gradi di libertà, stati condivisi
-Studente: Alessio
 Tempo previsto: 0:44 (91 parole a 125 parole/min)
 Testo da pronunciare:
-Per migliorare l'inseguimento introduciamo una struttura di controllo a due gradi di libertà, distinguendo il canale del riferimento da quello di retroazione. Il modello di riferimento definisce la risposta desiderata e il controllore riceve sia il riferimento sia la posizione misurata. I due canali condividono gli stessi stati del controllore. Nella pianta generalizzata raccogliamo gli ingressi esogeni, riferimento e disturbo di coppia, e le uscite di prestazione, errore rispetto al modello desiderato e comando, opportunamente pesati. Quando confrontiamo NP e RP a controllore fissato, selezioniamo invece il solo canale del riferimento.
-Regia: Seguire riferimento e feedback.
+Nel modello B la massa resta un'incertezza parametrica reale. Per ciascun attuatore aggreghiamo invece le variazioni di pulsazione naturale e ritardo in un'unica perturbazione dinamica additiva. La forma moltiplicativa diretta richiederebbe di dividere per il nominale e introdurrebbe un polo instabile a causa dello zero di Padé. Con la forma additiva evitiamo questa inversione. Il peso di ordine tre approssima l'inviluppo degli scostamenti dal nominale. Verifichiamo che le perturbazioni normalizzate abbiano norma inferiore a uno su 25 casi di costruzione e 30 indipendenti. Non dimostriamo la copertura dell'intero insieme parametrico continuo.
+Regia: Indicare il peso e i due gruppi di campioni.
 
-SLIDE 11 — Ordine completo e ordine fissato: il compromesso rimane
+SLIDE 8 — Specifiche di prestazione e pesi
 Studente: Valerio
-Tempo previsto: 0:43 (89 parole a 125 parole/min)
+Tempo previsto: 1:01 (128 parole a 125 parole/min)
 Testo da pronunciare:
-Abbiamo confrontato i due controllori dinamici con un PID strutturato, ottenuto mediante hinfstruct. Il PID è diagonale e la derivata è filtrata: complessivamente ha quattro stati. Poiché il problema di ottimizzazione non è convesso, abbiamo utilizzato tre inizializzazioni. In tabella confrontiamo l'ordine dei controllori e il valore della norma sullo stesso problema, che comprende riferimento e disturbo. Hinf2 ottiene la norma nominale più bassa. Questo, però, non implica automaticamente che sia robusto rispetto alle incertezze, né che attenui il rumore di misura, che non è incluso in quel costo.
-Regia: Confrontare ordine e costo comune.
+Definito l'insieme di incertezza, passiamo alle specifiche. Sul nominale richiediamo un tempo di assestamento entro cinque secondi, una sovraelongazione entro il quindici per cento, un errore a regime entro il cinque e un accoppiamento tra i giunti entro il venticinque. Quest'ultimo misura quanto il movimento richiesto a un giunto influenza l'altro. Il modello di riferimento è un secondo ordine criticamente smorzato, con assestamento di circa 1,94 secondi: non va confuso con il limite di cinque secondi imposto al manipolatore. Per la post-analisi usiamo la norma pesata dal solo riferimento. Non disponendo di limiti hardware, valutiamo le coppie come indicatori dello sforzo di controllo. Le prove prevedono un gradino di cinque gradi, un disturbo di mezzo newton metro e rumore encoder con deviazione standard di 0,05 gradi, valutato separatamente.
+Regia: Distinguere specifiche temporali, ingressi e pesi.
 
-SLIDE 12 — μ: valore singolare strutturato
+SLIDE 9 — LQR + filtro di Kalman = LQG
 Studente: Valerio
+Tempo previsto: 0:41 (85 parole a 125 parole/min)
+Testo da pronunciare:
+Il primo controllore è LQG, che combina un regolatore LQR e un filtro di Kalman. Nel costo quadratico scegliamo Q diagonale: cento sulle posizioni dei link, uno sulle quattro velocità e zero sugli altri stati, che rimangono comunque nella dinamica. Con R pari a 0,1 penalizziamo il comando. Poiché misuriamo soltanto quattro angoli, il filtro ricostruisce i quattordici stati attraverso l'innovazione, cioè la differenza tra misura e previsione. Regolatore e osservatore vengono progettati separatamente sul nominale. Infine il prefiltro impone guadagno statico unitario sul nominale.
+Regia: Indicare Q, R, osservatore e prefiltro.
+
+SLIDE 10 — LQG e LQGI: risultati nominali
+Studente: Valerio
+Tempo previsto: 0:38 (79 parole a 125 parole/min)
+Testo da pronunciare:
+Il prefiltro del LQG non garantisce l'annullamento dell'errore a regime quando cambia la massa o agisce un disturbo costante. Per questo introduciamo due integratori dell'errore misurato e otteniamo LQGI. La tabella mostra che entrambi rispettano le quattro specifiche nominali. LQG è più rapido, con assestamento di circa 0,73 secondi; LQGI richiede circa 3,17 secondi, ma riduce l'accoppiamento tra giunti e il picco di comando nella prova riportata. L'integratore sarà particolarmente utile nelle prove con massa variabile e disturbo costante.
+Regia: Confrontare le due colonne e motivare l'integratore.
+
+SLIDE 11 — H∞: limitare il caso peggiore
+Studente: Valerio
+Tempo previsto: 0:40 (84 parole a 125 parole/min)
+Testo da pronunciare:
+Con H infinito esprimiamo gli obiettivi mediante la norma delle funzioni di trasferimento pesate. Nella sensibilità mista a un grado di libertà, W1 penalizza l'errore soprattutto a bassa frequenza, mentre W2 penalizza il comando alle frequenze più alte. Abbiamo risolto lo stesso problema con mixsyn, che costruisce automaticamente l'interconnessione, e hinfsyn, per cui abbiamo costruito esplicitamente la pianta generalizzata. Otteniamo in entrambi i casi gamma circa 0,953. Questo valore riguarda il problema di sintesi e non garantisce direttamente le specifiche temporali né la robustezza.
+Regia: Indicare i pesi e lo scarto tra le sintesi.
+
+SLIDE 12 — H∞ a due gradi di libertà e PID strutturato
+Studente: Valerio
+Tempo previsto: 0:42 (87 parole a 125 parole/min)
+Testo da pronunciare:
+Nella struttura a due gradi di libertà il riferimento e la misura entrano separatamente nel controllore. Possiamo quindi distinguere il canale di inseguimento da quello di retroazione, pur mantenendo una realizzazione con stati condivisi. Il modello desiderato definisce la risposta da seguire; nella pianta generalizzata raccogliamo riferimento e disturbo come ingressi esogeni, errore e comando pesati come uscite di prestazione. Hinf2 ha 22 stati. Abbiamo anche esplorato con hinfstruct un PID diagonale con derivata filtrata, di ordine quattro, utilizzando tre inizializzazioni perché il problema non è convesso.
+Regia: Seguire riferimento, retroazione e struttura PID.
+
+SLIDE 13 — H∞: risultati nominali
+Studente: Valerio
+Tempo previsto: 0:42 (88 parole a 125 parole/min)
+Testo da pronunciare:
+La tabella confronta i tre controllori sulla stessa norma da riferimento e disturbo e sulle quattro specifiche temporali. Hinf1 non rispetta le specifiche, soprattutto per la sovraelongazione del 125 per cento. Hinf2 ottiene la norma più piccola, circa 0,031, e soddisfa tutti e quattro i requisiti temporali. Il PID è molto più semplice, ma supera il limite di accoppiamento tra giunti. Quindi una buona norma nominale non implica automaticamente il rispetto delle specifiche temporali o la robustezza. Inoltre il rumore di misura non è compreso in questa norma.
+Regia: Leggere le tre colonne senza confondere le due norme.
+
+SLIDE 14 — μ-analysis: robustezza rispettando la struttura
+Studente: Alessio
 Tempo previsto: 0:53 (111 parole a 125 parole/min)
 Testo da pronunciare:
 Per analizzare la robustezza separiamo le incertezze in una matrice a blocchi Delta, come nella formulazione LFT vista a lezione. Una volta fissato il controllore otteniamo la struttura N-Delta. Il valore singolare strutturato mu è l'inverso della norma della più piccola perturbazione strutturata che rende singolare l'interconnessione considerata. Per la stabilità robusta vogliamo il massimo di mu inferiore a uno. Distinguiamo NS e RS, che riguardano la stabilità, da NP e RP, che riguardano anche la prestazione: qui sul solo riferimento. I risultati numerici sono espressi come limiti del margine: se quello inferiore supera uno, il requisito è garantito; se quello superiore è sotto uno, è violato. Altrimenti l'esito è inconcludente.
-Regia: Distinguere margine e mu.
+Regia: Distinguere valore singolare strutturato e margine.
 
-SLIDE 13 — D--K: sette iterazioni partendo da Hinf1
+SLIDE 15 — μ-synthesis: l’iterazione D–K
 Studente: Alessio
 Tempo previsto: 0:47 (97 parole a 125 parole/min)
 Testo da pronunciare:
 Finora abbiamo sintetizzato i controllori sul nominale. Con la D–K iteration introduciamo invece l'insieme di incertezza direttamente nella sintesi. Alterniamo la sintesi H infinito a scaling fissati e la stima del limite superiore di mu, da cui aggiorniamo gli scaling. Partiamo da Hinf1 in entrambe le rappresentazioni, mantenendo gli stessi pesi, e svolgiamo sette iterazioni. Per A il miglior picco rimane sopra uno e Mu_A non rispetta la specifica di errore a regime. Per B scende a circa 0,833. Mu_B rispetta le quattro specifiche temporali nominali e soddisfa la prestazione robusta sul riferimento in entrambe le rappresentazioni.
-Regia: Indicare il picco finale su B, sotto uno, e la colonna RP.
+Regia: Indicare i due andamenti e gli ordini finali.
 
-SLIDE 14 — La post-analisi distingue le due rappresentazioni
+SLIDE 16 — Stabilità robusta: margini a confronto su A e B
 Studente: Alessio
-Tempo previsto: 0:46 (95 parole a 125 parole/min)
+Tempo previsto: 0:53 (110 parole a 125 parole/min)
 Testo da pronunciare:
-Ora confrontiamo i margini inferiori di stabilità robusta. Per ogni riga manteniamo esattamente lo stesso controllore e cambiamo soltanto la rappresentazione delle incertezze. LQG e LQGI risultano robustamente stabili in entrambi i casi. Anche Hinf1, Mu_A e Mu_B soddisfano il requisito, mentre per Hinf2 e PID emergono criticità. Per esempio, Hinf1 ha un margine inferiore più piccolo nella rappresentazione B. Non possiamo però dedurre una classifica assoluta delle rappresentazioni: aumentando il raggio, A estende gli intervalli dei parametri reali, mentre B ammette variazioni dinamiche pesate più grandi. La copertura di B rimane verificata sui campioni.
-Regia: Confrontare A e B a controllore fissato.
+Ora confrontiamo i margini inferiori di stabilità robusta. Per ogni riga manteniamo esattamente lo stesso controllore e cambiamo soltanto la rappresentazione delle incertezze. LQG e LQGI risultano robustamente stabili in entrambi i casi. Anche Hinf1, Mu_A e Mu_B soddisfano il requisito, mentre per Hinf2 e PID emergono criticità. Per esempio, Hinf1 ha un margine inferiore più piccolo nella rappresentazione B. Non possiamo però dedurre una classifica assoluta delle rappresentazioni: aumentando il raggio, A estende gli intervalli dei parametri reali, mentre B ammette variazioni dinamiche pesate più grandi. La copertura di B rimane verificata sui campioni. Per Hinf2 in A l'esito numerico di RS rimane inconcludente, mentre in B è negativo.
+Regia: Richiamare il limite inferiore unitario.
 
-SLIDE 15 — Robustezza pesata e target temporali sono distinti
+SLIDE 17 — Quadro complessivo degli esiti
 Studente: Alessio
 Tempo previsto: 0:46 (95 parole a 125 parole/min)
 Testo da pronunciare:
 In questa tabella riassumiamo i risultati, distinguendo le specifiche temporali dalla prestazione robusta pesata. LQGI e Mu_B soddisfano RP sia in A sia in B. LQG soddisfa RP in B, mentre in A i limiti del margine comprendono uno e il risultato è inconcludente. Hinf2 e PID soddisfano NP, ma mostrano criticità di stabilità robusta. Per Hinf2 in A l'esito RS è inconcludente; in B è negativo. Hinf1 e Mu_A sono robustamente stabili, ma non rispettano la prestazione nominale pesata. Ricordiamo che NP e RP sono riferite al solo riferimento, con disturbo e rumore nulli.
-Regia: Leggere la tabella per colonne e chiudere su LQGI e Mu_B.
+Regia: Leggere per colonne e distinguere NP da RP.
 
-SLIDE 16 — Dieci impianti: la stessa fisica per tutti
+SLIDE 18 — Mu_B: il risultato della D–K a sette passi
 Studente: Valerio
-Tempo previsto: 0:40 (83 parole a 125 parole/min)
+Tempo previsto: 0:41 (86 parole a 125 parole/min)
 Testo da pronunciare:
-Per osservare concretamente gli effetti delle incertezze abbiamo estratto dieci impianti, usando lo stesso seed e le stesse combinazioni dei cinque parametri per tutti i controllori. Nel modello B ricostruiamo esattamente gli stessi attuatori attraverso le perturbazioni additive. Quindi, sullo stesso impianto e con lo stesso controllore, le risposte coincidono. A cambiare nell'analisi robusta è l'insieme complessivo delle perturbazioni ammesse. Prima di calcolare le prestazioni temporali controlliamo la stabilità interna: i casi instabili vengono conteggiati, ma non assegniamo loro un tempo di assestamento.
-Regia: Seguire la stessa quintupla da A alla ricostruzione in B.
+Approfondiamo il controllore Mu_B, ottenuto con sette iterazioni sul modello B. Il margine inferiore di prestazione robusta è circa 1,96 in A e 1,58 in B. Quindi, rispetto a ciascun insieme dichiarato, la prestazione pesata è garantita anche aumentando il raggio di incertezza di oltre il cinquanta per cento. Mu_B rispetta inoltre tutte le specifiche temporali nominali. Il compromesso è l'ordine del controllore, pari a cento, e la maggiore richiesta di comando in presenza di rumore. Non è quindi automaticamente la soluzione più semplice da implementare.
+Regia: Indicare i margini e il costo in ordine del controllore.
 
-SLIDE 17 — Tracking e disturbi sugli impianti incerti
+SLIDE 19 — Dieci impianti campione: stessa fisica per tutti
 Studente: Valerio
-Tempo previsto: 0:43 (89 parole a 125 parole/min)
+Tempo previsto: 0:42 (88 parole a 125 parole/min)
 Testo da pronunciare:
-Osserviamo ora le risposte al gradino di cinque gradi sul primo giunto; le metriche considerano anche il secondo. Per Hinf2 compare una sola risposta stabile sui dieci impianti, mentre il PID ne perde due. Abbiamo svolto anche una prova separata di reiezione del disturbo, applicando una coppia di mezzo newton metro direttamente a un link. LQGI, nel peggiore dei casi stabili considerati, rientra in circa 2,6 secondi. Queste simulazioni permettono di visualizzare la dispersione delle risposte e di individuare controesempi, ma non sostituiscono le garanzie dell'analisi robusta sull'insieme dichiarato.
-Regia: Collegare il numero di curve ai casi stabili e distinguere tracking e coppia.
+Per verificare concretamente la robustezza estraiamo dieci combinazioni dei cinque parametri incerti con seed fissato, uguali per tutti i controllori. In B ricostruiamo esattamente gli stessi attuatori mediante le perturbazioni additive. Le risposte sullo stesso impianto devono quindi coincidere. Cinque controllori sono stabili in tutti i dieci casi; Hinf2 lo è in uno soltanto e il PID in otto. Nella prova separata di disturbo, LQGI rientra in circa 2,6 secondi nel caso stabile peggiore. I campioni mostrano concretamente dispersione e controesempi, ma non sostituiscono le garanzie dell'analisi robusta.
+Regia: Indicare il conteggio dei casi stabili.
 
-SLIDE 18 — Il rumore encoder può dominare il comando
-Studente: Valerio
-Tempo previsto: 0:47 (98 parole a 125 parole/min)
-Testo da pronunciare:
-Un'altra verifica riguarda il rumore degli encoder. Il controllore interpreta il rumore come una variazione della posizione misurata e reagisce attraverso il comando. Nella prova manteniamo ciascun campione di rumore per due millisecondi. Per Hinf2 il comando agli istanti campionati è circa diciannove newton metro, ma tra i campioni compaiono picchi molto più elevati. La posizione può rimanere regolare perché attuatori e meccanica attenuano le variazioni rapide. Confrontiamo quindi sia il picco sia il valore RMS del comando. Anche i due controllori mu richiedono più sforzo rispetto a LQG. Sono richieste teoriche senza saturazione, non coppie fisicamente validate.
-Regia: Indicare il picco intercampione di Hinf2 e ricordare l’assenza di saturazioni.
-
-SLIDE 19 — Massa del secondo link e movimento non lineare
+SLIDE 20 — Modello non lineare: confronto e massa variabile
 Studente: Alessio
-Tempo previsto: 0:45 (94 parole a 125 parole/min)
+Tempo previsto: 0:44 (92 parole a 125 parole/min)
 Testo da pronunciare:
-Passiamo al modello non lineare. Ripetiamo il gradino di cinque gradi sul primo giunto per tre valori della massa del secondo link, mantenendo nominali gli attuatori. La tabella riporta l'errore residuo dopo dodici secondi. Con LQG il prefiltro è calcolato sul nominale e, agli estremi della tolleranza, rimane uno scarto di circa sei o sette per cento. LQGI, grazie all'azione integrale, corregge questo errore nei casi considerati. Si vede quindi concretamente il vantaggio dell'integratore rispetto al solo prefiltro. La massa è costante durante ciascuna simulazione e modifica tutti i termini meccanici che ne dipendono.
-Regia: Leggere i residui alle tre masse e richiamare il compromesso sull’assestamento.
+Avendo sintetizzato i controllori sul linearizzato, li verifichiamo sulle equazioni non lineari. Per un gradino di cinque gradi, le curve lineari e non lineari risultano quasi sovrapposte. Ripetiamo poi la prova con tre valori della massa del secondo link, mantenendo nominali gli attuatori. Con LQG, il prefiltro nominale lascia agli estremi della tolleranza uno scarto del sei o sette per cento a dodici secondi. LQGI, grazie all'azione integrale, lo riduce a valori prossimi a zero nei casi considerati. Si vede quindi il vantaggio dell'integratore quando la massa è diversa da quella nominale.
+Regia: Confrontare le curve e la tabella delle masse.
 
-SLIDE 20 — Regione di attrazione: una sezione empirica
+SLIDE 21 — Regione di attrazione: quanto lontano si può partire
 Studente: Alessio
-Tempo previsto: 0:48 (99 parole a 125 parole/min)
+Tempo previsto: 0:57 (119 parole a 125 parole/min)
 Testo da pronunciare:
-Abbiamo poi valutato la regione di attrazione del sistema non lineare. L'obiettivo è capire da quali condizioni iniziali il sistema riesce a tornare all'equilibrio. Studiamo una sezione del problema con cinque direzioni e tre distanze iniziali, spostando motori e link dello stesso angolo e lasciando nulli gli altri stati incrementali. I cerchi verdi indicano il raggiungimento del criterio su posizione, velocità e comando; i quadrati indicano che dopo quindici secondi il criterio non è soddisfatto. Le due croci per Hinf2 indicano simulazioni interrotte per allontanamento. Si tratta di una valutazione empirica, non di una certificazione dell'intera regione di attrazione.
-Regia: Indicare la croce a trenta gradi e spiegare la differenza rispetto al quadrato.
+Abbiamo poi valutato la regione di attrazione del sistema non lineare. L'obiettivo è capire da quali condizioni iniziali il sistema riesce a tornare all'equilibrio. Studiamo una sezione del problema con cinque direzioni e tre distanze iniziali, spostando motori e link dello stesso angolo e lasciando nulli gli altri stati incrementali. I cerchi verdi indicano il raggiungimento del criterio su posizione, velocità e comando; i quadrati indicano che dopo quindici secondi il criterio non è soddisfatto. Le due croci per Hinf2 indicano simulazioni interrotte per allontanamento. Si tratta di una valutazione empirica, non di una certificazione dell'intera regione di attrazione. Nei casi nominali considerati, cinque controllori convergono da tutte le quindici partenze, Hinf2 da tredici e il PID da nessuna.
+Regia: Spiegare simboli e limite della verifica empirica.
 
-SLIDE 21 — Simulink lineare: servo LQGI
+SLIDE 22 — Implementazione in Simulink
+Studente: Alessio
+Tempo previsto: 0:41 (86 parole a 125 parole/min)
+Testo da pronunciare:
+Abbiamo implementato otto modelli Simulink, lineari e non lineari, per LQG, LQGI, H infinito e mu. Nello schema lineare LQGI il riferimento e la posizione misurata formano l'errore da integrare. Kalman riceve le quattro misure e il comando effettivo. Nello schema non lineare la stessa legge di controllo agisce sulla dinamica completa, con blocchi separati per attuatori e meccanica. I venti collaudi salvati durano due secondi e comprendono nominale e primo campione. Verificano l'esecuzione dei modelli, non il tempo di assestamento, che misuriamo nelle prove dedicate.
+Regia: Seguire i segnali nei due schemi.
+
+SLIDE 23 — Quale controllore per quale obiettivo
 Studente: Valerio
-Tempo previsto: 0:36 (76 parole a 125 parole/min)
+Tempo previsto: 0:42 (87 parole a 125 parole/min)
 Testo da pronunciare:
-Qui mostriamo l'implementazione Simulink del servo LQGI sul modello linearizzato. Seguendo i segnali, il riferimento entra nel calcolo dell'errore che viene integrato. Le misure alimentano l'osservatore e il calcolo dell'errore, mentre l'osservatore riceve anche il comando effettivo. La pianta rappresenta la dinamica del manipolatore e riceve separatamente il disturbo lato link. Quando variamo la massa, cambiano le matrici della pianta ma non quelle dell'osservatore nominale. Questo schema ci permette di verificare la coerenza con l'implementazione MATLAB.
-Regia: Seguire riferimento, misure, comando e disturbo lato link.
+Non esiste un controllore migliore in assoluto. LQG è rapido e relativamente semplice, ma conserva un errore a regime al variare della massa. LQGI è una buona scelta per la precisione, perché rispetta le specifiche nominali e la prestazione robusta in A e B. Mu_B offre margini robusti maggiori, al prezzo di un ordine elevato e di più comando sotto rumore. Hinf1 e Mu_A restano robustamente stabili, ma non soddisfano la prestazione nominale pesata. Hinf2 e PID, nonostante alcuni buoni risultati nominali, mostrano criticità di stabilità robusta.
+Regia: Confrontare i profili dei sette controllori.
 
-SLIDE 22 — Simulink non lineare: la stessa legge di controllo
-Studente: Valerio
-Tempo previsto: 0:40 (83 parole a 125 parole/min)
-Testo da pronunciare:
-Nel modello Simulink non lineare utilizziamo la stessa legge di controllo sulle equazioni complete del manipolatore. Abbiamo salvato venti collaudi della durata di due secondi, considerando il nominale e il primo impianto campionato, e includendo entrambi i controllori della D–K. Verifichiamo il raggiungimento del tempo finale, che gli stati rimangano finiti e che gli Scope acquisiscano i segnali. Questi collaudi verificano l'esecuzione dei modelli, non certificano l'assestamento. Per le prestazioni temporali e per i picchi di comando tra campioni utilizziamo le simulazioni dedicate.
-Regia: Chiarire il ruolo del campione 1 e la lettura dei due secondi di Scope.
-
-SLIDE 23 — Conclusioni e limiti verificati
+SLIDE 24 — Conclusioni e limiti
 Studente: Valerio
 Tempo previsto: 0:51 (106 parole a 125 parole/min)
 Testo da pronunciare:
 Concludendo, abbiamo confrontato due rappresentazioni delle stesse sorgenti di incertezza: parametrica in A e dinamica additiva aggregata per gli attuatori in B. LQG e LQGI rispettano le specifiche temporali nominali; LQGI soddisfa anche la prestazione robusta in entrambe le famiglie. Con la D–K otteniamo Mu_B, che migliora i margini rispetto a Hinf1 e soddisfa RP in A e B. Il prezzo è un controllore di ordine più elevato e una maggiore richiesta di comando in presenza di rumore. Rimangono tre limiti: la copertura di B è verificata sui campioni, la regione di attrazione è valutata empiricamente e non abbiamo considerato saturazioni né effettuato prove sul robot.
-Regia: Chiudere con LQGI e Mu_B e con i limiti sperimentali.
+Regia: Chiudere sui risultati e sui limiti.
+
+SLIDE 25 — Grazie per l’attenzione
+Studente: Valerio
+Tempo previsto: 0:04 (9 parole a 125 parole/min)
+Testo da pronunciare:
+Grazie per l'attenzione. Siamo a disposizione per le domande.
+Regia: Fine del percorso principale.
+
+APPENDICE — SLIDE DI APPROFONDIMENTO (fuori dal tempo principale)
+
+SLIDE 26 — Perché questa matrice Q è semplice
+Studente: Entrambi
+Tempo previsto: solo su richiesta
+Testo da pronunciare:
+Le posizioni dei link hanno peso cento, le velocità peso uno, gli altri stati peso nullo. Per esempio, un errore di posizione di 0,1 radianti dà lo stesso contributo quadratico di una velocità di un radiante al secondo. R pari a 0,1 penalizza il comando. È una scelta semplice a priori, verificata sulla risposta nominale, non un'ottimizzazione dei pesi.
+Regia: Usare solo per rispondere alle domande.
+
+SLIDE 27 — Filtro di Kalman e poli della chiusura LQG
+Studente: Entrambi
+Tempo previsto: solo su richiesta
+Testo da pronunciare:
+Variando la covarianza di misura si modifica la fiducia del filtro nelle misure. Una maggiore fiducia tende a rendere la stima più rapida ma può trasferire più rumore al comando. La slide confronta gli errori RMS di stima e misura; inoltre i poli del sistema nominale in anello chiuso coincidono con l'unione dei poli del regolatore e dell'osservatore, come previsto dal principio di separazione.
+Regia: Usare solo per rispondere alle domande.
+
+SLIDE 28 — Architettura LQGI e comando sotto disturbo
+Studente: Entrambi
+Tempo previsto: solo su richiesta
+Testo da pronunciare:
+L'integratore accumula la differenza tra riferimento e posizione misurata. Il controllore ha quattordici stati stimati e due integrali, mentre il sistema chiuso ne ha trenta. Se il sistema converge, l'errore misurato a regime è nullo. In presenza di saturazioni andrebbe valutata una strategia anti-windup, assente nel nostro modello.
+Regia: Usare solo per rispondere alle domande.
+
+SLIDE 29 — H∞: sensibilità e reiezione del disturbo
+Studente: Entrambi
+Tempo previsto: solo su richiesta
+Testo da pronunciare:
+Le curve mostrano i valori singolari delle funzioni di sensibilità e sensibilità complementare associate al canale di retroazione. I picchi elevati di Hinf2 e PID sono un indicatore di fragilità, coerente con i risultati di analisi robusta; non costituiscono da soli una certificazione del margine strutturato. Il grafico di destra mostra la risposta al disturbo di coppia lato link.
+Regia: Usare solo per rispondere alle domande.
+
+SLIDE 30 — Rumore sugli encoder e sforzo di comando
+Studente: Entrambi
+Tempo previsto: solo su richiesta
+Testo da pronunciare:
+Un'altra verifica riguarda il rumore degli encoder. Il controllore interpreta il rumore come una variazione della posizione misurata e reagisce attraverso il comando. Nella prova manteniamo ciascun campione di rumore per due millisecondi. Per Hinf2 il comando agli istanti campionati è circa diciannove newton metro, ma tra i campioni compaiono picchi molto più elevati. La posizione può rimanere regolare perché attuatori e meccanica attenuano le variazioni rapide. Confrontiamo quindi sia il picco sia il valore RMS del comando. Anche i due controllori mu richiedono più sforzo rispetto a LQG. Sono richieste teoriche senza saturazione, non coppie fisicamente validate. La prova usa riferimento e disturbo nulli; il rumore ha deviazione standard 0,05 gradi.
+Regia: Usare solo per rispondere alle domande.
+
+SLIDE 31 — Simulink: Scope dei collaudi non lineari
+Studente: Entrambi
+Tempo previsto: solo su richiesta
+Testo da pronunciare:
+Questi Scope provengono dai collaudi Simulink di due secondi, sul nominale e sul primo impianto campione. Il gradino è applicato dopo un secondo. Il comando dei controllori mu risulta molto sensibile al rumore. Questi grafici mostrano il comportamento qualitativo; per assestamento e picchi intercampione utilizziamo le simulazioni MATLAB dedicate.
+Regia: Usare solo per rispondere alle domande.
 
 APPENDICE — POSSIBILI DOMANDE E RISPOSTE
 Perché m2 non modifica soltanto G?
