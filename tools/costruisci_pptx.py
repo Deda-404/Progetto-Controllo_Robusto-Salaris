@@ -1,6 +1,7 @@
 """Costruisce la versione PowerPoint delle slide dal PDF beamer.
 
-Ogni slide diventa un'immagine a pagina intera con il testo orale nelle note.
+Ogni slide diventa un'immagine a pagina intera con il testo orale storico nelle note.
+Per il PowerPoint ristrutturato d'esame usare tools/sincronizza_note_esame.py.
 La tabella degli esiti (slide 15) resta modificabile: lo sfondo viene preso da
 una compilazione in cui le celle sono \\phantom, e la tabella PowerPoint viene
 posizionata sulle stesse coordinate misurate nel PDF (regole e testo).
@@ -129,7 +130,7 @@ def main():
         tabella = celle_tabella()
         estensioni = colonne(PRES / "main.pdf", len(tabella[0]), SLIDE_TABELLA)
         testi = re.findall(r"SLIDE \d+ — [^\n]*\n[^\n]*\n[^\n]*\nTesto da pronunciare:\n([^\n]*)",
-                           (OUT / "Presentazione_orale.txt").read_text(encoding="utf-8"))
+                           (OUT / "archivio" / "Presentazione_orale_beamer_23.txt").read_text(encoding="utf-8"))
         assert len(immagini) == len(testi) == 23
 
         pres = Presentation()
