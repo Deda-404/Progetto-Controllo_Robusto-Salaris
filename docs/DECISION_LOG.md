@@ -2569,4 +2569,4 @@ LQG e Mu_B passano ora NP sul riferimento. Entrambi soddisfano RS in A e B. Solo
 
 **Decisione proposta.** Mo(s)=2.25/(s+1.5)², Wu(s)=0.03(s+20)/(s/100+20).
 
-**Conseguenze.** Comando sotto rumore ridotto di uno-cinque ordini di grandezza per tutti i controllori H∞/μ, LQGI e Mu_B conservano NP/RS/RP su A e B, PID conserva NP e Ts ≤ 5 s. LQG perde NP per effetto del nuovo Mo; la D–K su A degenera (Mu_A con comando nullo) e andrebbe rivista (per esempio ripartendo da un altro K0) prima di adottare la proposta.
+**Conseguenze.** Comando sotto rumore ridotto di uno-cinque ordini di grandezza per tutti i controllori H∞/μ, LQGI e Mu_B conservano NP/RS/RP su A e B, PID conserva NP e Ts ≤ 5 s. LQG perde NP (norma 1.81 con il solo nuovo Mo, 99.6 con il nuovo Wu, che pesa il suo comando rapido); la D–K su A degenera (Mu_A con comando nullo) e andrebbe rivista (per esempio ripartendo da un altro K0) prima di adottare la proposta.

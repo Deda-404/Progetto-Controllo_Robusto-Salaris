@@ -3381,3 +3381,4 @@ Decisione di Valerio dopo la prova con il Wu forte: tenere Mo=2.25/(s+1.5)² e p
 - Restano invariati NP/RS/RP di LQGI e Mu_B (PASS su A e B; picco D–K su B 1.22, prima 0.83). PID: NP PASS e Ts 4.97 s. Hinf2 stabile su 9/11 impianti (prima 2/11), NP PASS, RS FAIL.
 - Peggiorano: LQG perde NP (norma 99.6); la D–K su A si blocca a μ 6.68 e Mu_A ha comando nullo (errore statico 100%); Hinf1 sovraelongazione 413% ed errore statico 49%.
 - Confronto in `tools/confronto_wu_mo/` (PNG, `riassunto_tre_versioni.csv`); il confronto del Wu forte è in `tools/confronto_wu_mo/wu_forte/`. Stato PARTIAL: in attesa di decisione del gruppo; relazione e slide non aggiornate.
+- Precisazione: la NP usa la sola mappa Tzr (ingresso r, d=0, rumore=0; uscite We(q−Mo r) e Wu u). Per LQG il nuovo Mo porta la norma a 1.81; il valore 99.6 deriva soprattutto dal nuovo Wu, che pesa il comando rapido di LQG.
