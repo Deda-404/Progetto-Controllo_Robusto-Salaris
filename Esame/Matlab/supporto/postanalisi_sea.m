@@ -101,8 +101,18 @@ for k=1:numel(K)
             RP=struct('LowerBound',0,'UpperBound',RS.UpperBound); metodo="LIMITE_DA_RS";
         else
             rng(p.seed,'twister');
-            [RP,worstRP]=robgain(Tz,1);
-            metodo="robgain";
+            try
+                [RP,worstRP]=robgain(Tz,1);
+                metodo="robgain";
+            catch errore
+                % Limite superiore di mu non valido con l'opzione
+                % predefinita: si ripete con l'opzione 'a' di mussv
+                % (piu accurata), come suggerito da MATLAB.
+                fprintf('  robgain: %s Ripetizione con opzione ''a''.\n',errore.message);
+                rng(p.seed,'twister');
+                [RP,worstRP]=robgain(Tz,1,robOptions('MussvOptions','a'));
+                metodo="robgain_a";
+            end
             % Se i limiti risultano invertiti (problema numerico del
             % calcolo di mu), si ripete con l'opzione 'm9' di mussvi.
             if RP.LowerBound>RP.UpperBound
