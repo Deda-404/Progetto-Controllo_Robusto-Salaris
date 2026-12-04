@@ -40,17 +40,17 @@ opzioni=connectOptions('Simplify',false);
 % guadagno misura -> comando ad alta frequenza non viene penalizzato.
 % Fase "semplice": solo il riferimento r (nessun disturbo, nessun rumore).
 % Fase "completa": anche il disturbo d e il rumore n (se p.Wn>0).
-misure=nomi(1:ny); ingressi={'r1','r2','d1','d2'};
+misure=nomi(1:ny); ingressi={'r1','r2','d1','d2'}; rumore={};
 if p.fase=="semplice",ingressi={'r1','r2'};end
 if p.fase=="completa" && p.Wn>0
     misure=cellstr("yn"+(1:ny));
     for j=1:ny
-        blocchi{end+1}=sumblk(char("yn"+j+"="+nomi{j}+"+nn"+j)); %#ok<AGROW>
-        Wn=ss(p.Wn); Wn.InputName={char("n"+j)}; Wn.OutputName={char("nn"+j)}; blocchi{end+1}=Wn; %#ok<AGROW>
+        rumore{end+1}=sumblk(char("yn"+j+"="+nomi{j}+"+nn"+j)); %#ok<AGROW>
+        Wn=ss(p.Wn); Wn.InputName={char("n"+j)}; Wn.OutputName={char("nn"+j)}; rumore{end+1}=Wn; %#ok<AGROW>
     end
     ingressi=[ingressi,cellstr("n"+(1:ny))];
 end
-P=connect(blocchi{:},[ingressi,{'u1','u2'}],[z,{'r1','r2'},misure],opzioni);
+P=connect(blocchi{:},rumore{:},[ingressi,{'u1','u2'}],[z,{'r1','r2'},misure],opzioni);
 CL=[];
 if ~isempty(K)
     K.InputName=[{'r1','r2'},cellstr("ym"+(1:ny))]; K.OutputName={'u1','u2'};
