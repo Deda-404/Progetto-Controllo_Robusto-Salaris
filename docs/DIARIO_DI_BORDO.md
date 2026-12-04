@@ -3422,3 +3422,4 @@ Richiesta di Valerio: rileggere la traccia (LQG e LQGI non vanno sottoposti a mu
 - Punto 4 (fase semplice): nessun H∞ ha RS su A o B (migliore Hinf1, 0.577/0.440); Mu_A RS 1.71/1.27 e RP 1.50/1.06, Mu_B RS 2.29/2.02 e RP 1.75/1.53. Fase completa: Mu_B RS e RP su A e B, Mu_A RP FAIL su B (0.909).
 - Presentazione: modifiche minime sulle slide esistenti (pesi, H∞ senza Mo, D–K, quadro degli esiti, impianti, RAS, conclusioni), slide 16 dedicata al punto 4, nuova slide 23 sul caso completo (32 slide, 26 principali). Discorso e note del relatore aggiornati; `sincronizza_note_esame.py` portato a 32 note.
 - Quality gate: relazione PASS (compilazione), note PASS (`--check`). Stato PARTIAL: in attesa di revisione del gruppo.
+- 04.12.2026 sera: aggiunta in appendice la slide 31 "Perché la D–K su A si bloccava" (17 contro 8 occorrenze, μ fermo a 19.6 contro discesa a 0.799), con note; presentazione a 33 slide (26 principali, 7 di approfondimento), note sincronizzate.
