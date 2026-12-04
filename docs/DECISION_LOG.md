@@ -2552,3 +2552,13 @@ LQG e Mu_B passano ora NP sul riferimento. Entrambi soddisfano RS in A e B. Solo
 **Alternative.** Esportare i modelli del 4 novembre da R2026b (nessuna installazione disponibile); consegnare in R2026b dichiarando il requisito.
 
 **Conseguenze.** I modelli si aprono in R2026a e nelle release successive. Le modifiche per i campioni (m2, Gact1/Gact2) restano applicate in memoria dal runner, come già previsto. `LQG_linear_sim` richiede anche DSP System Toolbox. I collaudi Simulink vanno ripetuti con i nuovi file.
+
+## 2026-12-04 — Peso Wu di secondo ordine e Mo a 1.5 rad/s
+
+**Stato** — Proposta, non adottata: in attesa di decisione del gruppo.
+
+**Decisione proposta.** Wu(s)=0.05((s+20)/(s/100+20))², Mo(s)=2.25/(s+1.5)².
+
+**Alternative.** Wu del primo ordine con Wu(∞) fino a 30 (il rumore→comando di Hinf2 e PID resta 10³–10⁸); Wu più forte (ku 0.1, ωU 10), che porta il PID a 0.13 N m ma lo rende stabile su 5 impianti su 10; canale di rumore Wn sulla misura in `interconnessione_sea` (paragrafo 8.10), escluso dalla richiesta.
+
+**Conseguenze.** Comando sotto rumore risolto per tutti i controllori H∞/μ; Hinf2 diventa l'unico controllore con NP, RS e RP su A e B. Il peso ad alta frequenza molto grande (Wu(∞)=500) rende però la soglia NP irraggiungibile per i controllori non progettati con esso (LQG, LQGI) e porta le D–K a soluzioni con comando quasi nullo e tracking perso (Mu_B errore statico 98%). Dati in `tools/confronto_wu_mo/riassunto_prima_dopo.csv`.

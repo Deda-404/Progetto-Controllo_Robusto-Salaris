@@ -3359,3 +3359,14 @@ Richiesta di Valerio: sostituire `File_di_Funzioni_Progetto-Accorpati` con una c
 - `Esame/Elaborati/`: relazione finale (ricompilata con i nuovi percorsi nelle appendici B, C, D e nel Capitolo 1) e presentazione ristrutturata del 01.12.2026 (PPTX e PDF, identici a `presentation/ristrutturata/`).
 - Non inclusi nella consegna: `risultati/candidati_riferimento.csv`, `candidati_specifiche.csv` (campagne precedenti, non prodotti dal codice attuale), `simulink_autonomo.csv` (prova manuale), `risultati/README.md`, `LEGGIMI.txt`, `MANIFEST_SHA256.json` (ora scritto in `delivery/`), testo orale e traccia. `Presentazione_orale.txt` spostato in `presentation/`. Restano nella cronologia Git.
 - Aggiornati i percorsi in README, AGENTS.md, `.gitignore`, `tools/` ed esportatori delle figure.
+
+## 2026-12-04 — Wu e Mo corretti contro il comando sotto rumore (proposta, non adottata)
+
+Richiesta di Valerio: Wu penalizza poco il comando ad alta frequenza (Wu(∞)=0.018) e Mo=9/(s+3)² è ancora tarato su Ts=2 s mentre la specifica è 5 s. Modificati solo Wu e Mo, rifatte sintesi e prove.
+
+- Tre studi rapidi (`tools/studio_wu_mo.m`, 23 candidati su Hinf1, Hinf2, PID; CSV `studio_wu_mo*.csv`). Wu del primo ordine non basta: la pianta attenua il canale d→q a ~1/s², quindi serve un peso che salga di 40 dB/decade.
+- Scelto Wu=0.05((s+20)/(s/100+20))² (nuovo parametro `p.nWu`=2, aggiunto in coda alla firma) e Mo=2.25/(s+1.5)² (Ts ≈ 3.9 s).
+- Campagna `run_all('completa')` in R2026a sul PC di Valerio: 1826 s, 8/8 verifiche PASS, 20/20 collaudi Simulink PASS.
+- Esito: il picco del comando sotto rumore scende sotto 0.2 N m per Hinf1, Hinf2, Mu_A, Mu_B (prima fino a 3.7·10⁵) e a 9 N m per il PID (prima 1.1·10³). Hinf2 passa NP, RS e RP su A e B ed è stabile su 11/11 impianti (prima 2/11).
+- Problemi nuovi: NP sul riferimento fallisce per LQG (norma 1.7·10⁴), LQGI (5.6), PID (2.8), Mu_A (3.8), Mu_B (6.5); LQGI e Mu_B perdono RP. Le D–K non convergono (picco μ 4.25 su A, 6.66 su B, prima 1.57 e 0.83): Mu_B ha errore statico 98% e Mu_A 55%, Hinf1 85% con sovraelongazione 671%. PID: Ts 9.3 s, RAS 7/15.
+- Confronto in `tools/confronto_wu_mo/` (3 PNG, `tracce_rumore.csv`, `riassunto_prima_dopo.csv`). Quality gate: rumore PASS, prestazioni FAIL. Stato PARTIAL: la modifica resta sul branch in attesa di decisione del gruppo.
