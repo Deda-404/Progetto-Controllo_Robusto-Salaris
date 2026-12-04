@@ -2580,3 +2580,33 @@ LQG e Mu_B passano ora NP sul riferimento. Entrambi soddisfano RS in A e B. Solo
 **Motivazione.** Coerenza con la mixed sensitivity del corso (NP ⇔ ‖[We S; Wu KS]‖∞ < 1) e con la richiesta del docente di procedere dal caso semplice a quello con disturbi e rumore. Il comando elevato sotto rumore di Hinf2, PID e D–K era dovuto all'assenza del rumore fra gli ingressi della sintesi 2-DoF; aumentare Wu non lo risolve senza perdere NP. La banda di We segue la specifica Ts = 5 s. Motivazione di Wu in `tools/confronto_wu_mo/README.md`.
 
 **Conseguenze.** Vedi diario del 04.12.2026: Hinf2 diventa robusto (NP/RS/RP PASS), rumore → comando sotto 2.1 N m per tutti; LQGI perde RP, PID perde NP di poco e supera Ts, la D–K su A resta sopra 1 (2.64). Relazione e slide da aggiornare se adottata.
+
+## 2026-12-04 — D–K del corso, We coerente con le specifiche, Wn fisico e verifica sulla mappa della sintesi
+
+**Stato** — Proposta sul branch, in attesa di revisione del gruppo. Aggiorna la proposta precedente dello stesso giorno (errore rispetto al riferimento, sintesi in due fasi).
+
+**Decisione proposta.**
+- We = (s/1.5 + 1)/(s + 0.05) (As = ess, Ms = 1.5, ωB = 1 rad/s).
+- Wn = σy/rAmp = 0.01, con vincolo Wn/As < 1.
+- musyn con le opzioni dell'esercitazione `DK_Iteration_musyn` (D = I, MixedMU, MaxIter 20, fit predefinito).
+- Post-analisi sulla mappa della sintesi della fase corrente.
+- LFT di m2 e wn ridotta al numero minimo di occorrenze, a parità di modello.
+
+**Alternative considerate.**
+- Avvio della D–K da Hinf1: evita il blocco su A, ma non è la procedura del corso.
+- Dichiarare Mu_B come unico controllore robusto e lasciare Mu_A non convergente.
+- Modificare il modello di incertezza A.
+- DG diagonali per contenere i tempi: con la LFT ridotta non serve.
+
+**Motivazione.**
+- Con As = 0.15 e Ms = 3 la NP ammetteva errore a regime del 15% e margini bassi, contro una specifica del 5%.
+- Con Wn costante il rumore entra sull'errore pesato a frequenza zero con guadagno Wn/As: con 0.1/0.05 = 2 la NP sulla mappa completa è impossibile per ogni controllore con azione integrale.
+- La D–K da D = I su A si bloccava a μ = We(0) per lo sbilanciamento della LFT (17 occorrenze). Con 8 occorrenze converge a μ < 1 in entrambe le fasi.
+- La verifica sulla stessa mappa della sintesi rende NP e γ/μ confrontabili.
+
+**Conseguenze.**
+- μ di sintesi: 0.80/0.80 nella fase semplice e 0.85/0.82 nella completa.
+- Mu_B: NP, RS e RP PASS su A e B in entrambe le fasi. Mu_A: RP PASS su A.
+- Hinf2 perde RS nella fase completa (3/11 impianti stabili).
+- Il comando sotto rumore dei controllori μ sale a 8–10 N m di picco. Un Wn dipendente dalla frequenza, basso in continua e alto in alta frequenza, è la variante naturale da valutare.
+- Relazione e slide da aggiornare se adottata.

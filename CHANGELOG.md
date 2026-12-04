@@ -4,6 +4,7 @@ Tutte le modifiche tecniche rilevanti del progetto sono documentate in questo fi
 
 ## Unreleased
 
+- (Branch, proposta) D–K con le opzioni del corso (musyn da D = I, MixedMU, 20 iterazioni, ordini di fit predefiniti); We = (s/1.5 + 1)/(s + 0.05) coerente con ess, Ts e i margini; Wn = σy/rAmp = 0.01 con vincolo Wn/As < 1; post-analisi sulla stessa mappa della sintesi (`Tzr_v1` fase semplice, `Tzrdn_v1` fase completa); LFT di A ridotta da 17 a 8 occorrenze a parità di modello. μ di sintesi 0.80/0.80 (semplice) e 0.85/0.82 (completa); RP PASS per Mu_B su A e B e per Mu_A sulla propria famiglia.
 - (Branch, proposta) Tolto Mo: errore e = r − q; sintesi in due fasi (solo r; r, d e rumore y = q + 0.1·n); We a 1 rad/s; Wu invariato; ripiego di robgain sull'opzione 'a'. Confronto in `tools/confronto_wu_mo/riassunto_senza_mo.csv`.
 - (Branch, proposta) Mo=2.25/(s+1.5)² e Wu=0.03(s+20)/(s/100+20): rumore→comando ridotto, LQGI e Mu_B invariati in NP/RP, LQG perde NP, Mu_A degenere. Confronto in `tools/confronto_wu_mo/riassunto_tre_versioni.csv`.
 - (Branch, scartato) Wu di secondo ordine 0.05((s+20)/(s/100+20))² e Mo=2.25/(s+1.5)²: comando sotto rumore ridotto di 2–6 ordini di grandezza, ma NP perso da 5 controllori e D–K degeneri. Studi in `tools/studio_wu_mo.m`, confronto in `tools/confronto_wu_mo/`.

@@ -152,7 +152,7 @@ def main():
           "Risultati in frequenza sul nominale. Tutte le chiusure sono internamente stabili.",
           "tab:cap8-norme")
     robust=read("confronto_robusto_r")
-    assert len(robust) == 14 and all(x["Mappa"] == "Tzr_v1" for x in robust)
+    assert len(robust) == 14 and len({x["Mappa"] for x in robust}) == 1 and robust[0]["Mappa"] in ("Tzr_v1", "Tzrdn_v1")
     caption=(r"Post-analisi sul solo riferimento. La norma è quella di $T_{zr}$ sul nominale. "
              r"Si riportano gli intervalli e gli esiti sulle famiglie A e B.")
     if any(x["RS"] == "INCONCLUDENTE" or x["RP_r"] == "INCONCLUDENTE" for x in robust):

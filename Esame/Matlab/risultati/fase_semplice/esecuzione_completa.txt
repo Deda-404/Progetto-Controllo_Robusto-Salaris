@@ -63,20 +63,21 @@ CARE 7.44e-13; separazione 1.99e-13.
 LQGI: 30 poli stabili; CARE 1.27e-12.
 
 --- progetto_hinf_tre_controllori ---
-Final: Failed to enforce closed-loop stability (max Re(s) = 0.12)
-Final: Peak gain = 0.831, Iterations = 331
-Final: Peak gain = 0.824, Iterations = 228
+Final: Failed to enforce closed-loop stability (max Re(s) = 0.26)
+Final: Peak gain = 1.19, Iterations = 213
+       Some closed-loop poles are marginally stable (decay rate near 1e-07)
+Final: Peak gain = 1.19, Iterations = 250
 NUOVE SINTESI, stessi pesi; candidati separati
     Controllore    Ordine     NS      NormaComune    GuadagnoRumoreComando
     ___________    ______    _____    ___________    _____________________
 
-    "Hinf1"          18      true       0.90765             222.11        
-    "Hinf2"          18      true        0.4048             2347.8        
-    "PID_nuovo"       4      true       0.98201              27508        
+    "Hinf1"          18      true         1.469             321.89        
+    "Hinf2"          18      true       0.72119             3615.6        
+    "PID_nuovo"       4      true        1.6232              10671        
 
 
 --- progetto_mu ---
-D-K dedicata A_parametrico, 7 iterazioni.
+D-K dedicata A_parametrico, al piu 20 iterazioni.
 
 
 DG-K ITERATION SUMMARY:
@@ -84,17 +85,27 @@ DG-K ITERATION SUMMARY:
                        Robust performance                 Fit order
 -------------------------------------------------------------------
   Iter         K Step       Peak MU       DG Fit           D      G
-    1       2.995e+04        6.414        9.532           36    190
-    2           4.168        3.323         13.1           36    198
-    3           3.163        2.415        10.42           42    202
-    4           2.387        2.153         3.14           38    162
-    5           2.111        1.991        2.987           50    180
-    6           1.871        1.776        5.311           46    180
-    7           1.869         1.73        5.868           44    192
+    1           1.836        1.618        1.803           36     68
+    2           1.615        1.334         1.36           72     86
+    3            1.18        1.145        1.895           62     86
+    4           1.189        1.116        1.247           90     94
+    5           1.071        1.054        1.117           80    104
+    6           1.008       0.9849        1.076           90    106
+    7          0.9904        0.956        1.096           74     88
+    8          0.9859       0.9626        1.018           76     90
+    9          0.9129       0.8975        1.052           82    124
+   10          0.9029       0.8896        0.958           86    122
+   11          0.8436       0.8364       0.9477           68    120
+   12          0.8361       0.8312       0.8804           68    126
+   13          0.8194       0.8161        1.063           86    126
+   14          0.8235       0.8113        0.916           82    150
+   15          0.8071        0.799       0.9765           74    120
+   16          0.8155       0.8062       0.9875           72    120
+   17          0.8123       0.8035       0.8903           80    104
 
-Best achieved robust performance: 1.73
+Best achieved robust performance: 0.799
 
-D-K dedicata B_concentrato, 7 iterazioni.
+D-K dedicata B_concentrato, al piu 20 iterazioni.
 
 
 DG-K ITERATION SUMMARY:
@@ -102,62 +113,64 @@ DG-K ITERATION SUMMARY:
                        Robust performance                 Fit order
 -------------------------------------------------------------------
   Iter         K Step       Peak MU       DG Fit           D      G
-    1           423.4        3.729        8.414           16     22
-    2           2.661        1.798        2.551           18     30
-    3           1.512        1.319        1.399           24     26
-    4           1.055        1.004        1.118           24     38
-    5          0.8918       0.8662        1.254           22     34
-    6          0.7583       0.7487         1.23           24     38
-    7          0.7109       0.7117       0.9975           24     50
+    1           9.192        4.726        4.763            8     12
+    2           1.247        1.035        1.064           40     28
+    3           1.034       0.9902         1.02           38     14
+    4          0.9004       0.8847       0.9341           44     24
+    5           0.832       0.8258       0.8764           46     24
+    6          0.8157       0.8107         0.89           46     28
+    7          0.8136        0.807       0.9091           42     32
+    8          0.8022        0.799       0.8324           42     28
+    9             0.8       0.7965       0.8191           42     22
+   10          0.8002       0.7955       0.8195           42     24
 
-Best achieved robust performance: 0.712
+Best achieved robust performance: 0.796
 
 Post-analisi LQG / A_parametrico / Tzr_v1
-  norma Tzr_v1 0.68436976 / [r;d] 3.0781924, RS [1.51156, 1.56647], RP [0.975925, 1.17643] INCONCLUDENTE (robgain)
+  norma Tzr_v1 0.96095152 / [r;d] 9.2345652, RS [1.55651, 1.55993], RP [0.427638, 0.428498] FAIL (robgain)
 Post-analisi LQG / B_concentrato / Tzr_v1
-  norma Tzr_v1 0.68436976 / [r;d] 3.0781924, RS [1.28635, 1.28893], RP [1.11015, 1.11237] PASS (robgain)
+  norma Tzr_v1 0.96095152 / [r;d] 9.2345652, RS [1.28644, 1.28902], RP [0.405261, 0.406151] FAIL (robgain)
 Post-analisi LQGI / A_parametrico / Tzr_v1
-  robgain: Invalid MU upper bound. Use the 'a' rather than 'G' option for greater accuracy. Ripetizione con opzione 'a'.
-  norma Tzr_v1 0.96251177 / [r;d] 0.96794797, RS [1.43731, 1.49263], RP [0.679166, 0.683344] FAIL (robgain_a)
+  norma Tzr_v1 1.0405117 / [r;d] 1.0463893, RS [1.48963, 1.49312], RP [0, 0] FAIL (NP_FAIL)
 Post-analisi LQGI / B_concentrato / Tzr_v1
-  norma Tzr_v1 0.96251177 / [r;d] 0.96794797, RS [1.21479, 1.21731], RP [0.663306, 0.664641] FAIL (robgain)
+  norma Tzr_v1 1.0405117 / [r;d] 1.0463893, RS [1.21459, 1.21702], RP [0, 0] FAIL (NP_FAIL)
 Post-analisi Hinf1 / A_parametrico / Tzr_v1
-  norma Tzr_v1 0.80313566 / [r;d] 0.90765277, RS [1.47222, 1.48904], RP [0.133949, 0.172377] FAIL (robgain)
+  norma Tzr_v1 1.2580418 / [r;d] 1.4690352, RS [0.577026, 0.57861], RP [0, 0] FAIL (NP_FAIL)
 Post-analisi Hinf1 / B_concentrato / Tzr_v1
-  norma Tzr_v1 0.80313566 / [r;d] 0.90765277, RS [1.06357, 1.06724], RP [0.140564, 0.141163] FAIL (robgain)
+  norma Tzr_v1 1.2580418 / [r;d] 1.4690352, RS [0.439874, 0.440779], RP [0, 0] FAIL (NP_FAIL)
 Post-analisi Hinf2 / A_parametrico / Tzr_v1
-  norma Tzr_v1 0.40473362 / [r;d] 0.40479795, RS [0.382552, 0.388589], RP [0, 0.388589] FAIL (LIMITE_DA_RS)
+  norma Tzr_v1 0.72110991 / [r;d] 0.72118729, RS [0.419523, 0.421257], RP [0, 0.421257] FAIL (LIMITE_DA_RS)
 Post-analisi Hinf2 / B_concentrato / Tzr_v1
-  norma Tzr_v1 0.40473362 / [r;d] 0.40479795, RS [0.364565, 0.365295], RP [0, 0.365295] FAIL (LIMITE_DA_RS)
+  norma Tzr_v1 0.72110991 / [r;d] 0.72118729, RS [0.281844, 0.282408], RP [0, 0.282408] FAIL (LIMITE_DA_RS)
 Post-analisi PID / A_parametrico / Tzr_v1
-  norma Tzr_v1 0.82435712 / [r;d] 0.98200634, RS [0.27458, 0.275676], RP [0, 0.275676] FAIL (LIMITE_DA_RS)
+  norma Tzr_v1 1.1893147 / [r;d] 1.6232137, RS [0.215604, 0.216733], RP [0, 0] FAIL (NP_FAIL)
 Post-analisi PID / B_concentrato / Tzr_v1
-  norma Tzr_v1 0.82435712 / [r;d] 0.98200634, RS [0.198944, 0.199342], RP [0, 0.199342] FAIL (LIMITE_DA_RS)
+  norma Tzr_v1 1.1893147 / [r;d] 1.6232137, RS [0.156809, 0.157126], RP [0, 0] FAIL (NP_FAIL)
 Post-analisi Mu_A / A_parametrico / Tzr_v1
-  norma Tzr_v1 1.4420148 / [r;d] 1.4437692, RS [1.44439, 1.48054], RP [0, 0] FAIL (NP_FAIL)
+  norma Tzr_v1 0.77722922 / [r;d] 1.1861365, RS [1.71081, 1.71907], RP [1.50483, 1.5106] PASS (robgain)
 Post-analisi Mu_A / B_concentrato / Tzr_v1
-  norma Tzr_v1 1.4420147 / [r;d] 1.4437688, RS [1.42619, 1.42905], RP [0, 0] FAIL (NP_FAIL)
+  norma Tzr_v1 0.77722922 / [r;d] 1.1861365, RS [1.27302, 1.27559], RP [1.06079, 1.06292] PASS (robgain)
 Post-analisi Mu_B / A_parametrico / Tzr_v1
-  norma Tzr_v1 0.56856307 / [r;d] 0.63950846, RS [1.5644, 1.64167], RP [1.52078, 1.6037] PASS (robgain)
+  norma Tzr_v1 0.78806488 / [r;d] 5.9157389, RS [2.28713, 2.31998], RP [1.75337, 1.84808] PASS (robgain)
 Post-analisi Mu_B / B_concentrato / Tzr_v1
-  norma Tzr_v1 0.56856307 / [r;d] 0.63950846, RS [1.48556, 1.48858], RP [1.44906, 1.45196] PASS (robgain)
-    Controllore                Sintesi                     Analisi        Ordine     NS      NormaNominaleR    NP_r     RS_lower    RS_upper      RS      RP_r_lower    RP_r_upper         RP_r             MetodoRP       FrequenzaCritica    NormaNominaleRD     Mappa  
-    ___________    ________________________________    _______________    ______    _____    ______________    _____    ________    ________    ______    __________    __________    _______________    ______________    ________________    _______________    ________
+  norma Tzr_v1 0.78806444 / [r;d] 5.9157389, RS [2.01857, 2.02265], RP [1.52656, 1.5291] PASS (robgain)
+    Controllore                Sintesi                     Analisi        Ordine     NS      NormaNominaleR    NP_r     RS_lower    RS_upper      RS      RP_r_lower    RP_r_upper     RP_r        MetodoRP       FrequenzaCritica    NormaNominaleRD     Mappa  
+    ___________    ________________________________    _______________    ______    _____    ______________    _____    ________    ________    ______    __________    __________    ______    ______________    ________________    _______________    ________
 
-      "LQG"        "Sintesi nominale della traccia"    "A_parametrico"      14      true        0.68437        true      1.5116      1.5665     "PASS"     0.97592        1.1764      "INCONCLUDENTE"    "robgain"              57.821              3.0782        "Tzr_v1"
-      "LQG"        "Sintesi nominale della traccia"    "B_concentrato"      14      true        0.68437        true      1.2863      1.2889     "PASS"      1.1101        1.1124      "PASS"             "robgain"              43.858              3.0782        "Tzr_v1"
-      "LQGI"       "Sintesi nominale della traccia"    "A_parametrico"      16      true        0.96251        true      1.4373      1.4926     "PASS"     0.67917       0.68334      "FAIL"             "robgain_a"            58.525             0.96795        "Tzr_v1"
-      "LQGI"       "Sintesi nominale della traccia"    "B_concentrato"      16      true        0.96251        true      1.2148      1.2173     "PASS"     0.66331       0.66464      "FAIL"             "robgain"              43.202             0.96795        "Tzr_v1"
-      "Hinf1"      "Sintesi nominale della traccia"    "A_parametrico"      18      true        0.80314        true      1.4722       1.489     "PASS"     0.13395       0.17238      "FAIL"             "robgain"              78.828             0.90765        "Tzr_v1"
-      "Hinf1"      "Sintesi nominale della traccia"    "B_concentrato"      18      true        0.80314        true      1.0636      1.0672     "PASS"     0.14056       0.14116      "FAIL"             "robgain"              78.978             0.90765        "Tzr_v1"
-      "Hinf2"      "Sintesi nominale della traccia"    "A_parametrico"      18      true        0.40473        true     0.38255     0.38859     "FAIL"           0       0.38859      "FAIL"             "LIMITE_DA_RS"          50.34              0.4048        "Tzr_v1"
-      "Hinf2"      "Sintesi nominale della traccia"    "B_concentrato"      18      true        0.40473        true     0.36457     0.36529     "FAIL"           0       0.36529      "FAIL"             "LIMITE_DA_RS"         48.983              0.4048        "Tzr_v1"
-      "PID"        "Sintesi nominale della traccia"    "A_parametrico"       4      true        0.82436        true     0.27458     0.27568     "FAIL"           0       0.27568      "FAIL"             "LIMITE_DA_RS"         17.214             0.98201        "Tzr_v1"
-      "PID"        "Sintesi nominale della traccia"    "B_concentrato"       4      true        0.82436        true     0.19894     0.19934     "FAIL"           0       0.19934      "FAIL"             "LIMITE_DA_RS"         17.089             0.98201        "Tzr_v1"
-      "Mu_A"       "D-K su A"                          "A_parametrico"     244      true          1.442        false     1.4444      1.4805     "PASS"           0             0      "FAIL"             "NP_FAIL"              56.561              1.4438        "Tzr_v1"
-      "Mu_A"       "D-K su A"                          "B_concentrato"     244      true          1.442        false     1.4262      1.4291     "PASS"           0             0      "FAIL"             "NP_FAIL"              56.549              1.4438        "Tzr_v1"
-      "Mu_B"       "D-K su B"                          "A_parametrico"      86      true        0.56856        true      1.5644      1.6417     "PASS"      1.5208        1.6037      "PASS"             "robgain"              81.082             0.63951        "Tzr_v1"
-      "Mu_B"       "D-K su B"                          "B_concentrato"      86      true        0.56856        true      1.4856      1.4886     "PASS"      1.4491         1.452      "PASS"             "robgain"               82.66             0.63951        "Tzr_v1"
+      "LQG"        "Sintesi nominale della traccia"    "A_parametrico"      14      true        0.96095        true      1.5565      1.5599     "PASS"     0.42764        0.4285      "FAIL"    "robgain"              58.688              9.2346        "Tzr_v1"
+      "LQG"        "Sintesi nominale della traccia"    "B_concentrato"      14      true        0.96095        true      1.2864       1.289     "PASS"     0.40526       0.40615      "FAIL"    "robgain"              43.673              9.2346        "Tzr_v1"
+      "LQGI"       "Sintesi nominale della traccia"    "A_parametrico"      16      true         1.0405        false     1.4896      1.4931     "PASS"           0             0      "FAIL"    "NP_FAIL"              58.489              1.0464        "Tzr_v1"
+      "LQGI"       "Sintesi nominale della traccia"    "B_concentrato"      16      true         1.0405        false     1.2146       1.217     "PASS"           0             0      "FAIL"    "NP_FAIL"              43.383              1.0464        "Tzr_v1"
+      "Hinf1"      "Sintesi nominale della traccia"    "A_parametrico"      18      true          1.258        false    0.57703     0.57861     "FAIL"           0             0      "FAIL"    "NP_FAIL"              70.313               1.469        "Tzr_v1"
+      "Hinf1"      "Sintesi nominale della traccia"    "B_concentrato"      18      true          1.258        false    0.43987     0.44078     "FAIL"           0             0      "FAIL"    "NP_FAIL"              69.854               1.469        "Tzr_v1"
+      "Hinf2"      "Sintesi nominale della traccia"    "A_parametrico"      18      true        0.72111        true     0.41952     0.42126     "FAIL"           0       0.42126      "FAIL"    "LIMITE_DA_RS"         56.314             0.72119        "Tzr_v1"
+      "Hinf2"      "Sintesi nominale della traccia"    "B_concentrato"      18      true        0.72111        true     0.28184     0.28241     "FAIL"           0       0.28241      "FAIL"    "LIMITE_DA_RS"         68.876             0.72119        "Tzr_v1"
+      "PID"        "Sintesi nominale della traccia"    "A_parametrico"       4      true         1.1893        false     0.2156     0.21673     "FAIL"           0             0      "FAIL"    "NP_FAIL"              18.193              1.6232        "Tzr_v1"
+      "PID"        "Sintesi nominale della traccia"    "B_concentrato"       4      true         1.1893        false    0.15681     0.15713     "FAIL"           0             0      "FAIL"    "NP_FAIL"              18.194              1.6232        "Tzr_v1"
+      "Mu_A"       "D-K su A"                          "A_parametrico"     250      true        0.77723        true      1.7108      1.7191     "PASS"      1.5048        1.5106      "PASS"    "robgain"              62.107              1.1861        "Tzr_v1"
+      "Mu_A"       "D-K su A"                          "B_concentrato"     250      true        0.77723        true       1.273      1.2756     "PASS"      1.0608        1.0629      "PASS"    "robgain"              49.284              1.1861        "Tzr_v1"
+      "Mu_B"       "D-K su B"                          "A_parametrico"      88      true        0.78806        true      2.2871        2.32     "PASS"      1.7534        1.8481      "PASS"    "robgain"              90.627              5.9157        "Tzr_v1"
+      "Mu_B"       "D-K su B"                          "B_concentrato"      88      true        0.78806        true      2.0186      2.0227     "PASS"      1.5266        1.5291      "PASS"    "robgain"              37.832              5.9157        "Tzr_v1"
 
 
 --- confronto_ras ---

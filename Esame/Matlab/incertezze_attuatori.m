@@ -35,7 +35,15 @@ for giunto=1:2
     % Pade realizzata con un solo stato: xdot=-2/td*x+2/td*u, y=2*x-u.
     % Cosi td compare una sola volta per drive (meno ripetizioni nella LFT).
     ritardo=ss(-2/td,2/td,2,-1);
-    attA{giunto}=ss([0 1;-wn^2 -2*zeta*wn],[0;wn^2],[1 0],0)*ritardo;
+    % Secondo ordine con wn raccolto: x1'=wn*x2, x2'=wn*(u-x1-2*zeta*x2).
+    % Stessa funzione wn^2/(s^2+2*zeta*wn*s+wn^2) per ogni wn, ma wn compare
+    % 2 volte invece di 5 (wn^2 e 2*zeta*wn in forma canonica): LFT piu
+    % piccola e meglio bilanciata per la D-K, modello invariato.
+    attA{giunto}=ss(wn*[0 1;-1 -2*zeta],wn*[0;1],[1 0],0)*ritardo;
+    for w=p.wn*(1+p.rwn*[-1 0 1]), for t=p.ritardo*(1+p.rritardo*[-1 1])
+        diff=freqresp(usubs(attA{giunto},char("wn"+giunto),w,char("td"+giunto),t),p.omega)-freqresp(drive(w,zeta,t),p.omega);
+        assert(max(abs(diff),[],'all')<p.tolNominale,'SEA:LFT','Drive incerto diverso dal modello.');
+    end, end
 end
 % Impianto incerto A: meccanica (con m2 incerta) in serie ai due drive.
 GaA=append(attA{:}); PA=modello.meccanicaIncerta*blkdiag(GaA,eye(2));
