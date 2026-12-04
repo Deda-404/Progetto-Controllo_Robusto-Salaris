@@ -1,4 +1,4 @@
-function tabella=studio_wu_mo
+function tabella=studio_wu_mo(candidati,nomeFile)
 %STUDIO_WU_MO Studio preliminare dei pesi Wu e del modello Mo (rumore -> comando).
 %
 % Strumento di studio, non fa parte della consegna (Esame/). Per ogni
@@ -19,7 +19,8 @@ a=load(fullfile(p0.risultati,'modello.mat')); modello=a.modello;
 a=load(fullfile(p0.risultati,'incertezze.mat')); campioni=a.modelli.campioniFisici;
 statoRng=rng; rng(p0.seed,'twister'); v=p0.sigmaY*randn(numel(p0.tempoRumore),4); rng(statoRng);
 % Candidati: [ku omegaU alpha nWu omegaM]
-candidati=[ ...
+if nargin<2,nomeFile='studio_wu_mo.csv';end
+if nargin<1 || isempty(candidati),candidati=[ ...
     .003 80    6 1 3.0     % attuale
     .003 80    6 1 1.5     % solo Mo nuovo
     .003 20  100 1 1.5     % Wu(inf)=0.3
@@ -28,6 +29,7 @@ candidati=[ ...
     .003 10   30 2 1.5     % secondo ordine, Wu(inf)=2.7
     .003 10  100 2 1.5     % secondo ordine, Wu(inf)=30
     .003  5  100 2 1.5];   % secondo ordine, rampa da 5 rad/s
+end
 righe={}; s=tf('s');
 for c=1:size(candidati,1)
     p=p0; p.ku=candidati(c,1); p.omegaU=candidati(c,2); p.alpha=candidati(c,3);
@@ -77,5 +79,5 @@ end
 tabella=cell2table(righe,'VariableNames',{'Candidato','ku','omegaU','alpha','nWu','omegaM', ...
     'Controllore','Ordine','Gamma','NS','NormaTzr','GuadagnoRumoreComando','PiccoRumoreU', ...
     'RMSRumoreU','Assestamento','Overshoot','PiccoComandoGradino','StabiliSu10'});
-writetable(tabella,fullfile(p0.risultati,'studio_wu_mo.csv')); disp(tabella);
+writetable(tabella,fullfile(p0.risultati,nomeFile)); disp(tabella);
 end
