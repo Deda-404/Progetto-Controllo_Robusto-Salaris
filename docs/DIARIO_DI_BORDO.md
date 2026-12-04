@@ -3370,3 +3370,14 @@ Richiesta di Valerio: Wu penalizza poco il comando ad alta frequenza (Wu(∞)=0.
 - Esito: il picco del comando sotto rumore scende sotto 0.2 N m per Hinf1, Hinf2, Mu_A, Mu_B (prima fino a 3.7·10⁵) e a 9 N m per il PID (prima 1.1·10³). Hinf2 passa NP, RS e RP su A e B ed è stabile su 11/11 impianti (prima 2/11).
 - Problemi nuovi: NP sul riferimento fallisce per LQG (norma 1.7·10⁴), LQGI (5.6), PID (2.8), Mu_A (3.8), Mu_B (6.5); LQGI e Mu_B perdono RP. Le D–K non convergono (picco μ 4.25 su A, 6.66 su B, prima 1.57 e 0.83): Mu_B ha errore statico 98% e Mu_A 55%, Hinf1 85% con sovraelongazione 671%. PID: Ts 9.3 s, RAS 7/15.
 - Confronto in `tools/confronto_wu_mo/` (3 PNG, `tracce_rumore.csv`, `riassunto_prima_dopo.csv`). Quality gate: rumore PASS, prestazioni FAIL. Stato PARTIAL: la modifica resta sul branch in attesa di decisione del gruppo.
+
+## 2026-12-04 — Nuovo Mo con Wu intermedio
+
+Decisione di Valerio dopo la prova con il Wu forte: tenere Mo=2.25/(s+1.5)² e provare un Wu intermedio.
+
+- Quarto studio rapido (10 candidati, ora con la norma pesata di LQG e LQGI): LQG perde NP già con il solo nuovo Mo (norma 1.81 con il Wu precedente) perché è molto più veloce del modello; LQGI resta 0.69 con tutti i Wu provati.
+- Scelto Wu=0.03(s+20)/(s/100+20) (primo ordine, Wu(∞)=3). Campagna `run_all('completa')` in R2026a: 1432 s, 8/8 verifiche PASS, 20/20 Simulink PASS.
+- Picco del comando sotto rumore (main → ora): Hinf2 3.7·10⁵ → 4.2, PID 1.1·10³ → 234, Mu_A 2.1·10⁴ → 0.08, Mu_B 663 → 21, Hinf1 0.30 → 0.04 N m.
+- Restano invariati NP/RS/RP di LQGI e Mu_B (PASS su A e B; picco D–K su B 1.22, prima 0.83). PID: NP PASS e Ts 4.97 s. Hinf2 stabile su 9/11 impianti (prima 2/11), NP PASS, RS FAIL.
+- Peggiorano: LQG perde NP (norma 99.6); la D–K su A si blocca a μ 6.68 e Mu_A ha comando nullo (errore statico 100%); Hinf1 sovraelongazione 413% ed errore statico 49%.
+- Confronto in `tools/confronto_wu_mo/` (PNG, `riassunto_tre_versioni.csv`); il confronto del Wu forte è in `tools/confronto_wu_mo/wu_forte/`. Stato PARTIAL: in attesa di decisione del gruppo; relazione e slide non aggiornate.

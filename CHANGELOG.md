@@ -4,7 +4,8 @@ Tutte le modifiche tecniche rilevanti del progetto sono documentate in questo fi
 
 ## Unreleased
 
-- (Branch, non adottato) Wu di secondo ordine 0.05((s+20)/(s/100+20))² e Mo=2.25/(s+1.5)²: comando sotto rumore ridotto di 2–6 ordini di grandezza, ma NP perso da 5 controllori e D–K degeneri. Studi in `tools/studio_wu_mo.m`, confronto in `tools/confronto_wu_mo/`.
+- (Branch, proposta) Mo=2.25/(s+1.5)² e Wu=0.03(s+20)/(s/100+20): rumore→comando ridotto, LQGI e Mu_B invariati in NP/RP, LQG perde NP, Mu_A degenere. Confronto in `tools/confronto_wu_mo/riassunto_tre_versioni.csv`.
+- (Branch, scartato) Wu di secondo ordine 0.05((s+20)/(s/100+20))² e Mo=2.25/(s+1.5)²: comando sotto rumore ridotto di 2–6 ordini di grandezza, ma NP perso da 5 controllori e D–K degeneri. Studi in `tools/studio_wu_mo.m`, confronto in `tools/confronto_wu_mo/`.
 - Cartella di consegna rinominata e riorganizzata in `Esame/` con `Elaborati/` (relazione e presentazione ristrutturata), `Matlab/` e `Simulink/`; README con una descrizione per file. Percorsi aggiornati in `run_all.m`, `collaudo_simulink.m`, callback `InitFcn` degli SLX, relazione e strumenti. Tolti dalla consegna i file non prodotti dal codice attuale.
 - D–K a sette iterazioni partendo da Hinf1 su A e B; matrice Q dell'LQR diagonale a numeri tondi (100 posizioni, 1 velocità, 0 resto). Rimossi il riesame D–K, la mappa completa nelle tabelle (colonna RP_rd) e `dati/banca_validata.mat`. Campagna completa rigenerata in R2026a; aggiornati relazione, slide, testo orale e README.
 - Revisione definitiva per l'elaborato del 01.12.2026: cartella di consegna autonoma con `supporto/`, `test/`, `simulink/`, `elaborati/`, README operativo, LEGGIMI, manifest SHA-256 e ZIP. LQG e LQGI accorpati; confronto delle cache a tolleranza.

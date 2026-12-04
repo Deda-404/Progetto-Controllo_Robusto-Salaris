@@ -2562,3 +2562,11 @@ LQG e Mu_B passano ora NP sul riferimento. Entrambi soddisfano RS in A e B. Solo
 **Alternative.** Wu del primo ordine con Wu(∞) fino a 30 (il rumore→comando di Hinf2 e PID resta 10³–10⁸); Wu più forte (ku 0.1, ωU 10), che porta il PID a 0.13 N m ma lo rende stabile su 5 impianti su 10; canale di rumore Wn sulla misura in `interconnessione_sea` (paragrafo 8.10), escluso dalla richiesta.
 
 **Conseguenze.** Comando sotto rumore risolto per tutti i controllori H∞/μ; Hinf2 diventa l'unico controllore con NP, RS e RP su A e B. Il peso ad alta frequenza molto grande (Wu(∞)=500) rende però la soglia NP irraggiungibile per i controllori non progettati con esso (LQG, LQGI) e porta le D–K a soluzioni con comando quasi nullo e tracking perso (Mu_B errore statico 98%). Dati in `tools/confronto_wu_mo/riassunto_prima_dopo.csv`.
+
+## 2026-12-04 — Wu intermedio con il nuovo Mo
+
+**Stato** — Proposta sul branch, in attesa di decisione del gruppo. Sostituisce la proposta del Wu di secondo ordine.
+
+**Decisione proposta.** Mo(s)=2.25/(s+1.5)², Wu(s)=0.03(s+20)/(s/100+20).
+
+**Conseguenze.** Comando sotto rumore ridotto di uno-cinque ordini di grandezza per tutti i controllori H∞/μ, LQGI e Mu_B conservano NP/RS/RP su A e B, PID conserva NP e Ts ≤ 5 s. LQG perde NP per effetto del nuovo Mo; la D–K su A degenera (Mu_A con comando nullo) e andrebbe rivista (per esempio ripartendo da un altro K0) prima di adottare la proposta.
