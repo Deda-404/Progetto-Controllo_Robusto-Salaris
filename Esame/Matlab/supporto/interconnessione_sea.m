@@ -7,7 +7,8 @@ function [P,CL]=interconnessione_sea(pianta,p,ny,K)
 % pianta: impianto [u1 u2 d1 d2] -> [q1 q2 theta1 theta2] (nominale, A o B).
 % ny=2: il controllore misura solo q; ny=4: misura q e theta.
 %
-% P: [r;d;u] -> [We*e; Wu*u; (Wt*q); r; y],  con e = r - q.
+% P: [r;d;(n);u] -> [We*e; Wu*u; (Wt*q); r; y],  con e = r - q e
+%   y = q + Wn*n (ingresso n presente solo se p.Wn>0).
 %   L'errore e misurato rispetto al riferimento, come nella mixed
 %   sensitivity: dal solo r si ottiene [We*S; Wu*K*S; Wt*T].
 %   ze = We*e, zu = Wu*u (e zt = Wt*q se p.usaWt) sono le uscite pesate.
@@ -33,7 +34,19 @@ if p.usaWt
     blocchi{end+1}=Wt; z=[z,{'zt1','zt2'}];
 end
 opzioni=connectOptions('Simplify',false);
-P=connect(blocchi{:},{'r1','r2','d1','d2','u1','u2'},[z,{'r1','r2'},nomi(1:ny)],opzioni);
+% Rumore di misura nella sintesi: y = q + Wn*n (n normalizzato). Senza
+% questo ingresso un controllore 2-DoF vede r e q separatamente e il suo
+% guadagno misura -> comando ad alta frequenza non viene penalizzato.
+misure=nomi(1:ny); ingressi={'r1','r2','d1','d2'};
+if p.Wn>0
+    misure=cellstr("yn"+(1:ny));
+    for j=1:ny
+        blocchi{end+1}=sumblk(char("yn"+j+"="+nomi{j}+"+nn"+j)); %#ok<AGROW>
+        Wn=ss(p.Wn); Wn.InputName={char("n"+j)}; Wn.OutputName={char("nn"+j)}; blocchi{end+1}=Wn; %#ok<AGROW>
+    end
+    ingressi=[ingressi,cellstr("n"+(1:ny))];
+end
+P=connect(blocchi{:},[ingressi,{'u1','u2'}],[z,{'r1','r2'},misure],opzioni);
 CL=[];
 if ~isempty(K)
     K.InputName=[{'r1','r2'},cellstr("ym"+(1:ny))]; K.OutputName={'u1','u2'};

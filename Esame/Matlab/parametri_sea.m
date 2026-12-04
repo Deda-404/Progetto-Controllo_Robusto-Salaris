@@ -90,6 +90,7 @@ p.tolNominale=1e-8; p.marginePeso=1.02; p.eccessoPesoMax=1.6; % peso di incertez
 % desiderato Mo e stato tolto il 04.12.2026 (vedi DECISION_LOG).
 p.omegaW1=2; p.As=.15; p.Ms=3; p.ku=.03; p.omegaU=20; p.alpha=100; p.nWu=1;
 p.usaWt=false; p.omegaT=30; p.Mt=2; p.At=.01;
+p.Wn=0;  % peso del rumore di misura nella pianta generalizzata (0 = assente)
 p.rAmp=deg2rad(5);      % [rad] ampiezza del gradino di riferimento (5 gradi)
 p.dAmp=.5;              % [N m] ampiezza del disturbo di coppia sul link
 p.sigmaY=deg2rad(.05);  % [rad] deviazione standard del rumore encoder (0.05 gradi)
@@ -117,7 +118,7 @@ p.firma=[3 p.m1 p.m2 p.rm2 p.l1 p.l2 p.g diag(p.Jm)' diag(p.Bm)' diag(p.Ks)' ...
     p.omegaW1 p.As p.Ms p.ku p.omegaU p.alpha 0 p.seed ...
     p.campioni p.dkIterazioni p.dkFit p.pidAvvii slotTsFirmaV3 p.Mp p.ess p.cross ...
     p.rAmp p.dAmp p.sigmaY p.tempo(end) p.rasTempo(end) p.rasRaggi ...
-    p.rasPosTol p.rasVelTol p.rasUTol p.timeout p.nWu p.usaWt p.omegaT p.Mt p.At];
+    p.rasPosTol p.rasVelTol p.rasUTol p.timeout p.nWu p.usaWt p.omegaT p.Mt p.At p.Wn];
 assert(license('test','Control_Toolbox'),'SEA:Toolbox','Manca Control System Toolbox.');
 assert(license('test','Robust_Toolbox'),'SEA:Toolbox','Manca Robust Control Toolbox.');
 end

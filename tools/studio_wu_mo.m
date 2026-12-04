@@ -30,6 +30,7 @@ righe={}; s=tf('s');
 for c=1:size(candidati,1)
     p=p0; p.ku=candidati(c,1); p.omegaU=candidati(c,2); p.alpha=candidati(c,3);
     p.nWu=candidati(c,4); p.omegaW1=candidati(c,5); p.usaWt=logical(candidati(c,6));
+    if size(candidati,2)>6,p.Wn=candidati(c,7);end
     G=modello.P0(1:2,1:2);
     W1=(s/p.Ms+p.omegaW1)/(s+p.omegaW1*p.As)*eye(2);
     W2=p.ku*((s+p.omegaU)/(s/p.alpha+p.omegaU))^p.nWu*eye(2);
@@ -62,7 +63,7 @@ for c=1:size(candidati,1)
         for j=1:size(campioni,3)
             [~,CLj]=interconnessione_sea(campioni(:,:,j),p,ny,K{k}); nStab=nStab+isstable(CLj);
         end
-        righe(end+1,:)={c,p.ku,p.omegaU,p.alpha,p.nWu,p.omegaW1+100*p.usaWt,nomi(k),order(K{k}),gamma(k), ...
+        righe(end+1,:)={c,p.ku,p.omegaU,p.alpha,p.nWu,p.omegaW1+100*p.usaWt+1000*p.Wn,nomi(k),order(K{k}),gamma(k), ...
             NS,normaR,guad,picco,rmsU,ts,mp,uStep,nStab}; %#ok<AGROW>
         fprintf('cand %d %s: gamma %.3g NormaR %.3g |v->u| %.3g piccoRumore %.3g Ts %.2f stabili %d/10\n', ...
             c,nomi(k),gamma(k),normaR,guad,picco,ts,nStab);
