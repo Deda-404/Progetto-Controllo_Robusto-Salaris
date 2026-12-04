@@ -80,12 +80,17 @@ p.tolNominale=1e-8; p.marginePeso=1.02; p.eccessoPesoMax=1.6; % peso di incertez
 %   We(0)=omegaW1/(omegaW1*As)=1/As=6.67: a bassa frequenza l'errore pesato
 %   puo valere al piu 1/We(0)=0.15 = 15% del riferimento (vedi README).
 %   We(inf)=1/Ms=1/3: ad alta frequenza si tollera un errore fino a 3 volte.
-% Wu(s) = ku*(s + omegaU)/(s/alpha + omegaU) = 0.003(s+80)/(s/6+80)
-%   Wu(0)=0.003, Wu(inf)=ku*alpha=0.018: penalizza di piu il comando ad alta
-%   frequenza, cioe l'amplificazione del rumore di misura.
-% Mo(s) = omegaM^2/(s^2+2*omegaM*s+omegaM^2) = 9/(s+3)^2 per giunto:
-%   modello desiderato criticamente smorzato, assestamento al 2% ~ 1.94 s.
-p.omegaW1=2; p.As=.15; p.Ms=3; p.ku=.003; p.omegaU=80; p.alpha=6; p.nWu=1; p.omegaM=3;
+% Wu(s) = ku*((s + omegaU)/(s/alpha + omegaU))^nWu = 0.05*((s+20)/(s/100+20))^2
+%   Wu(0)=0.05, Wu(inf)=ku*alpha^2=500, sale di 40 dB/decade fra 20 e 2000
+%   rad/s. La pendenza doppia compensa il roll-off ~1/s^2 della pianta:
+%   il comando generato dalla misura (e quindi dal rumore encoder) viene
+%   penalizzato anche nel progetto 2-DoF, dove il rumore non e un ingresso.
+%   (Fino al 03.12.2026: 0.003(s+80)/(s/6+80), Wu(inf)=0.018; vedi
+%   tools/studio_wu_mo.m per i candidati confrontati.)
+% Mo(s) = omegaM^2/(s^2+2*omegaM*s+omegaM^2) = 2.25/(s+1.5)^2 per giunto:
+%   modello desiderato criticamente smorzato, assestamento al 2% ~ 3.9 s,
+%   coerente con la specifica p.Ts=5 s (prima 9/(s+3)^2, tarato su Ts=2 s).
+p.omegaW1=2; p.As=.15; p.Ms=3; p.ku=.05; p.omegaU=20; p.alpha=100; p.nWu=2; p.omegaM=1.5;
 p.rAmp=deg2rad(5);      % [rad] ampiezza del gradino di riferimento (5 gradi)
 p.dAmp=.5;              % [N m] ampiezza del disturbo di coppia sul link
 p.sigmaY=deg2rad(.05);  % [rad] deviazione standard del rumore encoder (0.05 gradi)
@@ -113,7 +118,7 @@ p.firma=[3 p.m1 p.m2 p.rm2 p.l1 p.l2 p.g diag(p.Jm)' diag(p.Bm)' diag(p.Ks)' ...
     p.omegaW1 p.As p.Ms p.ku p.omegaU p.alpha p.omegaM p.seed ...
     p.campioni p.dkIterazioni p.dkFit p.pidAvvii slotTsFirmaV3 p.Mp p.ess p.cross ...
     p.rAmp p.dAmp p.sigmaY p.tempo(end) p.rasTempo(end) p.rasRaggi ...
-    p.rasPosTol p.rasVelTol p.rasUTol p.timeout];
+    p.rasPosTol p.rasVelTol p.rasUTol p.timeout p.nWu];
 assert(license('test','Control_Toolbox'),'SEA:Toolbox','Manca Control System Toolbox.');
 assert(license('test','Robust_Toolbox'),'SEA:Toolbox','Manca Robust Control Toolbox.');
 end

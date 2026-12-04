@@ -10,12 +10,12 @@ function [P,CL]=interconnessione_sea(pianta,p,ny,K)
 % P: [r;d;u] -> [We*(q-Mo*r); Wu*u; r; y].
 %   e = q - Mo*r e l'errore rispetto al modello desiderato Mo, non
 %   rispetto al gradino: si chiede di seguire una risposta realistica
-%   (assestamento ~2 s) invece di un gradino istantaneo.
+%   (assestamento ~3.9 s, specifica 5 s) invece di un gradino istantaneo.
 %   ze = We*e, zu = Wu*u sono le uscite prestazionali pesate.
 % CL: [r;d;v] -> [q;u;ze;zu], con rumore v aggiunto ai soli encoder.
 % Le soglie NP/RP sono ||CL(ze,zu <- r)||<1 oppure ||CL(ze,zu <- r,d)||<1.
 % Pesi (stessi in tutto il progetto, vedi parametri_sea):
-%   We(s)=(s/3+2)/(s+0.3), Wu(s)=0.003(s+80)/(s/6+80), Mo(s)=9/(s+3)^2,
+%   We(s)=(s/3+2)/(s+0.3), Wu(s)=0.05((s+20)/(s/100+20))^2, Mo(s)=2.25/(s+1.5)^2,
 % tutti diagonali 2x2 (stesso peso sui due giunti, nessun accoppiamento).
 arguments
     pianta
