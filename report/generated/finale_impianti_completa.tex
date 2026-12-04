@@ -1,0 +1,15 @@
+\begin{table}[htbp]\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}\toprule
+Controllore & Stabili & Errore DC [\%] & Picco u [N m] & Picco $q_d$ [$^\circ$]\\\midrule
+LQG & 10/10 & \num{6.622} & \num{2.884} & \num{13.11}\\
+LQGI & 10/10 & 0 & \num{0.8586} & \num{9.024}\\
+Hinf1 & 9/10 & \num{6.644} & \num{15.05} & \num{19.22}\\
+Hinf2 & 2/10 & \num{3.462} & \num{3.233} & \num{3.022}\\
+PID & 9/10 & 0 & \num{2.094} & \num{13.89}\\
+Mu\_A & 10/10 & \num{3.98} & \num{1.98} & \num{9.39}\\
+Mu\_B & 10/10 & \num{3.892} & \num{1.575} & \num{6.666}\\
+\bottomrule\end{tabular}
+\caption{Dieci impianti comuni. Massimi sui casi stabili: errore DC e comando nel tracking, picco di posizione sotto coppia lato link di 0.5 N m.}
+\label{tab:impianti-comuni_completa}
+\end{table}

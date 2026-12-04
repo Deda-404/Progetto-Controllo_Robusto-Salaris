@@ -13,7 +13,10 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[3]
-DATA = ROOT / 'Esame' / 'Matlab' / 'risultati'
+import os
+# Figure della fase semplice (focus della presentazione); con SEA_FASE=completa
+# si usano i risultati della fase completa, se i MAT sono presenti.
+DATA = ROOT / 'Esame' / 'Matlab' / 'risultati' / ('' if os.environ.get('SEA_FASE') == 'completa' else 'fase_semplice')
 OUT = Path(__file__).resolve().parent
 NAMES = ['LQG', 'LQGI', 'Hinf1', 'Hinf2', 'PID', 'Mu_A', 'Mu_B']
 plt.rcParams.update({'font.size': 11, 'axes.grid': True,
@@ -167,5 +170,60 @@ def export():
     save(fig, 'scope_hinf_salvati.png')
 
 
+def read_csv(folder, name):
+    with (folder / (name + '.csv')).open(encoding='utf-8-sig', newline='') as f:
+        return list(csv.DictReader(f))
+
+
+def export_weights_margins():
+    """Pesi della sintesi e margini robusti (solo CSV, entrambe le fasi)."""
+    w = np.logspace(-3, 4, 600)
+    s = 1j * w
+    we = (s / 1.5 + 1) / (s + 0.05)          # parametri_sea: Ms=1.5, omegaW1=1, As=0.05
+    wu = 0.003 * (s + 80) / (s / 6 + 80)     # ku=0.003, omegaU=80, alpha=6
+    fig, axes = plt.subplots(1, 2, figsize=(10, 3.8))
+    axes[0].loglog(w, abs(we), color='#14687c', label='$|W_e|$')
+    axes[0].loglog(w, 1 / abs(we), '--', color='#14687c', label='$1/|W_e|$ (limite su $|S|$)')
+    axes[0].axhline(0.05, color='gray', ls=':', lw=1)
+    axes[0].text(2e-3, 0.06, 'errore 5%', fontsize=8, color='gray')
+    axes[0].set(xlabel='$\\omega$ [rad/s]', title='Peso sull\'errore')
+    axes[1].loglog(w, abs(wu), color='#c35b20', label='$|W_u|$')
+    axes[1].loglog(w, 1 / abs(wu), '--', color='#c35b20', label='$1/|W_u|$ (limite su $|KS|$)')
+    axes[1].axhline(0.01, color='#6755a0', lw=1.2, label='$W_n=0.01$ (solo fase completa)')
+    axes[1].set(xlabel='$\\omega$ [rad/s]', title='Peso sul comando e livello del rumore')
+    for ax in axes:
+        ax.legend(fontsize=8)
+    save(fig, 'pesi_sintesi.png')
+
+    names = ['Hinf1', 'Hinf2', 'PID', 'Mu_A', 'Mu_B']
+    for fase, folder in [('semplice', ROOT / 'Esame' / 'Matlab' / 'risultati' / 'fase_semplice'),
+                         ('completa', ROOT / 'Esame' / 'Matlab' / 'risultati')]:
+        rob = read_csv(folder, 'confronto_robusto_r')
+        fig, axes = plt.subplots(1, 3, figsize=(13, 3.8))
+        x = np.arange(len(names))
+        for k, (key, title) in enumerate([('RS_lower', 'Margine RS garantito'),
+                                          ('RP_r_lower', 'Margine RP garantito')]):
+            for j, (fam, color) in enumerate([('A', '#14687c'), ('B', '#c35b20')]):
+                vals = []
+                for n in names:
+                    row = next(r for r in rob if r['Controllore'] == n and r['Analisi'].startswith(fam))
+                    vals.append(0.0 if (key == 'RP_r_lower' and row['MetodoRP'] == 'NP_FAIL') else float(row[key]))
+                axes[k].bar(x + (j - .5) * .36, vals, .36, color=color, label=f'famiglia {fam}')
+            axes[k].axhline(1, color='black', ls='--', lw=1)
+            axes[k].set_xticks(x, [n.replace('_', ' ') for n in names])
+            axes[k].set(title=title, ylabel='scala dell\'incertezza')
+            axes[k].legend(fontsize=8)
+        for i, (fam, color) in enumerate([('A', '#14687c'), ('B', '#c35b20')], start=1):
+            h = read_csv(folder, f'dk_{i}')
+            axes[2].plot([int(r['Iterazione']) for r in h], [float(r['PeakMu']) for r in h],
+                         'o-', color=color, label=f'D-K su {fam}')
+        axes[2].axhline(1, color='black', ls='--', lw=1)
+        axes[2].set_yscale('log')
+        axes[2].set(title='Picco di $\\mu$ nella D-K', xlabel='Iterazione')
+        axes[2].legend(fontsize=8)
+        save(fig, 'margini_robusti' + ('' if fase == 'semplice' else '_completa') + '.png')
+
+
 if __name__ == '__main__':
     export()
+    export_weights_margins()

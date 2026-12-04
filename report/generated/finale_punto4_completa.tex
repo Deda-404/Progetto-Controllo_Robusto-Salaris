@@ -1,0 +1,13 @@
+\begin{table}[htbp]\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}\toprule
+Controllore & Sintesi & Norma NP & $m_{RS}$ A & $m_{RS}$ B & $m_{RP}$ A & $m_{RP}$ B\\\midrule
+Hinf1 & $H_\infty$ & \num{1.48} & \num{0.577} & \num{0.44} & 0 & 0\\
+Hinf2 & $H_\infty$ & \num{0.721} & \num{0.128} & \num{0.0963} & \num{0} & \num{0}\\
+PID & $H_\infty$ & \num{1.27} & \num{0.371} & \num{0.269} & 0 & 0\\
+Mu\_A & D--K & \num{0.829} & \num{1.85} & \num{1.21} & \num{1.52} & \num{0.909}\\
+Mu\_B & D--K & \num{0.807} & \num{1.95} & \num{1.8} & \num{1.63} & \num{1.49}\\
+\bottomrule\end{tabular}
+\caption{Punto 4 della traccia: limiti inferiori garantiti dei margini di stabilità ($m_{RS}$) e di prestazione robusta ($m_{RP}$), cioè la scala dell'insieme incerto fino alla quale la proprietà è certificata. Un valore maggiore di uno certifica la proprietà sulla famiglia dichiarata; 0 indica NP già fallita sul nominale.}
+\label{tab:punto4_completa}
+\end{table}

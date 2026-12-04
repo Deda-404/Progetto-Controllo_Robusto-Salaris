@@ -1,0 +1,15 @@
+\begin{table}[htbp]\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrr}\toprule
+Controllore & Target & NS & NP & RS A/B & RP A/B\\\midrule
+LQG & PASS & PASS & -- & -- & --\\
+LQGI & PASS & PASS & -- & -- & --\\
+Hinf1 & FAIL & PASS & FAIL & FAIL/FAIL & FAIL/FAIL\\
+Hinf2 & PASS & PASS & PASS & FAIL/FAIL & FAIL/FAIL\\
+PID & FAIL & PASS & FAIL & FAIL/FAIL & FAIL/FAIL\\
+Mu\_A & PASS & PASS & PASS & PASS/PASS & PASS/FAIL\\
+Mu\_B & PASS & PASS & PASS & PASS/PASS & PASS/PASS\\
+\bottomrule\end{tabular}
+\caption{Target indica il rispetto congiunto delle quattro specifiche nominali. NP e RP sulla mappa di sintesi $[r;d;n]\to z$ (fase completa). LQG e LQGI (punto 1 della traccia) non sono sottoposti a $\mu$-analysis.}
+\label{tab:confronto-per-ruolo_completa}
+\end{table}

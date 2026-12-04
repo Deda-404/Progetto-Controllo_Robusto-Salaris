@@ -1,4 +1,11 @@
-"""Esporta relazione e slide esclusivamente dai risultati della configurazione corrente."""
+"""Esporta relazione e slide esclusivamente dai risultati della configurazione corrente.
+
+Due fasi (indicazione del docente): la fase semplice (sintesi con il solo
+riferimento, Esame/Matlab/risultati/fase_semplice) e la fase completa (sintesi
+con riferimento, disturbo e rumore, Esame/Matlab/risultati). Le tabelle della
+fase semplice hanno il nome finale_<x>.tex e le macro Fin<x>; quelle della
+fase completa finale_<x>_completa.tex e FinC<x>.
+"""
 from pathlib import Path
 import csv
 import json
@@ -9,10 +16,14 @@ from collections import Counter
 
 ROOT = Path(__file__).resolve().parents[1]
 MATLAB = ROOT / "Esame" / "Matlab"
-DATA = MATLAB / "risultati"
 GEN = ROOT / "report/generated"
 FIG = ROOT / "report/figures/definitiva"
 CURRENT = ["LQG", "LQGI", "Hinf1", "Hinf2", "PID", "Mu_A", "Mu_B"]
+# Traccia: la mu-analysis riguarda i controllori H-inf (punto 2) e D-K (punto 3).
+ROBUST = ["Hinf1", "Hinf2", "PID", "Mu_A", "Mu_B"]
+FASI = {"semplice": (MATLAB / "risultati" / "fase_semplice", "", "Fin"),
+        "completa": (MATLAB / "risultati", "_completa", "FinC")}
+DATA, SUFFIX, PREFIX = FASI["semplice"]
 
 
 def read(name):
@@ -46,10 +57,10 @@ def table(name, headers, rows, caption, label=None, slide=False):
         lines = [r"\begin{table}[htbp]\centering\small", r"\setlength{\tabcolsep}{4pt}"] + lines
         lines += [r"\caption{" + caption + "}"]
         if label:
-            lines += [r"\label{" + label + "}"]
+            lines += [r"\label{" + label + SUFFIX + "}"]
         lines += [r"\end{table}"]
     dest = ROOT / "presentation/generated" if slide else GEN
-    (dest / ("finale_" + name + ".tex")).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (dest / ("finale_" + name + SUFFIX + ".tex")).write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def interval(row, prefix):
@@ -93,7 +104,9 @@ def polynomial(coeff):
     return "".join(terms)
 
 
-def main():
+def main(fase="semplice"):
+    global DATA, SUFFIX, PREFIX
+    DATA, SUFFIX, PREFIX = FASI[fase]
     parameters = (MATLAB / "parametri_sea.m").read_text(encoding="utf-8")
     match = re.search(r"^p\.Ts\s*=\s*([0-9]+(?:\.[0-9]+)?)\s*;", parameters, re.MULTILINE)
     if match is None:
@@ -103,7 +116,7 @@ def main():
     for name in ["famiglia_attuatori","peso_incertezza","robustezza","ras","dieci_impianti",
                  "sensibilita_singoli_parametri","sensibilita_hinf","nominale",
                  "lqg_lqgi_risposte","lqg_lqgi_comando","hinf_disturbi","lineare_nonlineare_lqg"]:
-        shutil.copy2(DATA/(name+".png"),FIG)
+        shutil.copy2(DATA/(name+".png"),FIG/(name+SUFFIX+".png"))
     info=json.loads((DATA/"riassunto_numerico.json").read_text(encoding="utf-8"))
     assert info['fisica']['m2']==.8 and 'mEE' not in info['fisica']
     weights=read("ordini_peso"); selected=next(x for x in weights if int(x["Ordine"])==info['ordinePeso'])
@@ -152,24 +165,30 @@ def main():
           "Risultati in frequenza sul nominale. Tutte le chiusure sono internamente stabili.",
           "tab:cap8-norme")
     robust=read("confronto_robusto_r")
-    assert len(robust) == 14 and len({x["Mappa"] for x in robust}) == 1 and robust[0]["Mappa"] in ("Tzr_v1", "Tzrdn_v1")
-    caption=(r"Post-analisi sul solo riferimento. La norma è quella di $T_{zr}$ sul nominale. "
-             r"Si riportano gli intervalli e gli esiti sulle famiglie A e B.")
+    mappa = {"semplice": "Tzr_v1", "completa": "Tzrdn_v1"}[fase]
+    assert len(robust) == 10 and {x["Controllore"] for x in robust} == set(ROBUST) and all(x["Mappa"] == mappa for x in robust)
+    if fase == "semplice":
+        caption=(r"$\mu$-analysis dei controllori dei punti 2 e 3 della traccia, fase semplice. "
+                 r"Norma di $T_{zr}$ sul nominale (solo riferimento, come nella sintesi), intervalli ed esiti su A e B.")
+    else:
+        caption=(r"$\mu$-analysis dei controllori dei punti 2 e 3, fase completa. "
+                 r"Norma della mappa di sintesi $[r;d;n]\to z$ sul nominale, intervalli ed esiti su A e B.")
     if any(x["RS"] == "INCONCLUDENTE" or x["RP_r"] == "INCONCLUDENTE" for x in robust):
         caption += " INC. indica un esito inconcludente."
-    headers=["Controllore","A/B",r"Norma $r$",r"$\mathrm{NP}_r$","Intervallo RS","RS",
-             r"Margine $\mathrm{RP}_r$",r"$\mathrm{RP}_r$"]
-    table("robustezza",headers,robust_rows([x for x in robust if x["Controllore"] in CURRENT]),
-          caption,"tab:cap9-robustezza")
+    headers=["Controllore","A/B","Norma","NP","Intervallo RS","RS","Margine RP","RP"]
+    table("robustezza",headers,robust_rows(robust),caption,"tab:cap9-robustezza")
     dk=[]
     for i,name in enumerate(["A","B"],1):
         history=read(f"dk_{i}")
-        assert len(history)==7
+        assert 1 <= len(history) <= 20
         best=min(history,key=lambda x:float(x["PeakMu"]))
         values["DkPasso"+name]=best["Iterazione"]
+        values["DkIter"+name]=str(len(history))
+        values["DkPrimo"+name]=num(history[0]["PeakMu"],4)
         dk.extend([name,x["Iterazione"],num(x["PeakMu"],4),num(x["GammaScalata"],4),x["Ordine"]] for x in history)
     table("dk",["Sintesi","Iterazione",r"Picco $\mu$",r"$\gamma$ scalata","Ordine K"],dk,
-          r"Sette iterazioni per sintesi, partendo da Hinf1. \texttt{musyn} restituisce il controllore del passo con picco minimo.",
+          r"Storia delle due D--K: partenza con scalature $D=I$ e al più 20 iterazioni, come nell'esercitazione del corso. "
+          r"\texttt{musyn} si ferma quando il picco non migliora e restituisce il controllore con picco minimo.",
           "tab:cap9-dk")
     ras=read("ras"); plants=read("dieci_impianti"); noise=read("rumore")
     states=["CONVERGENZA","MANCATA_CONVERGENZA","DIVERGENZA_OSSERVATA","TIMEOUT","ERRORE_NUMERICO"]
@@ -195,12 +214,15 @@ def main():
                          num(n["OvershootPercent"]),percent(n["ErroreDC"]),
                          num(100*float(n["Cross"])),"PASS" if ok else "FAIL"])
         rb=[x for x in robust if x['Controllore']==name]
-        assert [row["Analisi"][0] for row in rb] == ["A", "B"] and rb[0]["NP_r"] == rb[1]["NP_r"]
-        finalrows.append([
-            esc(name), 'PASS' if ok else 'FAIL', 'PASS' if all(x["NS"] == "1" for x in rb) else 'FAIL',
-            'PASS' if rb[0]['NP_r'] == '1' else 'FAIL',
-            '/'.join(short_status(x['RS']) for x in rb), '/'.join(short_status(x['RP_r']) for x in rb),
-        ])
+        if rb:
+            assert [row["Analisi"][0] for row in rb] == ["A", "B"] and rb[0]["NP_r"] == rb[1]["NP_r"]
+            finalrows.append([
+                esc(name), 'PASS' if ok else 'FAIL', 'PASS' if all(x["NS"] == "1" for x in rb) else 'FAIL',
+                'PASS' if rb[0]['NP_r'] == '1' else 'FAIL',
+                '/'.join(short_status(x['RS']) for x in rb), '/'.join(short_status(x['RP_r']) for x in rb),
+            ])
+        else:  # LQG e LQGI: punto 1 della traccia, nessuna mu-analysis
+            finalrows.append([esc(name), 'PASS' if ok else 'FAIL', 'PASS', '--', '--', '--'])
         disturbrows.append([esc(name),num(180/math.pi*float(n["PiccoDisturboRad"])),num(n["RecuperoDisturbo"]),maximum("RecuperoDisturbo")])
         v=next(x for x in noise if x["Controllore"]==name)
         noiserows.append([esc(name),num(v["PiccoCampioni"],4),num(v["PiccoTraCampioni"],4),num(v["RMSIntegrato"],4)])
@@ -252,29 +274,52 @@ def main():
     table("slide_hinf",["Soluzione","Ordine","Norma comune"],
           [[esc(x["Controllore"].replace("_nuovo","")),x["Ordine"],num(x["NormaComune"],4)] for x in hinf],"",slide=True)
     table("slide_rs",["Controllore","A","B"],
-          [[esc(name)]+[num(next(x["RS_lower"] for x in robust if x["Controllore"]==name and x["Analisi"].startswith(a)),4) for a in ["A","B"]] for name in CURRENT],"",slide=True)
+          [[esc(name)]+[num(next(x["RS_lower"] for x in robust if x["Controllore"]==name and x["Analisi"].startswith(a)),4) for a in ["A","B"]] for name in ROBUST],"",slide=True)
     table("slide_carico",["Controllore","0.72 kg","0.8 kg","0.88 kg"],loadrows[:2],"",slide=True)
     slide_rows = []
-    for name in CURRENT:
+    for name in ROBUST:
         rows = [x for x in robust if x["Controllore"] == name]
         slide_rows.append([esc(name), settling_results[name], "PASS" if all(x["NS"] == "1" for x in rows) else "FAIL",
                            num(rows[0]["NormaNominaleR"], 4), "PASS" if rows[0]["NP_r"] == "1" else "FAIL",
                            "/".join(short_status(x["RS"]) for x in rows),
                            "/".join(short_status(x["RP_r"]) for x in rows)])
-    table("slide_esiti", ["Controllore", r"$T_s$", "NS", r"Norma $r$", r"$\mathrm{NP}_r$", "RS A/B",
-                          r"$\mathrm{RP}_r$ A/B"], slide_rows, "", slide=True)
-    table("confronto_finale", ["Controllore", "Target", "NS", r"$\mathrm{NP}_r$", "RS A/B",
-                               r"$\mathrm{RP}_r$ A/B"], finalrows,
+    table("slide_esiti", ["Controllore", r"$T_s$", "NS", "Norma", "NP", "RS A/B", "RP A/B"], slide_rows, "", slide=True)
+    table("confronto_finale", ["Controllore", "Target", "NS", "NP", "RS A/B", "RP A/B"], finalrows,
           "Target indica il rispetto congiunto delle quattro specifiche nominali. "
-          r"NP e RP si riferiscono a $T_{zr}$ con disturbo e rumore nulli.",
+          + ("NP e RP sulla mappa di sintesi $T_{zr}$ (fase semplice). " if fase == "semplice"
+             else "NP e RP sulla mappa di sintesi $[r;d;n]\\to z$ (fase completa). ")
+          + "LQG e LQGI (punto 1 della traccia) non sono sottoposti a $\\mu$-analysis.",
           "tab:confronto-per-ruolo")
+    # Punto 4 della traccia: margini RS e RP dei controllori H-inf (punto 2)
+    # contro quelli della D-K (punto 3), sulle due famiglie.
+    p4=[]
+    for name in ROBUST:
+        rows=[x for x in robust if x["Controllore"]==name]
+        p4.append([esc(name), "D--K" if name.startswith("Mu") else r"$H_\infty$",
+                   num(rows[0]["NormaNominaleR"],3)]
+                  + [num(x["RS_lower"],3) for x in rows]
+                  + [("0" if x["MetodoRP"]=="NP_FAIL" else num(x["RP_r_lower"],3)) for x in rows])
+    table("punto4",["Controllore","Sintesi","Norma NP",r"$m_{RS}$ A",r"$m_{RS}$ B",r"$m_{RP}$ A",r"$m_{RP}$ B"],p4,
+          "Punto 4 della traccia: limiti inferiori garantiti dei margini di stabilità ($m_{RS}$) e di prestazione robusta "
+          "($m_{RP}$), cioè la scala dell'insieme incerto fino alla quale la proprietà è certificata. Un valore maggiore "
+          "di uno certifica la proprietà sulla famiglia dichiarata; 0 indica NP già fallita sul nominale.",
+          "tab:punto4")
+    for name in ROBUST:
+        tag=name.replace("_", "").replace("1", "One").replace("2", "Two")
+        for x in [x for x in robust if x["Controllore"]==name]:
+            a=x["Analisi"][0]
+            values[tag+"RPlow"+a]=("0" if x["MetodoRP"]=="NP_FAIL" else num(x["RP_r_lower"],3))
     simulink = read("simulink")
     values["ProveSimulink"] = str(sum(row["stato"] == "PASS" for row in simulink))
-    tex="\n".join(r"\newcommand{\Fin"+name+"}{"+value+"}" for name,value in values.items())+"\n"
-    (GEN/"finale_values.tex").write_text(tex,encoding="utf-8")
-    (ROOT/"presentation/generated/finale_values.tex").write_text(tex,encoding="utf-8")
+    values["ScopeMax"+"MuA"] = num(max(float(r["massimoScope"]) for r in simulink if r["controllore"]=="Mu_A"),3)
+    values["ScopeMax"+"MuB"] = num(max(float(r["massimoScope"]) for r in simulink if r["controllore"]=="Mu_B"),3)
+    values["ScopeMax"+"Hinf"] = num(max(float(r["massimoScope"]) for r in simulink if r["modello"].startswith("Hinf")),3)
+    tex="\n".join("\\newcommand{\\"+PREFIX+name+"}{"+value+"}" for name,value in values.items())+"\n"
+    (GEN/("finale_values"+SUFFIX+".tex")).write_text(tex,encoding="utf-8")
+    (ROOT/"presentation/generated"/("finale_values"+SUFFIX+".tex")).write_text(tex,encoding="utf-8")
     print("Tabelle, macro e figure esportate dai dati correnti.")
 
 
 if __name__=="__main__":
-    main()
+    main("semplice")
+    main("completa")

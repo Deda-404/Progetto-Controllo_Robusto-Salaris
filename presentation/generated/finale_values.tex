@@ -8,50 +8,38 @@
 \newcommand{\FinPesoFormula}{\frac{1044s+0.009476}{s^{3}+136.7s^{2}+5219s+1.017\cdot10^{5}}}
 \newcommand{\FinCARELQG}{\num{7.44e-13}}
 \newcommand{\FinCARELQGI}{\num{1.27e-12}}
-\newcommand{\FinScartoMixsyn}{\num{3.41e-12}}
+\newcommand{\FinScartoMixsyn}{\num{0}}
 \newcommand{\FinOrdinePeso}{3}
-\newcommand{\FinGammaMix}{\num{0.953412}}
-\newcommand{\FinGammaPID}{\num{0.826632}}
+\newcommand{\FinGammaMix}{\num{1.25804}}
+\newcommand{\FinGammaPID}{\num{1.18932}}
 \newcommand{\FinSeparazione}{\num{1.99e-13}}
-\newcommand{\FinDkA}{\num{1.569}}
-\newcommand{\FinDkB}{\num{0.833}}
-\newcommand{\FinOccorrenze}{17}
+\newcommand{\FinDkA}{\num{0.799}}
+\newcommand{\FinDkB}{\num{0.7955}}
+\newcommand{\FinOccorrenze}{8}
 \newcommand{\FinAlphaLqr}{\num{6.834}}
 \newcommand{\FinAlphaKalman}{\num{9.319}}
 \newcommand{\FinRapportoKalman}{\num{1.364}}
 \newcommand{\FinQPosizione}{\num{100}}
 \newcommand{\FinQVelocita}{\num{1}}
 \newcommand{\FinQIntegrale}{\num{200}}
-\newcommand{\FinDkPassoA}{7}
-\newcommand{\FinDkPassoB}{7}
+\newcommand{\FinDkPassoA}{15}
+\newcommand{\FinDkIterA}{17}
+\newcommand{\FinDkPrimoA}{\num{1.618}}
+\newcommand{\FinDkPassoB}{10}
+\newcommand{\FinDkIterB}{10}
+\newcommand{\FinDkPrimoB}{\num{4.726}}
 \newcommand{\FinLQGStable}{10}
 \newcommand{\FinLQGConv}{15}
 \newcommand{\FinLQGPeak}{\num{0.352}}
 \newcommand{\FinLQGRms}{\num{0.0696}}
 \newcommand{\FinLQGTs}{\num{0.733}}
 \newcommand{\FinLQGEss}{0}
-\newcommand{\FinLQGMp}{\num{2.66e-12}}
+\newcommand{\FinLQGMp}{\num{2.15e-12}}
 \newcommand{\FinLQGCross}{\num{12.9}}
 \newcommand{\FinLQGTrackPeak}{\num{2.88}}
 \newcommand{\FinLQGTarget}{PASS}
 \newcommand{\FinLQGNonConv}{0}
 \newcommand{\FinLQGDiv}{0}
-\newcommand{\FinLQGRSA}{\num{1.512}}
-\newcommand{\FinLQGRSesitoA}{PASS}
-\newcommand{\FinLQGRPesitoA}{INCONCLUDENTE}
-\newcommand{\FinLQGNorma}{\num{3.078}}
-\newcommand{\FinLQGNormaR}{\num{0.8422}}
-\newcommand{\FinLQGIntervalloRPRA}{[\num{0.9851}, \num{1.176}]}
-\newcommand{\FinLQGOrdine}{14}
-\newcommand{\FinLQGOrdineChiuso}{28}
-\newcommand{\FinLQGIntervalloRSA}{[\num{1.512}, \num{1.566}]}
-\newcommand{\FinLQGFrequenzaA}{\num{57.82}}
-\newcommand{\FinLQGRSB}{\num{1.286}}
-\newcommand{\FinLQGRSesitoB}{PASS}
-\newcommand{\FinLQGRPesitoB}{PASS}
-\newcommand{\FinLQGIntervalloRPRB}{[\num{1.149}, \num{1.152}]}
-\newcommand{\FinLQGIntervalloRSB}{[\num{1.286}, \num{1.289}]}
-\newcommand{\FinLQGFrequenzaB}{\num{43.86}}
 \newcommand{\FinLQGIStable}{10}
 \newcommand{\FinLQGIConv}{15}
 \newcommand{\FinLQGIPeak}{\num{0.372}}
@@ -65,161 +53,158 @@
 \newcommand{\FinLQGIRecuperoMax}{\num{2.572}}
 \newcommand{\FinLQGINonConv}{0}
 \newcommand{\FinLQGIDiv}{0}
-\newcommand{\FinLQGIRSA}{\num{1.437}}
-\newcommand{\FinLQGIRSesitoA}{PASS}
-\newcommand{\FinLQGIRPesitoA}{PASS}
-\newcommand{\FinLQGINorma}{\num{0.667}}
-\newcommand{\FinLQGINormaR}{\num{0.6181}}
-\newcommand{\FinLQGIIntervalloRPRA}{[\num{1.439}, \num{1.491}]}
-\newcommand{\FinLQGIOrdine}{16}
-\newcommand{\FinLQGIOrdineChiuso}{30}
-\newcommand{\FinLQGIIntervalloRSA}{[\num{1.437}, \num{1.493}]}
-\newcommand{\FinLQGIFrequenzaA}{\num{58.52}}
-\newcommand{\FinLQGIRSB}{\num{1.215}}
-\newcommand{\FinLQGIRSesitoB}{PASS}
-\newcommand{\FinLQGIRPesitoB}{PASS}
-\newcommand{\FinLQGIIntervalloRPRB}{[\num{1.211}, \num{1.213}]}
-\newcommand{\FinLQGIIntervalloRSB}{[\num{1.215}, \num{1.217}]}
-\newcommand{\FinLQGIFrequenzaB}{\num{43.2}}
-\newcommand{\FinHinfOneStable}{10}
+\newcommand{\FinHinfOneStable}{9}
 \newcommand{\FinHinfOneConv}{15}
-\newcommand{\FinHinfOnePeak}{\num{0.299}}
-\newcommand{\FinHinfOneRms}{\num{0.058}}
-\newcommand{\FinHinfOneTs}{\num{1.53}}
-\newcommand{\FinHinfOneEss}{\num{14.2}}
-\newcommand{\FinHinfOneMp}{\num{125}}
-\newcommand{\FinHinfOneCross}{\num{38}}
-\newcommand{\FinHinfOneTrackPeak}{\num{14}}
+\newcommand{\FinHinfOnePeak}{\num{0.35}}
+\newcommand{\FinHinfOneRms}{\num{0.0738}}
+\newcommand{\FinHinfOneTs}{\num{3.49}}
+\newcommand{\FinHinfOneEss}{\num{6.28}}
+\newcommand{\FinHinfOneMp}{\num{132}}
+\newcommand{\FinHinfOneCross}{\num{35.5}}
+\newcommand{\FinHinfOneTrackPeak}{\num{15}}
 \newcommand{\FinHinfOneTarget}{FAIL}
 \newcommand{\FinHinfOneNonConv}{0}
 \newcommand{\FinHinfOneDiv}{0}
-\newcommand{\FinHinfOneRSA}{\num{1.41}}
-\newcommand{\FinHinfOneRSesitoA}{PASS}
+\newcommand{\FinHinfOneRSA}{\num{0.577}}
+\newcommand{\FinHinfOneRSesitoA}{FAIL}
 \newcommand{\FinHinfOneRPesitoA}{FAIL}
-\newcommand{\FinHinfOneNorma}{\num{2.131}}
-\newcommand{\FinHinfOneNormaR}{\num{2.075}}
+\newcommand{\FinHinfOneNorma}{\num{1.469}}
+\newcommand{\FinHinfOneNormaR}{\num{1.258}}
 \newcommand{\FinHinfOneIntervalloRPRA}{[\num{0}, \num{0}]}
 \newcommand{\FinHinfOneOrdine}{18}
 \newcommand{\FinHinfOneOrdineChiuso}{32}
-\newcommand{\FinHinfOneIntervalloRSA}{[\num{1.41}, \num{1.437}]}
-\newcommand{\FinHinfOneFrequenzaA}{\num{78.87}}
-\newcommand{\FinHinfOneRSB}{\num{1.015}}
-\newcommand{\FinHinfOneRSesitoB}{PASS}
+\newcommand{\FinHinfOneIntervalloRSA}{[\num{0.577}, \num{0.5786}]}
+\newcommand{\FinHinfOneFrequenzaA}{\num{70.31}}
+\newcommand{\FinHinfOneRSB}{\num{0.4399}}
+\newcommand{\FinHinfOneRSesitoB}{FAIL}
 \newcommand{\FinHinfOneRPesitoB}{FAIL}
 \newcommand{\FinHinfOneIntervalloRPRB}{[\num{0}, \num{0}]}
-\newcommand{\FinHinfOneIntervalloRSB}{[\num{1.015}, \num{1.017}]}
-\newcommand{\FinHinfOneFrequenzaB}{\num{78.96}}
-\newcommand{\FinHinfTwoStable}{1}
-\newcommand{\FinHinfTwoConv}{13}
-\newcommand{\FinHinfTwoPeak}{\num{3.67e+05}}
-\newcommand{\FinHinfTwoRms}{\num{1.07e+04}}
-\newcommand{\FinHinfTwoTs}{\num{1.94}}
-\newcommand{\FinHinfTwoEss}{\num{0.106}}
+\newcommand{\FinHinfOneIntervalloRSB}{[\num{0.4399}, \num{0.4408}]}
+\newcommand{\FinHinfOneFrequenzaB}{\num{69.85}}
+\newcommand{\FinHinfTwoStable}{7}
+\newcommand{\FinHinfTwoConv}{15}
+\newcommand{\FinHinfTwoPeak}{\num{3.29}}
+\newcommand{\FinHinfTwoRms}{\num{0.686}}
+\newcommand{\FinHinfTwoTs}{\num{2.66}}
+\newcommand{\FinHinfTwoEss}{\num{3.6}}
 \newcommand{\FinHinfTwoMp}{\num{0}}
-\newcommand{\FinHinfTwoCross}{\num{0.855}}
-\newcommand{\FinHinfTwoTrackPeak}{\num{0.821}}
+\newcommand{\FinHinfTwoCross}{\num{0.84}}
+\newcommand{\FinHinfTwoTrackPeak}{\num{3.23}}
 \newcommand{\FinHinfTwoTarget}{PASS}
-\newcommand{\FinHinfTwoPiccoCampioni}{\num{18.7}}
+\newcommand{\FinHinfTwoPiccoCampioni}{\num{3.29}}
 \newcommand{\FinHinfTwoNonConv}{0}
-\newcommand{\FinHinfTwoDiv}{2}
-\newcommand{\FinHinfTwoRSA}{\num{0.04623}}
-\newcommand{\FinHinfTwoRSesitoA}{INCONCLUDENTE}
+\newcommand{\FinHinfTwoDiv}{0}
+\newcommand{\FinHinfTwoRSA}{\num{0.4195}}
+\newcommand{\FinHinfTwoRSesitoA}{FAIL}
 \newcommand{\FinHinfTwoRPesitoA}{FAIL}
-\newcommand{\FinHinfTwoNorma}{\num{0.0312}}
-\newcommand{\FinHinfTwoNormaR}{\num{0.03115}}
-\newcommand{\FinHinfTwoIntervalloRPRA}{[\num{0}, \num{0.04535}]}
-\newcommand{\FinHinfTwoOrdine}{22}
-\newcommand{\FinHinfTwoOrdineChiuso}{36}
-\newcommand{\FinHinfTwoIntervalloRSA}{[\num{0.04623}, \num{0.04535}]}
-\newcommand{\FinHinfTwoFrequenzaA}{\num{62.83}}
-\newcommand{\FinHinfTwoRSB}{\num{0.03685}}
+\newcommand{\FinHinfTwoNorma}{\num{0.7212}}
+\newcommand{\FinHinfTwoNormaR}{\num{0.7211}}
+\newcommand{\FinHinfTwoIntervalloRPRA}{[\num{0}, \num{0.4213}]}
+\newcommand{\FinHinfTwoOrdine}{18}
+\newcommand{\FinHinfTwoOrdineChiuso}{32}
+\newcommand{\FinHinfTwoIntervalloRSA}{[\num{0.4195}, \num{0.4213}]}
+\newcommand{\FinHinfTwoFrequenzaA}{\num{56.31}}
+\newcommand{\FinHinfTwoRSB}{\num{0.2818}}
 \newcommand{\FinHinfTwoRSesitoB}{FAIL}
 \newcommand{\FinHinfTwoRPesitoB}{FAIL}
-\newcommand{\FinHinfTwoIntervalloRPRB}{[\num{0}, \num{0.03692}]}
-\newcommand{\FinHinfTwoIntervalloRSB}{[\num{0.03685}, \num{0.03692}]}
-\newcommand{\FinHinfTwoFrequenzaB}{\num{63.32}}
+\newcommand{\FinHinfTwoIntervalloRPRB}{[\num{0}, \num{0.2824}]}
+\newcommand{\FinHinfTwoIntervalloRSB}{[\num{0.2818}, \num{0.2824}]}
+\newcommand{\FinHinfTwoFrequenzaB}{\num{68.88}}
 \newcommand{\FinPIDStable}{8}
 \newcommand{\FinPIDConv}{0}
-\newcommand{\FinPIDPeak}{\num{1.1e+03}}
-\newcommand{\FinPIDRms}{\num{14.4}}
+\newcommand{\FinPIDPeak}{\num{45.8}}
+\newcommand{\FinPIDRms}{\num{2.91}}
 \newcommand{\FinPIDTs}{\num{3.38}}
 \newcommand{\FinPIDEss}{0}
-\newcommand{\FinPIDMp}{\num{2.37}}
-\newcommand{\FinPIDCross}{\num{49.7}}
-\newcommand{\FinPIDTrackPeak}{\num{1.02}}
+\newcommand{\FinPIDMp}{\num{0.529}}
+\newcommand{\FinPIDCross}{\num{31.8}}
+\newcommand{\FinPIDTrackPeak}{\num{4.77}}
 \newcommand{\FinPIDTarget}{FAIL}
 \newcommand{\FinPIDNonConv}{15}
 \newcommand{\FinPIDDiv}{0}
-\newcommand{\FinPIDRSA}{\num{0.2305}}
+\newcommand{\FinPIDRSA}{\num{0.2156}}
 \newcommand{\FinPIDRSesitoA}{FAIL}
 \newcommand{\FinPIDRPesitoA}{FAIL}
-\newcommand{\FinPIDNorma}{\num{0.8266}}
-\newcommand{\FinPIDNormaR}{\num{0.7879}}
-\newcommand{\FinPIDIntervalloRPRA}{[\num{0}, \num{0.2343}]}
+\newcommand{\FinPIDNorma}{\num{1.623}}
+\newcommand{\FinPIDNormaR}{\num{1.189}}
+\newcommand{\FinPIDIntervalloRPRA}{[\num{0}, \num{0}]}
 \newcommand{\FinPIDOrdine}{4}
 \newcommand{\FinPIDOrdineChiuso}{18}
-\newcommand{\FinPIDIntervalloRSA}{[\num{0.2305}, \num{0.2343}]}
-\newcommand{\FinPIDFrequenzaA}{\num{18.49}}
-\newcommand{\FinPIDRSB}{\num{0.17}}
+\newcommand{\FinPIDIntervalloRSA}{[\num{0.2156}, \num{0.2167}]}
+\newcommand{\FinPIDFrequenzaA}{\num{18.19}}
+\newcommand{\FinPIDRSB}{\num{0.1568}}
 \newcommand{\FinPIDRSesitoB}{FAIL}
 \newcommand{\FinPIDRPesitoB}{FAIL}
-\newcommand{\FinPIDIntervalloRPRB}{[\num{0}, \num{0.1704}]}
-\newcommand{\FinPIDIntervalloRSB}{[\num{0.17}, \num{0.1704}]}
-\newcommand{\FinPIDFrequenzaB}{\num{18.54}}
+\newcommand{\FinPIDIntervalloRPRB}{[\num{0}, \num{0}]}
+\newcommand{\FinPIDIntervalloRSB}{[\num{0.1568}, \num{0.1571}]}
+\newcommand{\FinPIDFrequenzaB}{\num{18.19}}
 \newcommand{\FinMuAStable}{10}
-\newcommand{\FinMuAConv}{15}
-\newcommand{\FinMuAPeak}{\num{2.07e+04}}
-\newcommand{\FinMuARms}{\num{883}}
-\newcommand{\FinMuATs}{\num{3.41}}
-\newcommand{\FinMuAEss}{\num{15.4}}
+\newcommand{\FinMuAConv}{13}
+\newcommand{\FinMuAPeak}{\num{2.27e+05}}
+\newcommand{\FinMuARms}{\num{1.65e+04}}
+\newcommand{\FinMuATs}{\num{2.84}}
+\newcommand{\FinMuAEss}{\num{2.15}}
 \newcommand{\FinMuAMp}{\num{0}}
-\newcommand{\FinMuACross}{\num{6.21}}
-\newcommand{\FinMuATrackPeak}{\num{0.695}}
-\newcommand{\FinMuATarget}{FAIL}
+\newcommand{\FinMuACross}{\num{2.36}}
+\newcommand{\FinMuATrackPeak}{\num{2.27}}
+\newcommand{\FinMuATarget}{PASS}
 \newcommand{\FinMuANonConv}{0}
-\newcommand{\FinMuADiv}{0}
-\newcommand{\FinMuARSA}{\num{1.537}}
+\newcommand{\FinMuADiv}{2}
+\newcommand{\FinMuARSA}{\num{1.711}}
 \newcommand{\FinMuARSesitoA}{PASS}
-\newcommand{\FinMuARPesitoA}{FAIL}
-\newcommand{\FinMuANorma}{\num{1.105}}
-\newcommand{\FinMuANormaR}{\num{1.103}}
-\newcommand{\FinMuAIntervalloRPRA}{[\num{0}, \num{0}]}
-\newcommand{\FinMuAOrdine}{352}
-\newcommand{\FinMuAOrdineChiuso}{366}
-\newcommand{\FinMuAIntervalloRSA}{[\num{1.537}, \num{1.546}]}
-\newcommand{\FinMuAFrequenzaA}{\num{75.66}}
-\newcommand{\FinMuARSB}{\num{1.257}}
+\newcommand{\FinMuARPesitoA}{PASS}
+\newcommand{\FinMuANorma}{\num{1.186}}
+\newcommand{\FinMuANormaR}{\num{0.7772}}
+\newcommand{\FinMuAIntervalloRPRA}{[\num{1.505}, \num{1.511}]}
+\newcommand{\FinMuAOrdine}{250}
+\newcommand{\FinMuAOrdineChiuso}{264}
+\newcommand{\FinMuAIntervalloRSA}{[\num{1.711}, \num{1.719}]}
+\newcommand{\FinMuAFrequenzaA}{\num{62.11}}
+\newcommand{\FinMuARSB}{\num{1.273}}
 \newcommand{\FinMuARSesitoB}{PASS}
-\newcommand{\FinMuARPesitoB}{FAIL}
-\newcommand{\FinMuAIntervalloRPRB}{[\num{0}, \num{0}]}
-\newcommand{\FinMuAIntervalloRSB}{[\num{1.257}, \num{1.259}]}
-\newcommand{\FinMuAFrequenzaB}{\num{82.66}}
+\newcommand{\FinMuARPesitoB}{PASS}
+\newcommand{\FinMuAIntervalloRPRB}{[\num{1.061}, \num{1.063}]}
+\newcommand{\FinMuAIntervalloRSB}{[\num{1.273}, \num{1.276}]}
+\newcommand{\FinMuAFrequenzaB}{\num{49.28}}
 \newcommand{\FinMuBStable}{10}
-\newcommand{\FinMuBConv}{15}
-\newcommand{\FinMuBPeak}{\num{663}}
-\newcommand{\FinMuBRms}{\num{69.8}}
-\newcommand{\FinMuBTs}{\num{4.08}}
-\newcommand{\FinMuBEss}{\num{4.31}}
+\newcommand{\FinMuBConv}{12}
+\newcommand{\FinMuBPeak}{\num{9.23e+05}}
+\newcommand{\FinMuBRms}{\num{3.21e+04}}
+\newcommand{\FinMuBTs}{\num{2.75}}
+\newcommand{\FinMuBEss}{\num{3.92}}
 \newcommand{\FinMuBMp}{\num{0}}
-\newcommand{\FinMuBCross}{\num{4.04}}
-\newcommand{\FinMuBTrackPeak}{\num{0.808}}
+\newcommand{\FinMuBCross}{\num{2.68}}
+\newcommand{\FinMuBTrackPeak}{\num{1.95}}
 \newcommand{\FinMuBTarget}{PASS}
 \newcommand{\FinMuBNonConv}{0}
-\newcommand{\FinMuBDiv}{0}
-\newcommand{\FinMuBRSA}{\num{1.996}}
+\newcommand{\FinMuBDiv}{3}
+\newcommand{\FinMuBRSA}{\num{2.287}}
 \newcommand{\FinMuBRSesitoA}{PASS}
 \newcommand{\FinMuBRPesitoA}{PASS}
-\newcommand{\FinMuBNorma}{\num{0.3466}}
-\newcommand{\FinMuBNormaR}{\num{0.3121}}
-\newcommand{\FinMuBIntervalloRPRA}{[\num{1.958}, \num{2.079}]}
-\newcommand{\FinMuBOrdine}{100}
-\newcommand{\FinMuBOrdineChiuso}{114}
-\newcommand{\FinMuBIntervalloRSA}{[\num{1.996}, \num{2.079}]}
-\newcommand{\FinMuBFrequenzaA}{\num{62.24}}
-\newcommand{\FinMuBRSB}{\num{1.6}}
+\newcommand{\FinMuBNorma}{\num{5.916}}
+\newcommand{\FinMuBNormaR}{\num{0.7881}}
+\newcommand{\FinMuBIntervalloRPRA}{[\num{1.753}, \num{1.848}]}
+\newcommand{\FinMuBOrdine}{88}
+\newcommand{\FinMuBOrdineChiuso}{102}
+\newcommand{\FinMuBIntervalloRSA}{[\num{2.287}, \num{2.32}]}
+\newcommand{\FinMuBFrequenzaA}{\num{90.63}}
+\newcommand{\FinMuBRSB}{\num{2.019}}
 \newcommand{\FinMuBRSesitoB}{PASS}
 \newcommand{\FinMuBRPesitoB}{PASS}
-\newcommand{\FinMuBIntervalloRPRB}{[\num{1.58}, \num{1.583}]}
-\newcommand{\FinMuBIntervalloRSB}{[\num{1.6}, \num{1.604}]}
-\newcommand{\FinMuBFrequenzaB}{\num{40.57}}
+\newcommand{\FinMuBIntervalloRPRB}{[\num{1.527}, \num{1.529}]}
+\newcommand{\FinMuBIntervalloRSB}{[\num{2.019}, \num{2.023}]}
+\newcommand{\FinMuBFrequenzaB}{\num{37.83}}
+\newcommand{\FinHinfOneRPlowA}{0}
+\newcommand{\FinHinfOneRPlowB}{0}
+\newcommand{\FinHinfTwoRPlowA}{\num{0}}
+\newcommand{\FinHinfTwoRPlowB}{\num{0}}
+\newcommand{\FinPIDRPlowA}{0}
+\newcommand{\FinPIDRPlowB}{0}
+\newcommand{\FinMuARPlowA}{\num{1.5}}
+\newcommand{\FinMuARPlowB}{\num{1.06}}
+\newcommand{\FinMuBRPlowA}{\num{1.75}}
+\newcommand{\FinMuBRPlowB}{\num{1.53}}
 \newcommand{\FinProveSimulink}{20}
+\newcommand{\FinScopeMaxMuA}{\num{2.9e+05}}
+\newcommand{\FinScopeMaxMuB}{\num{1.17e+06}}
+\newcommand{\FinScopeMaxHinf}{\num{42.5}}
