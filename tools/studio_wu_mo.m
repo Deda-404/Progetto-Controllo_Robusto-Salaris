@@ -17,6 +17,8 @@ addpath(cartella,fullfile(cartella,'supporto'));
 setenv('SEA_FIGURE','off'); p0=parametri_sea;
 a=load(fullfile(p0.risultati,'modello.mat')); modello=a.modello;
 a=load(fullfile(p0.risultati,'incertezze.mat')); campioni=a.modelli.campioniFisici;
+% LQG e LQGI non dipendono da Wu e Mo: cambia solo la loro norma pesata.
+a=load(fullfile(p0.risultati,'lqg.mat')); Klqg=a.lqg.K; a=load(fullfile(p0.risultati,'lqgi.mat')); Klqgi=a.lqgi.K;
 statoRng=rng; rng(p0.seed,'twister'); v=p0.sigmaY*randn(numel(p0.tempoRumore),4); rng(statoRng);
 % Candidati: [ku omegaU alpha nWu omegaM]
 if nargin<2,nomeFile='studio_wu_mo.csv';end
@@ -53,14 +55,14 @@ for c=1:size(candidati,1)
     catch err
         warning('%s',err.message); Kpid=[]; gp=NaN;
     end
-    K={Ke*[eye(2) -eye(2)],K2,Kpid}; nomi=["Hinf1","Hinf2","PID"]; gamma=[g1 g2 gp];
-    for k=1:3
+    K={Ke*[eye(2) -eye(2)],K2,Kpid,Klqg,Klqgi}; nomi=["Hinf1","Hinf2","PID","LQG","LQGI"]; gamma=[g1 g2 gp NaN NaN];
+    for k=1:5
         if isempty(K{k}),continue;end
-        [~,CL]=interconnessione_sea(modello.P0,p,2,K{k});
+        ny=size(K{k},2)-2; [~,CL]=interconnessione_sea(modello.P0,p,ny,K{k});
         NS=isstable(CL); normaR=NaN; guad=NaN; picco=NaN; rmsU=NaN; ts=NaN; mp=NaN; uStep=NaN; nStab=0;
         if NS
-            normaR=norm(CL(5:8,1:2),inf); guad=norm(CL(3:4,5:6),inf);
-            m=rumore_continuo_sea(CL(1:4,5:6),v(:,1:2),p.tempoRumore); picco=m(3); rmsU=m(4);
+            normaR=norm(CL(5:8,1:2),inf); guad=norm(CL(3:4,5:4+ny),inf);
+            m=rumore_continuo_sea(CL(1:4,5:4+ny),v(:,1:ny),p.tempoRumore); picco=m(3); rmsU=m(4);
             y=step(CL(1:4,1:2)*p.rAmp,p.tempo); uStep=max(abs(y(:,3:4,:)),[],'all'); ts=0; mp=0;
             for asse=1:2
                 info=stepinfo(y(:,asse,asse),p.tempo,p.rAmp*dcgain(CL(asse,asse)));
@@ -68,7 +70,7 @@ for c=1:size(candidati,1)
             end
         end
         for j=1:size(campioni,3)
-            [~,CLj]=interconnessione_sea(campioni(:,:,j),p,2,K{k}); nStab=nStab+isstable(CLj);
+            [~,CLj]=interconnessione_sea(campioni(:,:,j),p,ny,K{k}); nStab=nStab+isstable(CLj);
         end
         righe(end+1,:)={c,p.ku,p.omegaU,p.alpha,p.nWu,p.omegaM,nomi(k),order(K{k}),gamma(k), ...
             NS,normaR,guad,picco,rmsU,ts,mp,uStep,nStab}; %#ok<AGROW>
