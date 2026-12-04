@@ -35,8 +35,8 @@ PATTERN = re.compile(
 def script():
     rows = [(int(n), title, body) for n, title, body in
             PATTERN.findall(SOURCE.read_text(encoding="utf-8"))]
-    if [r[0] for r in rows] != list(range(1, 32)):
-        raise ValueError("Attesi 31 testi numerati in sequenza")
+    if [r[0] for r in rows] != list(range(1, 33)):
+        raise ValueError("Attesi 32 testi numerati in sequenza")
     return rows
 
 
@@ -167,7 +167,7 @@ def main():
         DECK.write_bytes(updated)
         COPY.write_bytes(updated)
         verify(COPY.read_bytes(), rows)
-    print("PASS: 31 note conformi, copie identiche; 25 slide principali e 6 di approfondimento.")
+    print("PASS: 32 note conformi, copie identiche; 26 slide principali e 6 di approfondimento.")
 
 
 if __name__ == "__main__":

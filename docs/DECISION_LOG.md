@@ -2610,3 +2610,8 @@ LQG e Mu_B passano ora NP sul riferimento. Entrambi soddisfano RS in A e B. Solo
 - Hinf2 perde RS nella fase completa (3/11 impianti stabili).
 - Il comando sotto rumore dei controllori μ sale a 8–10 N m di picco. Un Wn dipendente dalla frequenza, basso in continua e alto in alta frequenza, è la variante naturale da valutare.
 - Relazione e slide da aggiornare se adottata.
+
+## 2026-12-04 — mu-analysis solo sui controllori dei punti 2 e 3
+- Decisione: la mu-analysis (NP/RS/RP su A e B) si applica a Hinf1, Hinf2, PID, Mu_A e Mu_B; LQG e LQGI sono valutati con prove nominali, impianti campione e RAS.
+- Motivazione: lettura della traccia confermata da Valerio; il punto 4 confronta i margini dei controllori H∞ con quelli D–K.
+- Presentazione: focus sul caso semplice, una sola slide sul caso completo. Stato: proposta, in attesa di revisione del gruppo.

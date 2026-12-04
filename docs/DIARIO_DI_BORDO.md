@@ -3410,3 +3410,15 @@ Richiesta di Valerio: D–K coerente con il corso (nessun controllore iniziale),
 - Fase semplice: Mu_A e Mu_B NP/RS/RP PASS su A e B (norma 0.78 e 0.79), Ts 2.8 s, nessuna sovraelongazione, errore statico 2–4%, 11/11 impianti stabili; senza rumore in sintesi il comando sotto rumore arriva a 1.5·10³ (Mu_A) e 10⁴ N m (Mu_B).
 - Fase completa: Mu_B NP 0.81, RS e RP PASS su A e B, Ts 2.7 s, errore statico 3.9%, 11/11 stabili, RAS 15/15; Mu_A NP 0.83, RP PASS su A e FAIL su B (0.91). Hinf2 NP 0.72 ma RS FAIL (0.13/0.10) e stabile su 3/11 impianti; LQG, LQGI, Hinf1 e PID non passano NP sulla mappa completa. Picco del comando sotto rumore: Mu_A 7.8, Mu_B 10.3, Hinf2 2.0, PID 27 N m (prima, con Wn = 0.1: 0.58, 1.6, 0.065, 2.1).
 - Quality gate: D–K e RP dei controllori μ PASS; Hinf2 robusto FAIL; comando sotto rumore peggiorato. Stato PARTIAL: in attesa di revisione del gruppo; relazione e slide non aggiornate.
+
+## 2026-12-04 — Punto 4, mu-analysis solo su H-inf e D–K, relazione e presentazione
+
+Richiesta di Valerio: rileggere la traccia (LQG e LQGI non vanno sottoposti a mu-analysis), svolgere il punto 4, aggiornare relazione, slide e discorso; in presentazione focus sul caso semplice e una sola slide sul caso completo.
+
+- `postanalisi_sea.m`: la mu-analysis riguarda i soli controllori dei punti 2 e 3 (Hinf1, Hinf2, PID, Mu_A, Mu_B); tolte le righe LQG/LQGI dai CSV robusti delle due fasi.
+- Esportatore per entrambe le fasi (macro `\Fin…` e `\FinC…`, tabelle `_completa`) e nuova tabella del punto 4 (margini RS/RP garantiti su A e B). Figure editoriali: pesi della sintesi e margini robusti delle due fasi.
+- Figure MATLAB delle due fasi rigenerate sul PC di Valerio e importate nella relazione e nei risultati (commit 2afb2ef, poi copiate in `report/figures/definitiva`).
+- Relazione: capitoli 6–9 riscritti (pesi dalle specifiche, due fasi, errore r − q, D–K da D = I, LFT ridotta), 10–11 con i numeri della fase semplice, nuovo capitolo sulla fase completa, capitolo di confronto con il punto 4, conclusioni, introduzione e appendici. Compilata: 89 pagine, nessun riferimento indefinito.
+- Punto 4 (fase semplice): nessun H∞ ha RS su A o B (migliore Hinf1, 0.577/0.440); Mu_A RS 1.71/1.27 e RP 1.50/1.06, Mu_B RS 2.29/2.02 e RP 1.75/1.53. Fase completa: Mu_B RS e RP su A e B, Mu_A RP FAIL su B (0.909).
+- Presentazione: modifiche minime sulle slide esistenti (pesi, H∞ senza Mo, D–K, quadro degli esiti, impianti, RAS, conclusioni), slide 16 dedicata al punto 4, nuova slide 23 sul caso completo (32 slide, 26 principali). Discorso e note del relatore aggiornati; `sincronizza_note_esame.py` portato a 32 note.
+- Quality gate: relazione PASS (compilazione), note PASS (`--check`). Stato PARTIAL: in attesa di revisione del gruppo.

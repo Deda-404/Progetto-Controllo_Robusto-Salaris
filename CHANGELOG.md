@@ -828,3 +828,9 @@ Collaudo effettivo della ZIP estratta fuori dal repository con restoredefaultpat
 Aggiornati soltanto documentazione, evidenze e manifest dopo il collaudo, mantenendo i medesimi ingressi testati. Consegna con due PDF verificati, sorgenti autorevoli, dati correnti, otto SLX e istruzioni R2026b. Gate tecnico e confezionamento COMPLETE/PASS; accettazione prestazionale PARTIAL, nessun RP PASS. Nessun merge. Responsabile: Alessio.
 
 Nota del confronto estratto: Nel CSV Simulink differisce soltanto il contatore attuatori (maschere ancora chiamate Gact da riconfigurare): negli SLX salvati i canali sono già Gact1/Gact2, quindi il contatore è zero. Tutte le altre colonne, inclusi picchi Scope, massa, tempo finale e stato, coincidono byte per byte nei valori.
+
+## 2026-12-04 — Punto 4 e aggiornamento degli elaborati
+- mu-analysis limitata ai controllori H∞ e D–K (punti 2–3 della traccia); LQG/LQGI esclusi.
+- Tabella del punto 4 e figure dei margini per la fase semplice e completa; esportatore per entrambe le fasi.
+- Relazione aggiornata (nuovo capitolo sulla fase completa, punto 4) e ricompilata; figure MATLAB del 04.12.
+- Presentazione: slide 16 sul punto 4, nuova slide 23 sul caso completo, numeri aggiornati; discorso e note sincronizzati (32 slide).

@@ -1,3 +1,9 @@
+# Stato corrente — 04.12.2026, punto 4 ed elaborati aggiornati (branch `claude/project-thread-41osvk`)
+
+mu-analysis limitata ai controllori H∞ e D–K (punti 2–3); tabella del punto 4 per le due fasi. Relazione (89 pagine, con capitolo sulla fase completa) e presentazione (32 slide, slide 16 sul punto 4 e slide 23 sul caso completo) aggiornate, con discorso e note sincronizzati. Ultimo risultato validato: campagne R2026a del 04.12.2026 nelle due fasi. Prossimo passo: revisione del gruppo, poi PR verso main.
+
+---
+
 # Stato corrente — 04.12.2026, D–K del corso e pesi coerenti con le specifiche (branch `claude/project-thread-41osvk`)
 
 Proposta in revisione. We = (s/1.5 + 1)/(s + 0.05), Wn = 0.01, musyn con le opzioni del corso (da D = I), LFT di A ridotta a 8 occorrenze, verifica sulla mappa della sintesi. Campagne R2026a nelle due fasi: 8/8 verifiche e 20/20 Simulink PASS. D–K a μ 0.80/0.80 (semplice) e 0.85/0.82 (completa); Mu_B NP/RS/RP PASS su A e B in entrambe le fasi, Ts 2.7 s, errore statico 3.9%, RAS 15/15. Problemi aperti: Hinf2 non robusto nella fase completa (RS FAIL, 3/11 impianti), comando sotto rumore dei controllori μ 8–10 N m di picco, LQG/LQGI/Hinf1/PID senza NP sulla mappa completa. Prossimo passo — revisione del gruppo; eventuale Wn dipendente dalla frequenza; aggiornamento di relazione e slide.
