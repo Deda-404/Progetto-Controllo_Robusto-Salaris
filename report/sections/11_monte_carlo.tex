@@ -1,4 +1,5 @@
-\chapter{Verifica pratica della robustezza su impianti incerti}
+\chapter{Verifica pratica della robustezza su impianti incerti}\label{cap:montecarlo}
+Come nel capitolo precedente, i controllori sono quelli della fase semplice.
 
 \section{Dieci impianti fisici comuni}
 Per osservare come cambiano le prestazioni, estraiamo una volta
@@ -44,14 +45,13 @@ comando usano soltanto i casi stabili.
 
 \input{generated/finale_impianti.tex}
 
-Hinf2 resta stabile in \FinHinfTwoStable/10 campioni e PID in
-\FinPIDStable/10. Il basso errore DC riportato per Hinf2
-riguarda quindi un solo impianto incerto stabile. LQG, LQGI,
-Hinf1, Mu\_A e Mu\_B sono stabili in tutti e dieci.
-LQGI conserva un errore DC praticamente nullo nei campioni,
-mentre il massimo di LQG sale al 6.62\%. Fra i finali D--K,
-Mu\_B resta sotto il 5\% (massimo 4.43\%) e Mu\_A oltre il
-15\%, con tutti i campioni stabili.
+Hinf1 resta stabile in \FinHinfOneStable/10 campioni, Hinf2 in
+\FinHinfTwoStable/10 e PID in \FinPIDStable/10: è il riscontro
+empirico dei margini RS sotto uno del Capitolo~\ref{cap:mu}. LQG,
+LQGI, Mu\_A e Mu\_B sono stabili in tutti e dieci. LQGI conserva un
+errore DC praticamente nullo, mentre il massimo di LQG sale al 6.62\%.
+Le due D--K restano sotto il 5\% in tutti i campioni, con massimo
+2.15\% per Mu\_A e 3.93\% per Mu\_B.
 
 La Figura~\ref{fig:dieci-impianti} mostra quanto si allargano
 i transitori al variare della pianta. Le metriche usano prove
@@ -59,9 +59,9 @@ con gradini separati sui due giunti. Si leggono assestamento
 rispetto al valore finale, sovraelongazione rispetto al gradino,
 errore statico rispetto al riferimento e cross-coupling,
 ossia il picco del giunto non comandato diviso per i $5^\circ$
-richiesti al giunto comandato. Mu\_A, per esempio, sposta
-poco il secondo giunto ma manca il riferimento anche nel
-nominale. La Tabella~\ref{tab:quattro-target} riporta il nominale
+richiesti al giunto comandato. Mu\_A e Mu\_B, per esempio,
+rispettano i quattro target nel nominale e in tutti i dieci campioni.
+La Tabella~\ref{tab:quattro-target} riporta il nominale
 separatamente dai dieci campioni.
 
 \input{generated/finale_temporali.tex}
@@ -82,10 +82,12 @@ $\infty$ indica rientro mancato entro l'orizzonte di 12 s.
 
 \input{generated/finale_disturbo.tex}
 
-Nel peggiore dei dieci casi LQGI rientra in circa 2.57 s e
-Mu\_B in circa 2.06 s, mentre LQG, Hinf1 e Mu\_A mancano il
-rientro già nel nominale. Hinf2
-rientra in meno di un secondo nell'unico campione stabile.
+Nel peggiore dei casi stabili LQGI rientra in circa 2.57 s, Hinf2 in
+circa 1.63 s e il PID in circa 3.53 s. Mu\_A rientra, ma lentamente,
+in circa 10.4 s. LQG, Hinf1 e Mu\_B mancano il rientro già nel
+nominale: senza integratore il residuo della coppia costante resta
+sopra $0.5^\circ$. Nella fase semplice la coppia non è fra gli
+ingressi della sintesi; la fase completa la include.
 Il picco di posizione e lo sforzo di comando completano
 la lettura dei tempi di recupero.
 

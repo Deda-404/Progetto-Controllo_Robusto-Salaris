@@ -448,19 +448,14 @@ misurato col passare del tempo. Questo risultato riguarda le tre
 simulazioni. Il Capitolo~10 riporta anche la sezione empirica nominale
 della regione di attrazione.
 
-\paragraph{Robustezza lineare.}
-La $\mu$-analysis del Capitolo~\ref{cap:mu} verifica la stabilità robusta (RS) per
-entrambi i controllori nelle rappresentazioni A e B. I limiti inferiori
-dei margini RS sono rispettivamente \FinLQGRSA\ e \FinLQGRSB\ per
-LQG, \FinLQGIRSA\ e \FinLQGIRSB\ per LQGI. Le norme pesate
-nominali sul solo riferimento sono \FinLQGNormaR\ per LQG e
-\FinLQGINormaR\ per LQGI: entrambi soddisfano NP. LQGI soddisfa
-anche RP sul riferimento in A e in B (\FinLQGIIntervalloRPRA\ e
-\FinLQGIIntervalloRPRB). Per LQG la RP è soddisfatta in B
-(\FinLQGIntervalloRPRB), mentre in A l'intervallo
-\FinLQGIntervalloRPRA\ contiene la soglia unitaria e l'esito resta
-inconcludente. I quattro target di tracking si valutano direttamente
-sui gradini. La reiezione della coppia si legge nelle prove dedicate.
+\paragraph{Robustezza.}
+Come chiede la traccia, LQG e LQGI non sono sottoposti alla
+$\mu$-analysis, riservata ai controllori $H_\infty$ e D--K dei punti 2
+e 3 (Capitolo~\ref{cap:mu}). La loro robustezza si valuta sugli
+impianti perturbati e nella RAS (Capitoli~\ref{cap:validazione} e
+\ref{cap:montecarlo}). I quattro target di tracking si valutano
+direttamente sui gradini e la reiezione della coppia nelle prove
+dedicate.
 
 \paragraph{Limiti fisici.}
 Il modello lascia i comandi non saturati. Le coppie riportate sono
