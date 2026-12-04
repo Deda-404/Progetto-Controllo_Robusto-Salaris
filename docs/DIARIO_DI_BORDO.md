@@ -3382,3 +3382,15 @@ Decisione di Valerio dopo la prova con il Wu forte: tenere Mo=2.25/(s+1.5)² e p
 - Peggiorano: LQG perde NP (norma 99.6); la D–K su A si blocca a μ 6.68 e Mu_A ha comando nullo (errore statico 100%); Hinf1 sovraelongazione 413% ed errore statico 49%.
 - Confronto in `tools/confronto_wu_mo/` (PNG, `riassunto_tre_versioni.csv`); il confronto del Wu forte è in `tools/confronto_wu_mo/wu_forte/`. Stato PARTIAL: in attesa di decisione del gruppo; relazione e slide non aggiornate.
 - Precisazione: la NP usa la sola mappa Tzr (ingresso r, d=0, rumore=0; uscite We(q−Mo r) e Wu u). Per LQG il nuovo Mo porta la norma a 1.81; il valore 99.6 deriva soprattutto dal nuovo Wu, che pesa il comando rapido di LQG.
+
+## 2026-12-04 — Senza Mo, errore rispetto al riferimento, sintesi in due fasi
+
+Richiesta di Valerio: NP rispetto al riferimento (non a Mo), rivedere tutto il progetto secondo corso e traccia, percorso graduale del docente (prima senza disturbi e rumore, poi con d e n), Wu scelto e motivato.
+
+- Verificato che in main (PR 61) l'errore pesato era q − Mo·r dal 01.09.2026 (`interconnessione_sea.m`, righe 28–34). Con i controllori esistenti e la NP rispetto a r (`np_riferimento.csv`) passano solo LQG (0.68) e Hinf1 (0.95).
+- Codice: e = r − q; Mo rimosso; `p.fase` (`SEA_FASE`, `run_all(modalita,fase)`); rumore y = q + Wn·n nella pianta generalizzata della fase completa; Wt opzionale (`p.usaWt=false`); We a 1 rad/s; Wu invariato; robgain ripiega sull'opzione 'a' di mussv se il limite superiore non è valido (una volta, LQGI su A).
+- Studi: `studio_senza_mo.csv` (senza rumore in sintesi Hinf2 ha guadagno rumore → comando 10⁶–10⁸), `studio_rumore_wn.csv` (scelta Wn = 0.1, We a 1 rad/s).
+- Campagne R2026a: fase semplice 1195 s, fase completa 1145 s; 8/8 verifiche e 20/20 Simulink PASS in entrambe.
+- Fase completa rispetto a main: picco del comando sotto rumore Hinf2 3.7·10⁵ → 0.065, PID 1.1·10³ → 2.1, Mu_A 2.1·10⁴ → 0.58, Mu_B 663 → 1.6 N m; Hinf2 NP/RS/RP PASS su A e B e stabile su 11/11 impianti (prima 2/11); Hinf1 passa NP (0.80); LQG NP 0.68; Mu_B NP/RS/RP PASS. Peggiorano: LQGI perde RP (0.68), PID perde NP (1.08) e si assesta in 6.5 s, Mu_A NP 1.96 con Ts 8.3 s ed errore statico 29%; picco D–K 2.64 (A) e 1.05 (B).
+- Fase semplice: senza d e n i controllori 2-DoF tornano ad amplificare il rumore (Mu_B 2.7·10⁴ N m, Hinf2 2.4 N m, 8/11 stabili): giustifica il passaggio alla fase completa.
+- Confronto e motivazione dei pesi in `tools/confronto_wu_mo/README.md` e `riassunto_senza_mo.csv`. Relazione e slide non ancora aggiornate. Stato PARTIAL, in attesa di revisione del gruppo.

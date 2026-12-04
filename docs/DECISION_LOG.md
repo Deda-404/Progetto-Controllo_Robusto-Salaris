@@ -2570,3 +2570,13 @@ LQG e Mu_B passano ora NP sul riferimento. Entrambi soddisfano RS in A e B. Solo
 **Decisione proposta.** Mo(s)=2.25/(s+1.5)², Wu(s)=0.03(s+20)/(s/100+20).
 
 **Conseguenze.** Comando sotto rumore ridotto di uno-cinque ordini di grandezza per tutti i controllori H∞/μ, LQGI e Mu_B conservano NP/RS/RP su A e B, PID conserva NP e Ts ≤ 5 s. LQG perde NP (norma 1.81 con il solo nuovo Mo, 99.6 con il nuovo Wu, che pesa il suo comando rapido); la D–K su A degenera (Mu_A con comando nullo) e andrebbe rivista (per esempio ripartendo da un altro K0) prima di adottare la proposta.
+
+## 2026-12-04 — Errore rispetto al riferimento, sintesi in due fasi e rumore nella pianta generalizzata
+
+**Stato** — Proposta sul branch, in attesa di revisione del gruppo. Sostituisce le proposte precedenti dello stesso giorno (Mo a 1.5 rad/s con Wu forte o intermedio).
+
+**Decisione proposta.** e = r − q (nessun Mo); fase semplice con il solo r e fase completa con w = [r; d; n], y = q + 0.1·n; We = (s/3 + 1)/(s + 0.15); Wu = 0.003(s + 80)/(s/6 + 80) invariato; Wt non usato.
+
+**Motivazione.** Coerenza con la mixed sensitivity del corso (NP ⇔ ‖[We S; Wu KS]‖∞ < 1) e con la richiesta del docente di procedere dal caso semplice a quello con disturbi e rumore. Il comando elevato sotto rumore di Hinf2, PID e D–K era dovuto all'assenza del rumore fra gli ingressi della sintesi 2-DoF; aumentare Wu non lo risolve senza perdere NP. La banda di We segue la specifica Ts = 5 s. Motivazione di Wu in `tools/confronto_wu_mo/README.md`.
+
+**Conseguenze.** Vedi diario del 04.12.2026: Hinf2 diventa robusto (NP/RS/RP PASS), rumore → comando sotto 2.1 N m per tutti; LQGI perde RP, PID perde NP di poco e supera Ts, la D–K su A resta sopra 1 (2.64). Relazione e slide da aggiornare se adottata.

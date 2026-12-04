@@ -4,6 +4,7 @@ Tutte le modifiche tecniche rilevanti del progetto sono documentate in questo fi
 
 ## Unreleased
 
+- (Branch, proposta) Tolto Mo: errore e = r − q; sintesi in due fasi (solo r; r, d e rumore y = q + 0.1·n); We a 1 rad/s; Wu invariato; ripiego di robgain sull'opzione 'a'. Confronto in `tools/confronto_wu_mo/riassunto_senza_mo.csv`.
 - (Branch, proposta) Mo=2.25/(s+1.5)² e Wu=0.03(s+20)/(s/100+20): rumore→comando ridotto, LQGI e Mu_B invariati in NP/RP, LQG perde NP, Mu_A degenere. Confronto in `tools/confronto_wu_mo/riassunto_tre_versioni.csv`.
 - (Branch, scartato) Wu di secondo ordine 0.05((s+20)/(s/100+20))² e Mo=2.25/(s+1.5)²: comando sotto rumore ridotto di 2–6 ordini di grandezza, ma NP perso da 5 controllori e D–K degeneri. Studi in `tools/studio_wu_mo.m`, confronto in `tools/confronto_wu_mo/`.
 - Cartella di consegna rinominata e riorganizzata in `Esame/` con `Elaborati/` (relazione e presentazione ristrutturata), `Matlab/` e `Simulink/`; README con una descrizione per file. Percorsi aggiornati in `run_all.m`, `collaudo_simulink.m`, callback `InitFcn` degli SLX, relazione e strumenti. Tolti dalla consegna i file non prodotti dal codice attuale.
