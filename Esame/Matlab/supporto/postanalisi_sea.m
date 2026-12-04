@@ -8,9 +8,9 @@ function [confronto,analisi]=postanalisi_sea(ricalcola,banca,mappa)
 %                           di controllori, senza scrivere i file ufficiali.
 %
 % Due mappe prestazionali, con gli stessi pesi e la stessa soglia unitaria:
-%   "Tzr_v1"  : Tzr     r     -> z=[We*e; Wu*u]   (d=0, rumore=0)
-%   "Tzrd_v1" : Tz[r;d] [r;d] -> z=[We*e; Wu*u]   (rumore=0)
-% con e = q - Mo*r. Un PASS sulla prima NON implica un PASS sulla seconda.
+%   "Tzr_v1"  : Tzr     r     -> z=[We*e; Wu*u; (Wt*q)]   (d=0, rumore=0)
+%   "Tzrd_v1" : Tz[r;d] [r;d] -> z  (rumore=0)
+% con e = r - q. Un PASS sulla prima NON implica un PASS sulla seconda.
 %
 % Definizioni (identiche per tutti i controllori):
 %   NS: chiuso nominale internamente stabile (tutti i canali, non solo Tz).
@@ -71,16 +71,16 @@ for k=1:numel(K)
         % [q1 q2 u1 u2 ze1 ze2 zu1 zu2].
         [~,CL]=interconnessione_sea(piante{j},p,ny,K{k});
         assert(isequal(string(CL.InputName(:))',["r1","r2","d1","d2","v"+(1:ny)]) && ...
-            isequal(string(CL.OutputName(:))',["q1","q2","u1","u2","ze1","ze2","zu1","zu2"]), ...
+            isequal(string(CL.OutputName(1:8))',["q1","q2","u1","u2","ze1","ze2","zu1","zu2"]), ...
             'SEA:Porte','Porte della chiusura incoerenti.');
-        Tz=CL(5:8,ingressiZ);  % mappa prestazionale scelta
+        Tz=CL(5:end,ingressiZ);  % mappa prestazionale scelta
         assert(order(CL.NominalValue)==order(Tz.NominalValue));
         nominale=CL.NominalValue;
         NS=isstable(nominale);  % stabilita interna del chiuso completo
         norma=Inf; normaRD=Inf;
         if NS
             norma=norm(Tz.NominalValue,inf);
-            normaRD=norm(nominale(5:8,1:4),inf);
+            normaRD=norm(nominale(5:end,1:4),inf);
             assert(norma<=normaRD+1e-6*max(1,normaRD),'SEA:Norma','Norma r superiore alla norma [r;d].');
         end
         NP=NS && norma<1;

@@ -83,13 +83,13 @@ p.tolNominale=1e-8; p.marginePeso=1.02; p.eccessoPesoMax=1.6; % peso di incertez
 % Wu(s) = ku*((s + omegaU)/(s/alpha + omegaU))^nWu = 0.03(s+20)/(s/100+20)
 %   Wu(0)=0.03, Wu(inf)=ku*alpha=3: sale di 20 dB/decade fra 20 e 2000
 %   rad/s e penalizza il comando ad alta frequenza, cioe l'amplificazione
-%   del rumore di misura, senza rendere irraggiungibile la soglia NP.
-%   (Fino al 03.12.2026: 0.003(s+80)/(s/6+80), Wu(inf)=0.018; candidati
-%   confrontati in tools/studio_wu_mo.m.)
-% Mo(s) = omegaM^2/(s^2+2*omegaM*s+omegaM^2) = 2.25/(s+1.5)^2 per giunto:
-%   modello desiderato criticamente smorzato, assestamento al 2% ~ 3.9 s,
-%   coerente con la specifica p.Ts=5 s (prima 9/(s+3)^2, tarato su Ts=2 s).
-p.omegaW1=2; p.As=.15; p.Ms=3; p.ku=.03; p.omegaU=20; p.alpha=100; p.nWu=1; p.omegaM=1.5;
+%   del rumore di misura. (Fino al 03.12.2026: 0.003(s+80)/(s/6+80).)
+% Wt(s) = (s + omegaT/Mt)/(At*s + omegaT), terzo peso della mixed
+%   sensitivity sulla sensitivita complementare T (usato solo se usaWt).
+% L'errore pesato e e = r - q (riferimento), non piu q - Mo*r: il modello
+% desiderato Mo e stato tolto il 04.12.2026 (vedi DECISION_LOG).
+p.omegaW1=2; p.As=.15; p.Ms=3; p.ku=.03; p.omegaU=20; p.alpha=100; p.nWu=1;
+p.usaWt=false; p.omegaT=30; p.Mt=2; p.At=.01;
 p.rAmp=deg2rad(5);      % [rad] ampiezza del gradino di riferimento (5 gradi)
 p.dAmp=.5;              % [N m] ampiezza del disturbo di coppia sul link
 p.sigmaY=deg2rad(.05);  % [rad] deviazione standard del rumore encoder (0.05 gradi)
@@ -114,10 +114,10 @@ p.recuperoTol=deg2rad(.5); % Diagnostica, non soglia di robustezza.
 slotTsFirmaV3=2;
 p.firma=[3 p.m1 p.m2 p.rm2 p.l1 p.l2 p.g diag(p.Jm)' diag(p.Bm)' diag(p.Ks)' ...
     p.wn p.zeta p.ritardo p.rwn p.rritardo ...
-    p.omegaW1 p.As p.Ms p.ku p.omegaU p.alpha p.omegaM p.seed ...
+    p.omegaW1 p.As p.Ms p.ku p.omegaU p.alpha 0 p.seed ...
     p.campioni p.dkIterazioni p.dkFit p.pidAvvii slotTsFirmaV3 p.Mp p.ess p.cross ...
     p.rAmp p.dAmp p.sigmaY p.tempo(end) p.rasTempo(end) p.rasRaggi ...
-    p.rasPosTol p.rasVelTol p.rasUTol p.timeout p.nWu];
+    p.rasPosTol p.rasVelTol p.rasUTol p.timeout p.nWu p.usaWt p.omegaT p.Mt p.At];
 assert(license('test','Control_Toolbox'),'SEA:Toolbox','Manca Control System Toolbox.');
 assert(license('test','Robust_Toolbox'),'SEA:Toolbox','Manca Robust Control Toolbox.');
 end
