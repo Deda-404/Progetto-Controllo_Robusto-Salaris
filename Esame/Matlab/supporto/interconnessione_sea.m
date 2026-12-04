@@ -29,7 +29,7 @@ Mo=ss(p.omegaM^2/(s^2+2*p.omegaM*s+p.omegaM^2)*eye(2));
 Mo.InputName={'r1','r2'}; Mo.OutputName={'qm1','qm2'};
 We=ss((s/p.Ms+p.omegaW1)/(s+p.omegaW1*p.As)*eye(2));
 We.InputName={'e1','e2'}; We.OutputName={'ze1','ze2'};
-Wu=ss(p.ku*(s+p.omegaU)/(s/p.alpha+p.omegaU)*eye(2));
+Wu=ss(p.ku*((s+p.omegaU)/(s/p.alpha+p.omegaU))^p.nWu*eye(2));
 Wu.InputName={'u1','u2'}; Wu.OutputName={'zu1','zu2'};
 e1=sumblk('e1=q1-qm1'); e2=sumblk('e2=q2-qm2');
 opzioni=connectOptions('Simplify',false);

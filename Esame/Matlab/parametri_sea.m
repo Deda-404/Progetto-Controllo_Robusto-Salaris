@@ -85,7 +85,7 @@ p.tolNominale=1e-8; p.marginePeso=1.02; p.eccessoPesoMax=1.6; % peso di incertez
 %   frequenza, cioe l'amplificazione del rumore di misura.
 % Mo(s) = omegaM^2/(s^2+2*omegaM*s+omegaM^2) = 9/(s+3)^2 per giunto:
 %   modello desiderato criticamente smorzato, assestamento al 2% ~ 1.94 s.
-p.omegaW1=2; p.As=.15; p.Ms=3; p.ku=.003; p.omegaU=80; p.alpha=6; p.omegaM=3;
+p.omegaW1=2; p.As=.15; p.Ms=3; p.ku=.003; p.omegaU=80; p.alpha=6; p.nWu=1; p.omegaM=3;
 p.rAmp=deg2rad(5);      % [rad] ampiezza del gradino di riferimento (5 gradi)
 p.dAmp=.5;              % [N m] ampiezza del disturbo di coppia sul link
 p.sigmaY=deg2rad(.05);  % [rad] deviazione standard del rumore encoder (0.05 gradi)
