@@ -43,6 +43,9 @@ if mappa=="",mappa=mappaSintesi;end
 assert(~ufficiale || mappa==mappaSintesi,'SEA:Mappa','La tabella ufficiale usa la mappa della sintesi.');
 if ufficiale
     [nomi,K,origine]=controllori_sea(p);
+    % Traccia: la mu-analysis riguarda i controllori H-inf (punto 2) e
+    % quelli della D-K (punto 3). LQG e LQGI (punto 1) non vi sono sottoposti.
+    sel=~ismember(nomi,["LQG","LQGI"]); nomi=nomi(sel); K=K(sel); origine=origine(sel);
 else
     assert(ricalcola,'SEA:Banca','Per una banca esplicita occorre ricalcolare.');
     nomi=banca.nomi; K=banca.K; origine=banca.origine;
@@ -55,6 +58,12 @@ file=fullfile(p.risultati,'confronto_robusto_r.mat');
 if ~ricalcola
     assert(isfile(file),'SEA:CacheRP','Analisi sul riferimento assente: eseguire postanalisi_sea(true).');
     a=load(file);
+    % Una cache con piu controllori (versioni che analizzavano anche LQG e
+    % LQGI) contiene gli stessi calcoli: si tengono solo le righe richieste.
+    [presenti,idx]=ismember(nomi,a.nomi);
+    assert(all(presenti),'SEA:CacheRP','Controllori assenti dall''analisi salvata.');
+    a.nomi=a.nomi(idx); a.K=a.K(idx); a.analisi=a.analisi(idx,:);
+    a.confronto=a.confronto(ismember(a.confronto.Controllore,nomi),:);
     % Controllo di provenienza: stessa mappa, stessa configurazione e stessi
     % controllori (a tolleranza, vedi stessi_controllori).
     assert(isfield(a,'mappa') && isequal(a.mappa,mappa) && isequal(a.firma,firma) && ...
