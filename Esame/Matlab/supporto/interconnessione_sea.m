@@ -15,7 +15,7 @@ function [P,CL]=interconnessione_sea(pianta,p,ny,K)
 % CL: [r;d;v] -> [q;u;ze;zu], con rumore v aggiunto ai soli encoder.
 % Le soglie NP/RP sono ||CL(ze,zu <- r)||<1 oppure ||CL(ze,zu <- r,d)||<1.
 % Pesi (stessi in tutto il progetto, vedi parametri_sea):
-%   We(s)=(s/3+2)/(s+0.3), Wu(s)=0.05((s+20)/(s/100+20))^2, Mo(s)=2.25/(s+1.5)^2,
+%   We(s)=(s/3+2)/(s+0.3), Wu(s)=0.03(s+20)/(s/100+20), Mo(s)=2.25/(s+1.5)^2,
 % tutti diagonali 2x2 (stesso peso sui due giunti, nessun accoppiamento).
 arguments
     pianta

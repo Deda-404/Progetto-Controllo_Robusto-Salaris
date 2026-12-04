@@ -27,7 +27,7 @@ if ~isfile(fullfile(p.risultati,'modello.mat')),run(fullfile(cartella,'modello_s
 a=load(fullfile(p.risultati,'modello.mat')); modello=a.modello;
 G=modello.P0(1:2,1:2); s=tf('s');  % da [u1 u2] a [q1 q2], 14 stati
 % W1=We: peso sull'errore, grande a bassa frequenza (precisione statica).
-% W2=Wu: peso sul comando, cresce di 40 dB/decade (limita banda e rumore).
+% W2=Wu: peso sul comando, cresce ad alta frequenza (limita banda e rumore).
 W1=(s/p.Ms+p.omegaW1)/(s+p.omegaW1*p.As)*eye(2);
 W2=p.ku*((s+p.omegaU)/(s/p.alpha+p.omegaU))^p.nWu*eye(2);
 

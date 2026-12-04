@@ -80,17 +80,16 @@ p.tolNominale=1e-8; p.marginePeso=1.02; p.eccessoPesoMax=1.6; % peso di incertez
 %   We(0)=omegaW1/(omegaW1*As)=1/As=6.67: a bassa frequenza l'errore pesato
 %   puo valere al piu 1/We(0)=0.15 = 15% del riferimento (vedi README).
 %   We(inf)=1/Ms=1/3: ad alta frequenza si tollera un errore fino a 3 volte.
-% Wu(s) = ku*((s + omegaU)/(s/alpha + omegaU))^nWu = 0.05*((s+20)/(s/100+20))^2
-%   Wu(0)=0.05, Wu(inf)=ku*alpha^2=500, sale di 40 dB/decade fra 20 e 2000
-%   rad/s. La pendenza doppia compensa il roll-off ~1/s^2 della pianta:
-%   il comando generato dalla misura (e quindi dal rumore encoder) viene
-%   penalizzato anche nel progetto 2-DoF, dove il rumore non e un ingresso.
-%   (Fino al 03.12.2026: 0.003(s+80)/(s/6+80), Wu(inf)=0.018; vedi
-%   tools/studio_wu_mo.m per i candidati confrontati.)
+% Wu(s) = ku*((s + omegaU)/(s/alpha + omegaU))^nWu = 0.03(s+20)/(s/100+20)
+%   Wu(0)=0.03, Wu(inf)=ku*alpha=3: sale di 20 dB/decade fra 20 e 2000
+%   rad/s e penalizza il comando ad alta frequenza, cioe l'amplificazione
+%   del rumore di misura, senza rendere irraggiungibile la soglia NP.
+%   (Fino al 03.12.2026: 0.003(s+80)/(s/6+80), Wu(inf)=0.018; candidati
+%   confrontati in tools/studio_wu_mo.m.)
 % Mo(s) = omegaM^2/(s^2+2*omegaM*s+omegaM^2) = 2.25/(s+1.5)^2 per giunto:
 %   modello desiderato criticamente smorzato, assestamento al 2% ~ 3.9 s,
 %   coerente con la specifica p.Ts=5 s (prima 9/(s+3)^2, tarato su Ts=2 s).
-p.omegaW1=2; p.As=.15; p.Ms=3; p.ku=.05; p.omegaU=20; p.alpha=100; p.nWu=2; p.omegaM=1.5;
+p.omegaW1=2; p.As=.15; p.Ms=3; p.ku=.03; p.omegaU=20; p.alpha=100; p.nWu=1; p.omegaM=1.5;
 p.rAmp=deg2rad(5);      % [rad] ampiezza del gradino di riferimento (5 gradi)
 p.dAmp=.5;              % [N m] ampiezza del disturbo di coppia sul link
 p.sigmaY=deg2rad(.05);  % [rad] deviazione standard del rumore encoder (0.05 gradi)
