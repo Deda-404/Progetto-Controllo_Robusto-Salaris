@@ -45,7 +45,7 @@ Le verifiche finali appartengono a classi che non possono essere aggregate indis
 \item le simulazioni non lineari verificano che i controllori conservino il comportamento previsto quando vengono reinserite le equazioni meccaniche complete e forniscono stime empiriche della regione di attrazione;
 \item il ragionamento di Lyapunov spiega quali condizioni servirebbero per un insieme interno certificato; per i controllori studiati qui non viene dichiarato un insieme interno certificato;
 \item la prova pratica sugli impianti incerti confronta i controllori sulle stesse realizzazioni finite dell'insieme incerto lineare;
-\item la $\mu$-analysis valuta formalmente Robust Stability e Robust Performance rispetto alla struttura di incertezza adottata.
+\item la $\mu$-analysis valuta formalmente Robust Stability e Robust Performance rispetto alla struttura di incertezza adottata; come chiede la traccia, vi sottoponiamo i controllori $H_\infty$ e quelli della D--K, e ne confrontiamo i margini (punto 4).
 \end{itemize}
 La distinzione evita, per esempio, di interpretare la frazione di campioni stabili come probabilità fisica o di usare una simulazione non lineare nominale come certificato robusto.
 
@@ -54,7 +54,7 @@ Il Capitolo 2 ricava il modello dinamico del manipolatore. Il
 Capitolo 3 lo linearizza attorno all'equilibrio scelto. Il Capitolo 4
 aggiunge la dinamica dei drive e il Capitolo 5 introduce le
 rappresentazioni delle incertezze della pianta.
-Il Capitolo 6 definisce obiettivi e scale generali. I Capitoli 7--9 descrivono le sintesi LQG, $H_\infty$ e $\mu$; i pesi mixed-sensitivity sono introdotti nel Capitolo 8. I Capitoli 10 e 11 discutono validazione non lineare, RAS e prove pratiche di robustezza. Il Capitolo 12 confronta le famiglie studiate e ne valuta i ruoli; il Capitolo 13 raccoglie conclusioni, limiti e possibili sviluppi. I risultati del confronto sono riproducibili dagli script della cartella \texttt{Esame} (sottocartelle \texttt{Matlab} e \texttt{Simulink}).
+Il Capitolo 6 definisce specifiche, pesi e le due fasi del lavoro: prima il caso semplice, con il solo riferimento, poi il caso completo con disturbo e rumore. I Capitoli 7--9 descrivono le sintesi LQG, $H_\infty$ e $\mu$ nella fase semplice. I Capitoli 10 e 11 discutono validazione non lineare, RAS e prove pratiche di robustezza. Il Capitolo 12 ripete le sintesi nella fase completa. Il Capitolo 13 confronta i controllori, con il confronto dei margini richiesto dal punto 4; il Capitolo 14 raccoglie conclusioni, limiti e possibili sviluppi. I risultati del confronto sono riproducibili dagli script della cartella \texttt{Esame} (sottocartelle \texttt{Matlab} e \texttt{Simulink}).
 
 Le fonti didattiche sono la traccia e il materiale del corso di Controllo
 Robusto: gli esempi MATLAB sulla modellazione delle incertezze, le slide

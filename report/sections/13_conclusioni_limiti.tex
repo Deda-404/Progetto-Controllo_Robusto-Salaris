@@ -22,21 +22,33 @@ di Padé. I campioni ricostruiti permettono di confrontare le
 due rappresentazioni a impianto fisico fissato. Le garanzie
 restano legate alla rispettiva famiglia incerta.
 
-\paragraph*{Prestazioni e scelta}
-LQG, con una matrice $Q$ diagonale a numeri tondi, combina
-rapidità, precisione nominale e RS in A e B; RP passa in B ed
-è inconcludente in A. LQGI corregge l'offset dovuto a una
-coppia costante, resta entro il target di assestamento e passa
-RP in entrambe le famiglie. Hinf2 e PID mostrano quanto la
-buona norma nominale possa convivere con la perdita di
-stabilità nei campioni incerti. Le due D--K partono entrambe
-da Hinf1 e usano sette iterazioni. Mu\_A mantiene RS ma
-conserva un errore statico oltre il 5\%. Mu\_B rispetta i
-quattro target e passa RP in A e B con il margine più alto
-della banca, al prezzo di un ordine elevato e di una forte
-risposta al rumore encoder. Il risultato dipende dalla ricerca
-D--K e dalla mappa scelta: la scelta va fatta sulla
-post-analisi, non sul solo picco $\mu$ della ricerca.
+\paragraph*{Pesi e due fasi}
+I pesi della sintesi sono ricavati dalle specifiche: $W_e$ traduce
+errore statico del 5\%, picco di sensibilità 1.5 e banda di 1 rad/s,
+$W_u$ lascia libera la coppia lenta e limita quella oltre la banda dei
+drive. Come indicato a lezione, abbiamo lavorato prima sul caso
+semplice, con il solo riferimento, e poi sul caso completo con coppia
+di disturbo e rumore encoder fra gli ingressi della sintesi. In
+entrambe le fasi NP e RP si verificano sulla stessa mappa usata dal
+solutore.
+
+\paragraph*{Prestazioni e punto 4}
+LQG, con una matrice $Q$ diagonale a numeri tondi, combina rapidità e
+precisione nominale; LQGI corregge l'offset dovuto a una coppia
+costante e resta entro il target di assestamento. Come chiede la
+traccia, i due controllori non sono sottoposti a $\mu$-analysis.
+Fra i controllori $H_\infty$ nessuno è robustamente stabile sulle
+famiglie A e B: il margine RS più alto è quello di Hinf1,
+\FinHinfOneRSA\ su A, e Hinf2 mostra quanto una buona norma nominale
+possa convivere con la perdita di stabilità nei campioni incerti. Le
+due D--K, partite da $D=I$ come nel corso dopo aver ridotto le
+ripetizioni dei parametri nella LFT, portano il picco $\mu$ a
+\FinDkA\ e \FinDkB\ e certificano NP, RS e RP su A e B, con margini RP
+fino a \FinMuBRPlowA. Nella fase semplice pagano questa garanzia con
+ordini elevati e un comando enorme sotto rumore encoder; nella fase
+completa il comando scende a circa 10 N\,m, le due D--K rigettano la
+coppia costante e Mu\_B mantiene RS e RP su entrambe le famiglie,
+mentre Mu\_A perde la RP certificata su B.
 
 \paragraph*{Limiti sperimentali e modellistici}
 Gli intervalli sono ipotesi di progetto, da confrontare con

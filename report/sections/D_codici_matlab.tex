@@ -15,7 +15,7 @@ $M^{-1}$ nelle accelerazioni dei link e non attraverso $J_m^{-1}$.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{File:} \path{modello_sea.m}.
-\lstinputlisting[firstline=32,lastline=57]{../Esame/Matlab/modello_sea.m}
+\lstinputlisting[firstline=32,lastline=55]{../Esame/Matlab/modello_sea.m}
 \end{minipage}\par\medskip
 
 La struttura a blocchi rende leggibile l'ordine $[q;\dot q;\theta;\dot\theta]$.
@@ -31,7 +31,7 @@ una porta distinta e non attraversa la cascata.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{File:} \path{modello_sea.m}.
-\lstinputlisting[firstline=65,lastline=75]{../Esame/Matlab/modello_sea.m}
+\lstinputlisting[firstline=75,lastline=85]{../Esame/Matlab/modello_sea.m}
 \end{minipage}\par\medskip
 
 Il controllo dell'interconnessione confronta il modello assemblato con
@@ -41,11 +41,14 @@ di Padé o la validità fuori dall'intorno di linearizzazione.
 \section{Costruzione delle incertezze}
 I nomi diversi identificano drive indipendenti; lo stesso nome ripetuto
 identifica invece la medesima grandezza fisica nella LFT. Padé ha un
-solo stato anche quando il tempo di ritardo è incerto.
+solo stato anche quando il tempo di ritardo è incerto e il secondo
+ordine raccoglie $\omega_n$, che compare due volte invece di cinque;
+il ciclo confronta la scrittura incerta con il drive numerico agli
+estremi degli intervalli.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{File:} \path{incertezze_attuatori.m}.
-\lstinputlisting[firstline=29,lastline=41]{../Esame/Matlab/incertezze_attuatori.m}
+\lstinputlisting[firstline=29,lastline=49]{../Esame/Matlab/incertezze_attuatori.m}
 \end{minipage}\par\medskip
 
 La forma additiva usa poi $G_{ai}=G_{a0}+W_A\Delta_{ai}$ con due
@@ -95,38 +98,38 @@ dall'integratore. Ometterlo cambierebbe la dinamica dell'errore di stima
 e invaliderebbe il ragionamento di separazione del Capitolo 7.
 
 \section{Pesi, sensibilità mista e sintesi 1-DoF}
-Il progetto mantiene $W_3$ assente e gli stessi cinque parametri di
-peso. La pianta generalizzata esplicita viene confrontata con
-\texttt{augw}, così da controllare la convenzione dell'errore prima di
-confrontare \texttt{mixsyn} e \texttt{hinfsyn} sul medesimo problema.
+Il progetto mantiene $W_3$ assente. I pesi usano i parametri della
+Sezione~\ref{sec:pesi}; \texttt{augw} costruisce la pianta della
+sensibilità mista 1-DoF e \texttt{interconnessione\_sea} quella 2-DoF,
+con gli ingressi esterni della fase scelta.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{File:} \path{progetto_hinf_tre_controllori.m}.
-\lstinputlisting[firstline=31,lastline=32]{../Esame/Matlab/progetto_hinf_tre_controllori.m}
+\lstinputlisting[firstline=32,lastline=33]{../Esame/Matlab/progetto_hinf_tre_controllori.m}
 \end{minipage}\par\medskip
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{File:} \path{progetto_hinf_tre_controllori.m}.
-\lstinputlisting[firstline=41,lastline=45]{../Esame/Matlab/progetto_hinf_tre_controllori.m}
+\lstinputlisting[firstline=40,lastline=42]{../Esame/Matlab/progetto_hinf_tre_controllori.m}
 \end{minipage}\par\medskip
 
-L'accordo delle norme verifica la formulazione, mentre il confronto
-con il costo comune richiede di ricollegare il controllore alla mappa
-$[r;d]\mapsto[z_e;z_u]$. I due valori di norma non sono intercambiabili.
+Il confronto con il costo comune richiede di ricollegare il
+controllore alla mappa di verifica della fase; la norma di \texttt{mixsyn}
+e quella sulla mappa comune non sono intercambiabili.
 
 \section{Pianta 2-DoF, modello desiderato e partizioni del controllore}
-\texttt{interconnessione\_sea} realizza errore $q-M_or$ e misura
+\texttt{interconnessione\_sea} realizza errore $r-q$ e misura
 $[r;q]$, con due comandi. Il controllore ha una sola matrice $A_K$ e
 una sola memoria: le partizioni $K_r,K_y$ condividono questi stati.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{File:} \path{progetto_hinf_tre_controllori.m}.
-\lstinputlisting[firstline=47,lastline=47]{../Esame/Matlab/progetto_hinf_tre_controllori.m}
+\lstinputlisting[firstline=42,lastline=42]{../Esame/Matlab/progetto_hinf_tre_controllori.m}
 \end{minipage}\par\medskip
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{File:} \path{progetto_hinf_tre_controllori.m}.
-\lstinputlisting[firstline=60,lastline=60]{../Esame/Matlab/progetto_hinf_tre_controllori.m}
+\lstinputlisting[firstline=55,lastline=55]{../Esame/Matlab/progetto_hinf_tre_controllori.m}
 \end{minipage}\par\medskip
 
 Le ultime quattro uscite della pianta sono quelle accessibili a $K$,
@@ -141,7 +144,7 @@ convenzione comune $[r_1;r_2;q_1;q_2]$.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{File:} \path{progetto_hinf_tre_controllori.m}.
-\lstinputlisting[firstline=71,lastline=76]{../Esame/Matlab/progetto_hinf_tre_controllori.m}
+\lstinputlisting[firstline=66,lastline=71]{../Esame/Matlab/progetto_hinf_tre_controllori.m}
 \end{minipage}\par\medskip
 
 Il numero degli avvii casuali è due, oltre all'avvio iniziale.
@@ -151,11 +154,12 @@ la stabilità vengono ricontrollate sulla realizzazione risultante.
 \section{Pianta incerta, analisi e sintesi robusta correnti}
 La stessa interconnessione riceve A oppure B senza estrarne soltanto
 le matrici nominali: altrimenti le incertezze sparirebbero prima della
-sintesi. Entrambe le D--K partono da Hinf1 e usano sette iterazioni.
+sintesi. Entrambe le D--K usano le opzioni dell'esercitazione del
+corso, partono da $D=I$ e si fermano al più dopo 20 iterazioni.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{File:} \path{progetto_mu.m}.
-\lstinputlisting[firstline=48,lastline=54]{../Esame/Matlab/progetto_mu.m}
+\lstinputlisting[firstline=49,lastline=54]{../Esame/Matlab/progetto_mu.m}
 \end{minipage}\par\medskip
 
 La post-analisi tiene fisso $K$ e studia entrambe le famiglie. Il
@@ -165,7 +169,7 @@ e interpretare le risposte.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{File:} \path{supporto/postanalisi_sea.m}.
-\lstinputlisting[firstline=94,lastline=105]{../Esame/Matlab/supporto/postanalisi_sea.m}
+\lstinputlisting[firstline=118,lastline=130]{../Esame/Matlab/supporto/postanalisi_sea.m}
 \end{minipage}\par\medskip
 
 Quando NP fallisce, RP è già esclusa dal nominale. Quando RS fallisce,
@@ -181,7 +185,7 @@ ordine delle chiamate casuali.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{File:} \path{incertezze_attuatori.m}.
-\lstinputlisting[firstline=45,lastline=48]{../Esame/Matlab/incertezze_attuatori.m}
+\lstinputlisting[firstline=53,lastline=56]{../Esame/Matlab/incertezze_attuatori.m}
 \end{minipage}\par\medskip
 
 Per ciascun caso si controllano i poli prima del tracking. Le metriche
