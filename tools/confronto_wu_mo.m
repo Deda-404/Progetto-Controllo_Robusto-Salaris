@@ -14,7 +14,7 @@ function confronto_wu_mo(cartellaPrima)
 cartella=fullfile(fileparts(mfilename('fullpath')),'..','Esame','Matlab');
 addpath(cartella,fullfile(cartella,'supporto'));
 setenv('SEA_FIGURE','off'); p=parametri_sea;
-uscita=fullfile(fileparts(mfilename('fullpath')),'confronto_wu_mo');
+uscita=fullfile(fileparts(mfilename('fullpath')),'confronto_wu_mo',char(p.fase));
 if ~isfolder(uscita),mkdir(uscita);end
 a=load(fullfile(p.risultati,'modello.mat')); P0=a.modello.P0;
 Kdopo=leggi(p.risultati); Kprima=leggi(cartellaPrima);
@@ -53,7 +53,7 @@ for k=1:numel(nomi)
 end
 for f=[f1 f2 f3]
     figure(f); nexttile(7); axis off;
-    text(0,.5,{'Rosso: Wu e Mo precedenti','Blu: Wu e Mo corretti','LQG non cambia (non usa Wu/Mo)'},'FontSize',11);
+    text(0,.5,{'Rosso: main (PR 61)',char("Blu: senza Mo, fase "+p.fase),'LQG non cambia (non usa i pesi)'},'FontSize',11);
 end
 exportgraphics(f1,fullfile(uscita,'rumore_comando_prima_dopo.png'),'Resolution',150);
 exportgraphics(f2,fullfile(uscita,'guadagno_rumore_comando.png'),'Resolution',150);

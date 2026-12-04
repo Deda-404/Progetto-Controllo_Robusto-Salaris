@@ -82,21 +82,23 @@ p.pidAvvii=2;      % avvii casuali di hinfstruct
 p.tolNominale=1e-8; p.marginePeso=1.02; p.eccessoPesoMax=1.6; % peso di incertezza B
 
 %% Pesi prestazionali (Capitolo 6)
-% We(s) = (s/Ms + omegaW1)/(s + omegaW1*As) = (s/3 + 2)/(s + 0.3)
-%   We(0)=omegaW1/(omegaW1*As)=1/As=6.67: a bassa frequenza l'errore pesato
-%   puo valere al piu 1/We(0)=0.15 = 15% del riferimento (vedi README).
-%   We(inf)=1/Ms=1/3: ad alta frequenza si tollera un errore fino a 3 volte.
-% Wu(s) = ku*((s + omegaU)/(s/alpha + omegaU))^nWu = 0.03(s+20)/(s/100+20)
-%   Wu(0)=0.03, Wu(inf)=ku*alpha=3: sale di 20 dB/decade fra 20 e 2000
-%   rad/s e penalizza il comando ad alta frequenza, cioe l'amplificazione
-%   del rumore di misura. (Fino al 03.12.2026: 0.003(s+80)/(s/6+80).)
-% Wt(s) = (s + omegaT/Mt)/(At*s + omegaT), terzo peso della mixed
-%   sensitivity sulla sensitivita complementare T (usato solo se usaWt).
-% L'errore pesato e e = r - q (riferimento), non piu q - Mo*r: il modello
-% desiderato Mo e stato tolto il 04.12.2026 (vedi DECISION_LOG).
-p.omegaW1=2; p.As=.15; p.Ms=3; p.ku=.03; p.omegaU=20; p.alpha=100; p.nWu=1;
+% We(s) = (s/Ms + omegaW1)/(s + omegaW1*As) = (s/3 + 1)/(s + 0.15)
+%   We(0)=1/As=6.67: a bassa frequenza l'errore pesato puo valere al piu
+%   0.15 = 15% del riferimento. We(inf)=1/Ms=1/3. Banda omegaW1=1 rad/s,
+%   coerente con Ts=5 s (prima 2 rad/s, tarata sul vecchio Ts=2 s).
+% Wu(s) = ku*((s + omegaU)/(s/alpha + omegaU))^nWu = 0.003(s+80)/(s/6+80)
+%   Wu(0)=0.003, Wu(inf)=0.018. Valori piu grandi (Wu intermedi, studio
+%   del 04.12.2026) non servono quando il rumore e un ingresso della
+%   sintesi e fanno perdere NP a LQG e al PID (tools/studio_wu_mo.m).
+% Wt(s) = (s + omegaT/Mt)/(At*s + omegaT): terzo peso su T, provato e non
+%   adottato (usaWt=false), nessun beneficio chiaro.
+% Wn: peso del rumore encoder nella pianta generalizzata, y = q + Wn*n,
+%   usato solo nella fase "completa".
+% L'errore pesato e e = r - q (riferimento); il modello desiderato Mo e
+% stato tolto il 04.12.2026 (vedi DECISION_LOG).
+p.omegaW1=1; p.As=.15; p.Ms=3; p.ku=.003; p.omegaU=80; p.alpha=6; p.nWu=1;
 p.usaWt=false; p.omegaT=30; p.Mt=2; p.At=.01;
-p.Wn=0;  % peso del rumore di misura nella pianta generalizzata (0 = assente)
+p.Wn=.1;
 p.rAmp=deg2rad(5);      % [rad] ampiezza del gradino di riferimento (5 gradi)
 p.dAmp=.5;              % [N m] ampiezza del disturbo di coppia sul link
 p.sigmaY=deg2rad(.05);  % [rad] deviazione standard del rumore encoder (0.05 gradi)
