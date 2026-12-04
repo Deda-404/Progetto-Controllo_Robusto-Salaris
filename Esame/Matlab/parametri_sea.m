@@ -14,8 +14,6 @@ function p=parametri_sea
 %% Cartelle e modalita di esecuzione
 p.cartella=fileparts(mfilename('fullpath'));
 addpath(fullfile(p.cartella,'supporto'));
-p.risultati=fullfile(p.cartella,'risultati');  % CSV, MAT e figure generati
-if ~isfolder(p.risultati),mkdir(p.risultati);end
 % run_all('rapida') o run_all('completa') comunica la modalita tramite una
 % variabile d'ambiente: cosi gli script restano eseguibili anche da soli
 % (in tal caso vale la modalita rapida).
@@ -23,6 +21,14 @@ p.modalita=string(getenv('SEA_MODALITA'));
 if p.modalita=="",p.modalita="rapida";end
 assert(ismember(p.modalita,["rapida","completa"]),'SEA:Modo','Usare rapida o completa.');
 p.figure=~strcmp(getenv('SEA_FIGURE'),'off'); % SEA_FIGURE=off disattiva i grafici
+% Fase di sintesi (SEA_FASE): "semplice" = pianta generalizzata con il solo
+% riferimento r; "completa" (predefinita) = anche disturbo d e rumore n.
+p.fase=string(getenv('SEA_FASE')); if p.fase=="",p.fase="completa";end
+assert(ismember(p.fase,["semplice","completa"]),'SEA:Fase','Usare semplice o completa.');
+% CSV, MAT e figure generati; la fase semplice ha una sottocartella propria.
+p.risultati=fullfile(p.cartella,'risultati');
+if p.fase=="semplice",p.risultati=fullfile(p.risultati,'fase_semplice');end
+if ~isfolder(p.risultati),mkdir(p.risultati);end
 p.seed=20261101;   % seed unico di tutte le procedure casuali (usample, rumore)
 p.campioni=10;     % numero di impianti incerti comuni (punto 5 della traccia)
 
@@ -118,7 +124,7 @@ p.firma=[3 p.m1 p.m2 p.rm2 p.l1 p.l2 p.g diag(p.Jm)' diag(p.Bm)' diag(p.Ks)' ...
     p.omegaW1 p.As p.Ms p.ku p.omegaU p.alpha 0 p.seed ...
     p.campioni p.dkIterazioni p.dkFit p.pidAvvii slotTsFirmaV3 p.Mp p.ess p.cross ...
     p.rAmp p.dAmp p.sigmaY p.tempo(end) p.rasTempo(end) p.rasRaggi ...
-    p.rasPosTol p.rasVelTol p.rasUTol p.timeout p.nWu p.usaWt p.omegaT p.Mt p.At p.Wn];
+    p.rasPosTol p.rasVelTol p.rasUTol p.timeout p.nWu p.usaWt p.omegaT p.Mt p.At p.Wn double(p.fase=="completa")];
 assert(license('test','Control_Toolbox'),'SEA:Toolbox','Manca Control System Toolbox.');
 assert(license('test','Robust_Toolbox'),'SEA:Toolbox','Manca Robust Control Toolbox.');
 end

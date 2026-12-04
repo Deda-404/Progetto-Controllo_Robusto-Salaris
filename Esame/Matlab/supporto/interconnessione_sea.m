@@ -8,7 +8,8 @@ function [P,CL]=interconnessione_sea(pianta,p,ny,K)
 % ny=2: il controllore misura solo q; ny=4: misura q e theta.
 %
 % P: [r;d;(n);u] -> [We*e; Wu*u; (Wt*q); r; y],  con e = r - q e
-%   y = q + Wn*n (ingresso n presente solo se p.Wn>0).
+%   y = q + Wn*n (ingresso n presente solo se p.Wn>0). Con p.fase="semplice"
+%   P ha ingressi [r;u]: sintesi senza disturbi e rumore.
 %   L'errore e misurato rispetto al riferimento, come nella mixed
 %   sensitivity: dal solo r si ottiene [We*S; Wu*K*S; Wt*T].
 %   ze = We*e, zu = Wu*u (e zt = Wt*q se p.usaWt) sono le uscite pesate.
@@ -37,8 +38,11 @@ opzioni=connectOptions('Simplify',false);
 % Rumore di misura nella sintesi: y = q + Wn*n (n normalizzato). Senza
 % questo ingresso un controllore 2-DoF vede r e q separatamente e il suo
 % guadagno misura -> comando ad alta frequenza non viene penalizzato.
+% Fase "semplice": solo il riferimento r (nessun disturbo, nessun rumore).
+% Fase "completa": anche il disturbo d e il rumore n (se p.Wn>0).
 misure=nomi(1:ny); ingressi={'r1','r2','d1','d2'};
-if p.Wn>0
+if p.fase=="semplice",ingressi={'r1','r2'};end
+if p.fase=="completa" && p.Wn>0
     misure=cellstr("yn"+(1:ny));
     for j=1:ny
         blocchi{end+1}=sumblk(char("yn"+j+"="+nomi{j}+"+nn"+j)); %#ok<AGROW>
