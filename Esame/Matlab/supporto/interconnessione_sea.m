@@ -25,7 +25,8 @@ arguments
 end
 s=tf('s'); nomi={'q1','q2','theta1','theta2'};
 G=pianta(1:ny,:); G.InputName={'u1','u2','d1','d2'}; G.OutputName=nomi(1:ny);
-Mo=ss(p.omegaM^2/(s^2+2*p.omegaM*s+p.omegaM^2)*eye(2));
+if isinf(p.omegaM),Mo=ss(eye(2));   % errore rispetto al riferimento: e = q - r
+else,Mo=ss(p.omegaM^2/(s^2+2*p.omegaM*s+p.omegaM^2)*eye(2));end
 Mo.InputName={'r1','r2'}; Mo.OutputName={'qm1','qm2'};
 We=ss((s/p.Ms+p.omegaW1)/(s+p.omegaW1*p.As)*eye(2));
 We.InputName={'e1','e2'}; We.OutputName={'ze1','ze2'};
