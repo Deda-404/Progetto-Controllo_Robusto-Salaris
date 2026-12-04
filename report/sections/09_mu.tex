@@ -9,11 +9,15 @@ dieci impianti perturbati mostrano come cambiano i transitori in quei
 casi. L'analisi robusta chiede invece se una proprietà valga per tutte
 le variazioni ammesse dalla famiglia incerta dichiarata.
 
-Per rispondere confrontiamo i sette controllori, da LQG e LQGI alle
-soluzioni $H_\infty$, PID e D--K. Per ciascuno teniamo fisso il controllore
-e cambiamo soltanto la rappresentazione delle incertezze attuative.
-Più avanti descriviamo anche le due sintesi D--K, in cui cambia il
-controllore.
+Come chiede la traccia, sottoponiamo a $\mu$-analysis i controllori
+$H_\infty$ del punto 2 (Hinf1, Hinf2 e PID) e quelli ottenuti con la
+D--K del punto 3 (Mu\_A e Mu\_B). LQG e LQGI (punto 1) sono valutati
+con le prove nominali, sui dieci impianti e con la RAS. Per ciascun
+controllore teniamo fisso $K$ e cambiamo soltanto la rappresentazione
+delle incertezze attuative. Più avanti descriviamo anche le due sintesi
+D--K, in cui cambia il controllore. Le tabelle di questo capitolo
+riguardano la fase semplice; quelle della fase completa sono nel
+Capitolo~\ref{cap:completa}.
 
 \subsection{La stessa massa nei due modelli}
 
@@ -43,7 +47,7 @@ additiva resta da dimostrare.
 \section{Il blocco delle incertezze \texorpdfstring{$\Delta$}{Delta}}
 
 Raccogliamo in $\Delta$ gli scostamenti dal nominale. A contiene
-cinque scalari reali indipendenti. In B restano lo scalare reale
+cinque scalari reali indipendenti, con le ripetizioni descritte sotto. In B restano lo scalare reale
 della massa e i due blocchi dinamici dei drive. Per la massa,
 \[
  m_2=(0.8+0.08\,\delta_m)\ \mathrm{kg},
@@ -56,6 +60,28 @@ calcola l'inversa. Le occorrenze ripetute conservano questo legame.
 La normalizzazione esprime ogni scostamento in unità della propria
 ampiezza ammessa.
 
+\subsection{Una LFT con meno ripetizioni, a parità di modello}
+\label{sec:lft-ridotta}
+Un parametro reale può comparire più volte nel blocco $\Delta$:
+dipende da come il modello è scritto, non dalla fisica. Nella prima
+scrittura $m_2$, $\omega_{n1}$ e $\omega_{n2}$ comparivano cinque volte
+ciascuno, per 17 occorrenze in A. Abbiamo ridotto le ripetizioni senza
+cambiare il modello. Per la massa \texttt{simplify(\dots,'full')} trova
+una LFT con due occorrenze: all'equilibrio verticale $m_2$ entra
+nell'inerzia con rango uno e nella rigidezza gravitazionale con rango
+due. Per ciascun drive il secondo ordine è scritto raccogliendo
+$\omega_n$,
+\[
+ \dot x_1=\omega_nx_2,\qquad \dot x_2=\omega_n(u-x_1-2\zeta x_2),
+\]
+così $\omega_n$ compare una volta per integratore invece che in
+$\omega_n^2$, $\omega_n^2$ e $2\zeta\omega_n$. A contiene ora
+\FinOccorrenze\ occorrenze. Il codice confronta le risposte in
+frequenza della nuova scrittura con quella originale agli estremi
+degli intervalli e si ferma se differiscono; lo scarto osservato è
+dell'ordine di $10^{-15}$. La riduzione è stata decisiva per la D--K
+(Sezione~\ref{sec:dk}).
+
 \section{Lo schema \texorpdfstring{$N$--$\Delta$}{N--Delta}}
 
 Dopo aver collegato il controllore, separiamo la parte nota del chiuso
@@ -63,7 +89,7 @@ in $N$ e quella incerta in $\Delta$. $N$ comprende la pianta nominale,
 i pesi, il modello desiderato e il controllore fissato. In
 Figura~\ref{fig:ndelta}, $N$ invia $v_\Delta$ al blocco incerto. Il
 segnale restituito, $w_\Delta=\Delta v_\Delta$, rientra in $N$ e modifica
-la risposta da $w=[r;d]$ alle uscite prestazionali $z$.
+la risposta dagli ingressi esterni $w$ alle uscite prestazionali $z$.
 
 \begin{figure}[!htb]\centering
 \resizebox{.86\linewidth}{!}{\input{figures/schemes/ndelta_didactic.tex}}
@@ -124,18 +150,21 @@ Una verifica su singole frequenze ha valore su quei punti.
 
 \begin{description}
  \item[NS] Sul nominale, con $\Delta=0$, la chiusura è internamente stabile.
- \item[NP sul riferimento] La chiusura nominale è internamente
- stabile e $\|T_{zr}(0)\|_\infty<1$, con $\Delta=0$.
+ \item[NP] La chiusura nominale è internamente stabile e la norma
+ della mappa pesata di sintesi è minore di uno, con $\Delta=0$.
  \item[RS] La chiusura resta internamente stabile per ogni perturbazione ammessa.
- \item[RP sul riferimento] La chiusura è internamente stabile per
- ogni perturbazione ammessa e $\|T_{zr}(\Delta)\|_\infty$ rimane sotto uno.
+ \item[RP] La chiusura è internamente stabile per ogni perturbazione
+ ammessa e la norma della stessa mappa rimane sotto uno.
 \end{description}
 
 RP implica sia RS sia NP. Anche un sistema stabile su tutta la famiglia
 e preciso sul nominale può perdere prestazione per una variazione
 ammessa. Per verificare NP controlliamo prima i poli interni della
-realizzazione nominale completa, poi il guadagno di $T_{zr}$.
-La coppia di disturbo ai link e il rumore encoder hanno prove dedicate.
+realizzazione nominale completa, poi il guadagno della mappa.
+La mappa è quella usata nella sintesi: $T_{zr}$ nella fase semplice,
+$[r;d;n]\to z$ nella fase completa. In questo modo il $\gamma$ del
+solutore, il picco $\mu$ della D--K e la verifica a posteriori
+misurano la stessa grandezza.
 
 \subsection{RS: quanta incertezza tollera la chiusura}
 
@@ -164,21 +193,19 @@ valori completi, prima dell'arrotondamento in tabella.
 
 La stabilità interna fa decadere una deviazione iniziale a
 ingressi nulli. La prestazione specifica quanto vogliamo contenere
-lo scostamento e il comando. Per NP e RP usiamo
+lo scostamento e il comando. Nella fase semplice, per NP e RP usiamo
 \[
- T_{zr}: r\longmapsto z=\begin{bmatrix}W_e(q-M_or)\\W_uu\end{bmatrix},
- \qquad d=0,\quad v=0,
+ T_{zr}: r\longmapsto z=\begin{bmatrix}W_e(r-q)\\W_uu\end{bmatrix},
+ \qquad d=0,\quad n=0 .
 \]
-dove $v$ è il rumore encoder. La selezione esclude interamente
-i canali di disturbo e rumore dalla mappa di prestazione. La soglia
-del guadagno è uno. I target del
-Capitolo 6 su assestamento, sovraelongazione, errore statico e
-cross-coupling si verificano separatamente nelle prove al gradino.
+La soglia del guadagno è uno. I target del Capitolo 6 su assestamento,
+sovraelongazione, errore statico e cross-coupling si verificano
+separatamente nelle prove al gradino.
 
 La Figura~\ref{fig:cap9-rp} mostra come ricondurre la verifica
 di guadagno a uno schema di ritorno. Al blocco fisico $\Delta$
-si affianca un blocco complesso pieno $\Delta_p$ da $z$ a $r$,
-di dimensione $2\times4$. Serve a rappresentare il limite di
+si affianca un blocco complesso pieno $\Delta_p$ dalle uscite
+pesate agli ingressi esterni. Serve a rappresentare il limite di
 prestazione nel test con $\mu$.
 
 \begin{figure}[!htb]\centering
@@ -189,9 +216,10 @@ chiude un secondo ritorno sulle porte prestazionali.}
 \label{fig:cap9-rp}
 \end{figure}
 
-Per una valutazione diretta usiamo \texttt{robgain(Tzr,1)}, con
-\texttt{Tzr=CL(5:8,1:2)}. Le quattro righe sono le uscite pesate
-e le due colonne sono i riferimenti. Il comando scala le sole
+Per una valutazione diretta usiamo \texttt{robgain(Tz,1)}. Nella fase
+semplice \texttt{Tz=CL(5:8,1:2)}: le quattro righe sono le uscite pesate
+e le due colonne sono i riferimenti. Nella fase completa si aggiungono
+le colonne di $d$ e del rumore, moltiplicate per $W_n$ come nella sintesi. Il comando scala le sole
 incertezze fisiche, a soglia di guadagno fissa. Cerca la scala alla
 quale si raggiunge il livello unitario. La perturbazione critica può
 violare il guadagno anche con poli stabili. Sostituendo i blocchi
@@ -217,14 +245,15 @@ Il codice decide in quest'ordine.
  è richiesta anche la stabilità robusta della chiusura.
 \end{enumerate}
 
-Per esempio, Hinf2 ha norma sul riferimento \FinHinfTwoNormaR.
-Gli intervalli RS sono \FinHinfTwoIntervalloRSA\ su A e
-\FinHinfTwoIntervalloRSB\ su B. Su A il limite inferiore
-garantisce stabilità fino a circa il $4.4\%$ delle semiampiezze
-nominalmente ammesse, tutte scalate insieme. Il limite superiore
-sotto uno esclude sia RS sia RP sulla famiglia dichiarata.
+Per esempio, Hinf2 ha norma \FinHinfTwoNormaR, quindi passa NP. Gli
+intervalli RS sono \FinHinfTwoIntervalloRSA\ su A e
+\FinHinfTwoIntervalloRSB\ su B: la stabilità è garantita soltanto per
+una frazione delle semiampiezze ammesse, tutte scalate insieme. Il
+limite superiore sotto uno esclude sia RS sia RP sulla famiglia
+dichiarata.
 
 \section{Sintesi con \texorpdfstring{$\mu$}{mu} e iterazione D--K}
+\label{sec:dk}
 
 Nell'analisi $K$ è fissato. La sintesi cerca invece un controllore
 tenendo conto della struttura incerta. In Figura~\ref{fig:cap9-dk},
@@ -242,16 +271,26 @@ $H_\infty$ scalata. La verifica finale usa la pianta originale.}
 \label{fig:cap9-dk}
 \end{figure}
 
-Le due sintesi partono dallo stesso controllore iniziale, Hinf1 del
-Capitolo~\ref{cap:hinf}, che ha gli stessi ingressi $[r;q]$ della
-pianta generalizzata ed è robustamente stabile su A e su B.
-\texttt{musyn} esegue sette iterazioni separate su A e B con gli
-stessi $W_e,W_u,M_o$; il passo 1 valuta Hinf1, i sei successivi
-alternano K e D. Le opzioni \texttt{TolPerf} e \texttt{TargetPerf}
-nulle impediscono l'arresto anticipato. La sintesi mantiene gli
-ingressi $[r;d]$ del problema originale. Il calcolo usa il
-trattamento misto reale/complesso, 121 frequenze tra $10^{-2}$ e
-$10^4$ rad/s e ordini di fit $[2,1]$.
+Usiamo \texttt{musyn} con le stesse opzioni dell'esercitazione del
+corso sulla D--K, \texttt{musynOptions('Display','short',
+'MixedMU','on','MaxIter',20)}, e nessun controllore iniziale: la prima
+iterazione è la sintesi $H_\infty$ con scalature $D=I$. Il
+trattamento misto reale/complesso tiene conto che $m_2$, $\omega_n$ e
+$\tau_d$ sono reali. Le due sintesi sono separate, una sulla famiglia
+A e una sulla B, con gli stessi pesi; \texttt{musyn} si ferma quando
+il picco smette di migliorare e restituisce il controllore con picco
+minimo.
+
+Con la prima scrittura della LFT, a 17 occorrenze, la D--K su A
+partita da $D=I$ restava ferma: il primo passo $H_\infty$, dominato dai
+canali d'incertezza non scalati e molto sbilanciati, restituiva un
+controllore che quasi non inseguiva il riferimento, con picco
+$\mu\approx W_e(0)=20$, e le scalature stimate su quel controllore non
+permettevano di uscirne. Il blocco non dipendeva dai pesi (si
+ripresentava con quelli precedenti, a $\mu\approx W_e(0)$) né dal
+numero di iterazioni o dall'ordine degli scaling. Con la LFT ridotta
+della Sezione~\ref{sec:lft-ridotta} la prima iterazione su A parte già
+da \FinDkPrimoA.
 
 Nella Tabella~\ref{tab:cap9-dk}, il picco $\mu$ è la stima superiore
 del costo di prestazione robusta nel passo D. La $\gamma$ scalata
@@ -261,16 +300,13 @@ del controllore.
 
 \input{generated/finale_dk.tex}
 
-Il picco scende a ogni iterazione, fino a \FinDkA\ su A e a
-\FinDkB\ su B. Per B il limite superiore scende sotto uno dal passo 6:
-il risultato atteso dalla sintesi è la prestazione robusta sulla
-famiglia B. Per A resta sopra uno. In entrambi i casi
-\texttt{musyn} restituisce il controllore dell'ultimo passo, che ha
-il picco minimo. Mu\_A e Mu\_B hanno rispettivamente
-\FinMuAOrdine\ e \FinMuBOrdine\ stati: ai pesi e al modello
-desiderato si aggiungono le dinamiche introdotte dal fit degli
-scaling. Un'eventuale riduzione d'ordine richiederebbe di verificare
-di nuovo stabilità, prestazione e risposta al rumore.
+Il picco scende fino a \FinDkA\ su A in \FinDkIterA\ iterazioni e a
+\FinDkB\ su B in \FinDkIterB: entrambe le sintesi portano la stima di
+prestazione robusta sotto uno sulla propria famiglia. Mu\_A e Mu\_B
+hanno rispettivamente \FinMuAOrdine\ e \FinMuBOrdine\ stati: ai pesi
+si aggiungono le dinamiche introdotte dal fit degli scaling.
+Un'eventuale riduzione d'ordine richiederebbe di verificare di nuovo
+stabilità, prestazione e risposta al rumore.
 
 \section{Post-analisi e confronto A/B}
 
@@ -280,89 +316,63 @@ La Tabella~\ref{tab:cap9-robustezza} ha due righe per ciascun
 controllore, valutato a coefficienti fissati su A e B. Tutte le
 chiusure nominali sono stabili. Per lo stesso controllore A e B
 hanno la stessa pianta a incertezza nulla, perciò coincidono le
-norme di $T_{zr}$ alla precisione riportata. La provenienza del
-margine è registrata nei risultati MATLAB. Lo zero indica
-che NP esclude RP già sul nominale. Quando la stabilità è persa
-entro il raggio unitario, l'estremo superiore RS limita anche
-il margine RP.
+norme nominali. Lo zero indica che NP esclude RP già sul nominale.
+Quando la stabilità è persa entro il raggio unitario, l'estremo
+superiore RS limita anche il margine RP.
 
 \input{generated/finale_robustezza.tex}
 
-\paragraph{NP e RS soddisfatte.}
-LQG, LQGI e Mu\_B soddisfano entrambe le verifiche. Mu\_B ha norma
-\FinMuBNormaR\ sul riferimento e margini RP \FinMuBIntervalloRPRA\
-in A e \FinMuBIntervalloRPRB\ in B: soddisfa RP in entrambe le
-famiglie. È coerente con il picco D--K sotto uno su B, e la
-post-analisi la conferma anche su A, che non era stata usata nella
-sintesi. LQGI ha margini RP \FinLQGIIntervalloRPRA\ in A e
-\FinLQGIIntervalloRPRB\ in B e soddisfa anch'esso RP. Per LQG la
-norma scende da \FinLQGNorma\ su $[r;d]$ a \FinLQGNormaR\ sul solo
-riferimento; il margine RP è \FinLQGIntervalloRPRB\ in B (PASS),
-mentre in A l'intervallo \FinLQGIntervalloRPRA\ contiene la soglia
-unitaria e l'esito resta inconcludente.
+\paragraph{Controllori $H_\infty$ (punto 2).}
+Hinf1 e il PID falliscono già NP (norme \FinHinfOneNormaR\ e
+\FinPIDNormaR) e perdono la stabilità entro entrambe le famiglie.
+Hinf2 passa NP (\FinHinfTwoNormaR) ma il limite superiore RS è sotto
+uno in A e in B. Nessun controllore $H_\infty$ nominale garantisce
+quindi RS né RP sulle famiglie dichiarate.
 
-\paragraph{RS soddisfatta, NP fallita.}
-Hinf1 e Mu\_A restano stabili in A e B. Hinf1 in B ha limite
-inferiore \FinHinfOneRSB, quindi l'estensione certificata oltre la
-famiglia dichiarata è piccola. La norma di $T_{zr}$ supera uno già
-sul nominale per entrambi (\FinMuANormaR\ per Mu\_A) e chiude la
-verifica RP con esito negativo.
-
-\paragraph{NP soddisfatta, RS fallita.}
-Hinf2 e PID superano il test pesato nominale. I limiti superiori RS
-sono sotto uno in B per Hinf2 e in A e B per il PID; per Hinf2 su A
-\texttt{robstab} restituisce un intervallo invertito, quindi
-inconcludente, comunque attorno a $0.05$. La perdita di stabilità
-esclude RP. Il PID ha \FinPIDOrdine\ stati e norma \FinPIDNormaR\
-sul riferimento.
+\paragraph{Controllori D--K (punto 3).}
+Mu\_A e Mu\_B soddisfano NP, RS e RP su entrambe le famiglie: Mu\_A
+ha margini RP \FinMuAIntervalloRPRA\ in A e \FinMuAIntervalloRPRB\ in
+B, Mu\_B \FinMuBIntervalloRPRA\ e \FinMuBIntervalloRPRB. Ognuno
+certifica la prestazione robusta anche sulla famiglia che non ha usato
+in sintesi.
 
 \subsection{Che cosa cambia fra A e B}
 
-In A aumentare la scala allarga quattro intervalli attuativi
-reali. In B aumenta la norma ammessa delle due dinamiche
-additive. La massa è la stessa in entrambi. Per questi sette
-controllori il limite inferiore RS è più piccolo in B, ma il
-confronto riguarda due insiemi differenti e ogni garanzia vale
-nella sola famiglia analizzata.
+In A aumentare la scala allarga gli intervalli reali di massa,
+frequenze e ritardi. In B aumenta la norma ammessa delle due dinamiche
+additive. La massa è la stessa in entrambi. I limiti inferiori sono
+in genere più piccoli in B, ma il confronto riguarda due insiemi
+differenti e ogni garanzia vale nella sola famiglia analizzata.
 
 \begin{figure}[H]\centering
-\includegraphics[width=.96\linewidth]{figures/definitiva/robustezza.png}
-\caption{A sinistra, limiti inferiori RS a controllore fissato.
-A destra, picchi $\mu$ delle due ricerche D--K sulle sette iterazioni.}
+\includegraphics[width=\linewidth]{figures/editoriale/margini_robusti.png}
+\caption{Fase semplice. A sinistra e al centro, limiti inferiori dei
+margini RS e RP a controllore fissato (zero se NP fallisce). A destra,
+picco $\mu$ delle due ricerche D--K partite da $D=I$.}
 \label{fig:cap9-robustezza}
 \end{figure}
 
-Nel pannello sinistro della Figura~\ref{fig:cap9-robustezza}, una
-barra sopra uno certifica RS. Una barra sotto uno richiede di
-controllare anche l'estremo superiore in tabella per dichiarare
+Nei primi due pannelli della Figura~\ref{fig:cap9-robustezza} una
+barra sopra uno certifica la proprietà; una barra sotto uno richiede
+di controllare anche l'estremo superiore in tabella per dichiarare
 \texttt{FAIL}. Nel pannello destro il picco $\mu$ scende perché
-cambiano i controllori e gli scaling a ogni iterazione. La linea
-unitaria indica qui l'obiettivo del costo robusto considerato
-durante la ricerca. I due pannelli rispondono quindi a domande
-diverse.
+cambiano i controllori e gli scaling a ogni iterazione.
 
 La frequenza critica RS restituita da \texttt{robstab} è quella
 associata alla perdita di stabilità individuata nella ricerca.
-Per esempio, per LQG vale \FinLQGFrequenzaA\ rad/s su A e
-\FinLQGFrequenzaB\ rad/s su B. Cambiando struttura può cambiare
-la perturbazione critica e quindi la sua frequenza. Queste
-frequenze descrivono la criticità del chiuso incerto, mentre la
-banda del controllore e i tempi al gradino richiedono verifiche
-distinte.
+Per esempio, per Hinf2 vale \FinHinfTwoFrequenzaA\ rad/s su A e
+\FinHinfTwoFrequenzaB\ rad/s su B, nella zona dei drive e dei modi
+elastici. Cambiando struttura può cambiare la perturbazione critica e
+quindi la sua frequenza.
 
 \section{Risultati raggiunti}
 
-L'analisi a controllore fissato e le due D--K rispondono alla parte
-della traccia su metodi e confronto. Con sette iterazioni la D--K su
-B porta il picco di $\mu$ sotto uno e Mu\_B soddisfa NP, RS e RP sul
-riferimento in entrambe le famiglie. Anche LQGI soddisfa RP in A e B,
-LQG in B. La garanzia riguarda il riferimento pesato, con coppia e
-rumore nulli: le risposte al rumore encoder e alle coppie di grande
-ampiezza nel modello non lineare si leggono nelle prove del
-Capitolo 11.
-
-L'estensione teorica del Capitolo~\ref{cap:hinf} aggiungerebbe il
-rumore encoder fra gli ingressi esterni della pianta generalizzata,
-valutando sempre l'errore sulla posizione fisica. Questa modifica
-cambierebbe il costo e richiederebbe una nuova sintesi D--K e
-una nuova verifica robusta.
+Nella fase semplice i tre controllori $H_\infty$ nominali non sono
+robustamente stabili, mentre le due D--K, partite da $D=I$ come nel
+corso, portano il picco di $\mu$ sotto uno e soddisfano NP, RS e RP
+in A e in B. La garanzia riguarda la mappa di sintesi, con disturbo e
+rumore nulli. Le risposte al rumore encoder (Capitolo 10) mostrano però
+che Mu\_A e Mu\_B, come Hinf2 e il PID, amplificano molto il rumore
+verso il comando: il Capitolo~\ref{cap:completa} ripete sintesi e
+verifiche con disturbo e rumore fra gli ingressi esterni. Il confronto
+dei margini richiesto dal punto 4 è nel Capitolo~\ref{cap:confronto}.
