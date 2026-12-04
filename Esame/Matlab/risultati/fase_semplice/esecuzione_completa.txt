@@ -1,0 +1,308 @@
+SEA - completa - fase semplice - MATLAB 26.1.0.3312084 (R2026a) Update 4 - seed 20261101
+
+--- modello_sea ---
+    Massa2kg    RapportoNominale     M11      NormaKg
+    ________    ________________    ______    _______
+
+      0.72            0.9           0.5128    9.4783 
+       0.8              1            0.552     10.13 
+      0.88            1.1           0.5912    10.785 
+
+Nominale: 14 stati; m2 0.8 kg; errore interconnessione 0.
+    Tipo_wn_ritardo    Delta    Banda     Overshoot    MaxErroreRelativo
+    _______________    _____    ______    _________    _________________
+
+           1             -1     29.566     1.4893            0.27865    
+           1           -0.5     32.175     1.4815            0.14467    
+           1              0     34.783     1.4722         7.4562e-17    
+           1            0.5     37.392     1.4615            0.15565    
+           1              1     40.001     1.4492             0.3225    
+           2             -1     34.783     1.4934            0.22221    
+           2           -0.5     34.783      1.484            0.10526    
+           2              0     34.783     1.4722         7.4562e-17    
+           2            0.5     34.783     1.4576            0.09523    
+           2              1     34.783     1.4401            0.18182    
+
+
+--- incertezze_attuatori ---
+  5×1 struct array with fields:
+
+    Name
+    Size
+    Type
+    Occurrences
+    Simplify
+
+             Forma              Stabile    Propria    PoloDestro     Norma 
+    ________________________    _______    _______    __________    _______
+
+    "Additiva"                   true       true           -32      0.06829
+    "Moltiplicativa"             false      true        133.33          Inf
+    "Moltiplicativa inversa"     false      true        111.11          Inf
+
+    Ordine    MaxNormaNormalizzata    EccessoMediano    Stabile    Proprio    MaxNormaIndipendente
+    ______    ____________________    ______________    _______    _______    ____________________
+
+      1             0.98039                116.5           1          1              0.9479       
+      2             0.98034               6.6099           1          1             0.94674       
+      3             0.98007               1.0205           1          1             0.94364       
+
+A/B: cinque reali / due dinamiche e una massa; peso additivo ordine 3.
+
+--- progetto_lqg_lqgi ---
+CARE 7.44e-13; separazione 1.99e-13.
+    FattoreSigmaAssunta    PoloOsservatore    ErroreStimaRMS    ComandoRMS
+    ___________________    _______________    ______________    __________
+
+            0.5                -13.035          0.00029299        0.13341 
+           0.75                -10.626          0.00025602       0.093793 
+              1                -9.3187          0.00023164       0.072271 
+            1.5                -7.9986          0.00020079       0.049357 
+              2                -7.3581          0.00018223       0.037509 
+
+LQGI: 30 poli stabili; CARE 1.27e-12.
+
+--- progetto_hinf_tre_controllori ---
+Final: Failed to enforce closed-loop stability (max Re(s) = 0.12)
+Final: Peak gain = 0.831, Iterations = 331
+Final: Peak gain = 0.824, Iterations = 228
+NUOVE SINTESI, stessi pesi; candidati separati
+    Controllore    Ordine     NS      NormaComune    GuadagnoRumoreComando
+    ___________    ______    _____    ___________    _____________________
+
+    "Hinf1"          18      true       0.90765             222.11        
+    "Hinf2"          18      true        0.4048             2347.8        
+    "PID_nuovo"       4      true       0.98201              27508        
+
+
+--- progetto_mu ---
+D-K dedicata A_parametrico, 7 iterazioni.
+
+
+DG-K ITERATION SUMMARY:
+-------------------------------------------------------------------
+                       Robust performance                 Fit order
+-------------------------------------------------------------------
+  Iter         K Step       Peak MU       DG Fit           D      G
+    1       2.995e+04        6.414        9.532           36    190
+    2           4.168        3.323         13.1           36    198
+    3           3.163        2.415        10.42           42    202
+    4           2.387        2.153         3.14           38    162
+    5           2.111        1.991        2.987           50    180
+    6           1.871        1.776        5.311           46    180
+    7           1.869         1.73        5.868           44    192
+
+Best achieved robust performance: 1.73
+
+D-K dedicata B_concentrato, 7 iterazioni.
+
+
+DG-K ITERATION SUMMARY:
+-------------------------------------------------------------------
+                       Robust performance                 Fit order
+-------------------------------------------------------------------
+  Iter         K Step       Peak MU       DG Fit           D      G
+    1           423.4        3.729        8.414           16     22
+    2           2.661        1.798        2.551           18     30
+    3           1.512        1.319        1.399           24     26
+    4           1.055        1.004        1.118           24     38
+    5          0.8918       0.8662        1.254           22     34
+    6          0.7583       0.7487         1.23           24     38
+    7          0.7109       0.7117       0.9975           24     50
+
+Best achieved robust performance: 0.712
+
+Post-analisi LQG / A_parametrico / Tzr_v1
+  norma Tzr_v1 0.68436976 / [r;d] 3.0781924, RS [1.51156, 1.56647], RP [0.975925, 1.17643] INCONCLUDENTE (robgain)
+Post-analisi LQG / B_concentrato / Tzr_v1
+  norma Tzr_v1 0.68436976 / [r;d] 3.0781924, RS [1.28635, 1.28893], RP [1.11015, 1.11237] PASS (robgain)
+Post-analisi LQGI / A_parametrico / Tzr_v1
+  robgain: Invalid MU upper bound. Use the 'a' rather than 'G' option for greater accuracy. Ripetizione con opzione 'a'.
+  norma Tzr_v1 0.96251177 / [r;d] 0.96794797, RS [1.43731, 1.49263], RP [0.679166, 0.683344] FAIL (robgain_a)
+Post-analisi LQGI / B_concentrato / Tzr_v1
+  norma Tzr_v1 0.96251177 / [r;d] 0.96794797, RS [1.21479, 1.21731], RP [0.663306, 0.664641] FAIL (robgain)
+Post-analisi Hinf1 / A_parametrico / Tzr_v1
+  norma Tzr_v1 0.80313566 / [r;d] 0.90765277, RS [1.47222, 1.48904], RP [0.133949, 0.172377] FAIL (robgain)
+Post-analisi Hinf1 / B_concentrato / Tzr_v1
+  norma Tzr_v1 0.80313566 / [r;d] 0.90765277, RS [1.06357, 1.06724], RP [0.140564, 0.141163] FAIL (robgain)
+Post-analisi Hinf2 / A_parametrico / Tzr_v1
+  norma Tzr_v1 0.40473362 / [r;d] 0.40479795, RS [0.382552, 0.388589], RP [0, 0.388589] FAIL (LIMITE_DA_RS)
+Post-analisi Hinf2 / B_concentrato / Tzr_v1
+  norma Tzr_v1 0.40473362 / [r;d] 0.40479795, RS [0.364565, 0.365295], RP [0, 0.365295] FAIL (LIMITE_DA_RS)
+Post-analisi PID / A_parametrico / Tzr_v1
+  norma Tzr_v1 0.82435712 / [r;d] 0.98200634, RS [0.27458, 0.275676], RP [0, 0.275676] FAIL (LIMITE_DA_RS)
+Post-analisi PID / B_concentrato / Tzr_v1
+  norma Tzr_v1 0.82435712 / [r;d] 0.98200634, RS [0.198944, 0.199342], RP [0, 0.199342] FAIL (LIMITE_DA_RS)
+Post-analisi Mu_A / A_parametrico / Tzr_v1
+  norma Tzr_v1 1.4420148 / [r;d] 1.4437692, RS [1.44439, 1.48054], RP [0, 0] FAIL (NP_FAIL)
+Post-analisi Mu_A / B_concentrato / Tzr_v1
+  norma Tzr_v1 1.4420147 / [r;d] 1.4437688, RS [1.42619, 1.42905], RP [0, 0] FAIL (NP_FAIL)
+Post-analisi Mu_B / A_parametrico / Tzr_v1
+  norma Tzr_v1 0.56856307 / [r;d] 0.63950846, RS [1.5644, 1.64167], RP [1.52078, 1.6037] PASS (robgain)
+Post-analisi Mu_B / B_concentrato / Tzr_v1
+  norma Tzr_v1 0.56856307 / [r;d] 0.63950846, RS [1.48556, 1.48858], RP [1.44906, 1.45196] PASS (robgain)
+    Controllore                Sintesi                     Analisi        Ordine     NS      NormaNominaleR    NP_r     RS_lower    RS_upper      RS      RP_r_lower    RP_r_upper         RP_r             MetodoRP       FrequenzaCritica    NormaNominaleRD     Mappa  
+    ___________    ________________________________    _______________    ______    _____    ______________    _____    ________    ________    ______    __________    __________    _______________    ______________    ________________    _______________    ________
+
+      "LQG"        "Sintesi nominale della traccia"    "A_parametrico"      14      true        0.68437        true      1.5116      1.5665     "PASS"     0.97592        1.1764      "INCONCLUDENTE"    "robgain"              57.821              3.0782        "Tzr_v1"
+      "LQG"        "Sintesi nominale della traccia"    "B_concentrato"      14      true        0.68437        true      1.2863      1.2889     "PASS"      1.1101        1.1124      "PASS"             "robgain"              43.858              3.0782        "Tzr_v1"
+      "LQGI"       "Sintesi nominale della traccia"    "A_parametrico"      16      true        0.96251        true      1.4373      1.4926     "PASS"     0.67917       0.68334      "FAIL"             "robgain_a"            58.525             0.96795        "Tzr_v1"
+      "LQGI"       "Sintesi nominale della traccia"    "B_concentrato"      16      true        0.96251        true      1.2148      1.2173     "PASS"     0.66331       0.66464      "FAIL"             "robgain"              43.202             0.96795        "Tzr_v1"
+      "Hinf1"      "Sintesi nominale della traccia"    "A_parametrico"      18      true        0.80314        true      1.4722       1.489     "PASS"     0.13395       0.17238      "FAIL"             "robgain"              78.828             0.90765        "Tzr_v1"
+      "Hinf1"      "Sintesi nominale della traccia"    "B_concentrato"      18      true        0.80314        true      1.0636      1.0672     "PASS"     0.14056       0.14116      "FAIL"             "robgain"              78.978             0.90765        "Tzr_v1"
+      "Hinf2"      "Sintesi nominale della traccia"    "A_parametrico"      18      true        0.40473        true     0.38255     0.38859     "FAIL"           0       0.38859      "FAIL"             "LIMITE_DA_RS"          50.34              0.4048        "Tzr_v1"
+      "Hinf2"      "Sintesi nominale della traccia"    "B_concentrato"      18      true        0.40473        true     0.36457     0.36529     "FAIL"           0       0.36529      "FAIL"             "LIMITE_DA_RS"         48.983              0.4048        "Tzr_v1"
+      "PID"        "Sintesi nominale della traccia"    "A_parametrico"       4      true        0.82436        true     0.27458     0.27568     "FAIL"           0       0.27568      "FAIL"             "LIMITE_DA_RS"         17.214             0.98201        "Tzr_v1"
+      "PID"        "Sintesi nominale della traccia"    "B_concentrato"       4      true        0.82436        true     0.19894     0.19934     "FAIL"           0       0.19934      "FAIL"             "LIMITE_DA_RS"         17.089             0.98201        "Tzr_v1"
+      "Mu_A"       "D-K su A"                          "A_parametrico"     244      true          1.442        false     1.4444      1.4805     "PASS"           0             0      "FAIL"             "NP_FAIL"              56.561              1.4438        "Tzr_v1"
+      "Mu_A"       "D-K su A"                          "B_concentrato"     244      true          1.442        false     1.4262      1.4291     "PASS"           0             0      "FAIL"             "NP_FAIL"              56.549              1.4438        "Tzr_v1"
+      "Mu_B"       "D-K su B"                          "A_parametrico"      86      true        0.56856        true      1.5644      1.6417     "PASS"      1.5208        1.6037      "PASS"             "robgain"              81.082             0.63951        "Tzr_v1"
+      "Mu_B"       "D-K su B"                          "B_concentrato"      86      true        0.56856        true      1.4856      1.4886     "PASS"      1.4491         1.452      "PASS"             "robgain"               82.66             0.63951        "Tzr_v1"
+
+
+--- confronto_ras ---
+Rumore ZOH e picchi intercampione: LQG
+Rumore ZOH e picchi intercampione: LQGI
+Rumore ZOH e picchi intercampione: Hinf1
+Rumore ZOH e picchi intercampione: Hinf2
+Rumore ZOH e picchi intercampione: PID
+Rumore ZOH e picchi intercampione: Mu_A
+Rumore ZOH e picchi intercampione: Mu_B
+RAS LQG, punto 1/15
+RAS LQG, punto 2/15
+RAS LQG, punto 3/15
+RAS LQG, punto 4/15
+RAS LQG, punto 5/15
+RAS LQG, punto 6/15
+RAS LQG, punto 7/15
+RAS LQG, punto 8/15
+RAS LQG, punto 9/15
+RAS LQG, punto 10/15
+RAS LQG, punto 11/15
+RAS LQG, punto 12/15
+RAS LQG, punto 13/15
+RAS LQG, punto 14/15
+RAS LQG, punto 15/15
+RAS LQGI, punto 1/15
+RAS LQGI, punto 2/15
+RAS LQGI, punto 3/15
+RAS LQGI, punto 4/15
+RAS LQGI, punto 5/15
+RAS LQGI, punto 6/15
+RAS LQGI, punto 7/15
+RAS LQGI, punto 8/15
+RAS LQGI, punto 9/15
+RAS LQGI, punto 10/15
+RAS LQGI, punto 11/15
+RAS LQGI, punto 12/15
+RAS LQGI, punto 13/15
+RAS LQGI, punto 14/15
+RAS LQGI, punto 15/15
+RAS Hinf1, punto 1/15
+RAS Hinf1, punto 2/15
+RAS Hinf1, punto 3/15
+RAS Hinf1, punto 4/15
+RAS Hinf1, punto 5/15
+RAS Hinf1, punto 6/15
+RAS Hinf1, punto 7/15
+RAS Hinf1, punto 8/15
+RAS Hinf1, punto 9/15
+RAS Hinf1, punto 10/15
+RAS Hinf1, punto 11/15
+RAS Hinf1, punto 12/15
+RAS Hinf1, punto 13/15
+RAS Hinf1, punto 14/15
+RAS Hinf1, punto 15/15
+RAS Hinf2, punto 1/15
+RAS Hinf2, punto 2/15
+RAS Hinf2, punto 3/15
+RAS Hinf2, punto 4/15
+RAS Hinf2, punto 5/15
+RAS Hinf2, punto 6/15
+RAS Hinf2, punto 7/15
+RAS Hinf2, punto 8/15
+RAS Hinf2, punto 9/15
+RAS Hinf2, punto 10/15
+RAS Hinf2, punto 11/15
+RAS Hinf2, punto 12/15
+RAS Hinf2, punto 13/15
+RAS Hinf2, punto 14/15
+RAS Hinf2, punto 15/15
+RAS PID, punto 1/15
+RAS PID, punto 2/15
+RAS PID, punto 3/15
+RAS PID, punto 4/15
+RAS PID, punto 5/15
+RAS PID, punto 6/15
+RAS PID, punto 7/15
+RAS PID, punto 8/15
+RAS PID, punto 9/15
+RAS PID, punto 10/15
+RAS PID, punto 11/15
+RAS PID, punto 12/15
+RAS PID, punto 13/15
+RAS PID, punto 14/15
+RAS PID, punto 15/15
+RAS Mu_A, punto 1/15
+RAS Mu_A, punto 2/15
+RAS Mu_A, punto 3/15
+RAS Mu_A, punto 4/15
+RAS Mu_A, punto 5/15
+RAS Mu_A, punto 6/15
+RAS Mu_A, punto 7/15
+RAS Mu_A, punto 8/15
+RAS Mu_A, punto 9/15
+RAS Mu_A, punto 10/15
+RAS Mu_A, punto 11/15
+RAS Mu_A, punto 12/15
+RAS Mu_A, punto 13/15
+RAS Mu_A, punto 14/15
+RAS Mu_A, punto 15/15
+RAS Mu_B, punto 1/15
+RAS Mu_B, punto 2/15
+RAS Mu_B, punto 3/15
+RAS Mu_B, punto 4/15
+RAS Mu_B, punto 5/15
+RAS Mu_B, punto 6/15
+RAS Mu_B, punto 7/15
+RAS Mu_B, punto 8/15
+RAS Mu_B, punto 9/15
+RAS Mu_B, punto 10/15
+RAS Mu_B, punto 11/15
+RAS Mu_B, punto 12/15
+RAS Mu_B, punto 13/15
+RAS Mu_B, punto 14/15
+RAS Mu_B, punto 15/15
+                            Verifica                             Stato 
+    _________________________________________________________    ______
+
+    "Equilibrio non lineare"                                     "PASS"
+    "Jacobiano indipendente delle equazioni"                     "PASS"
+    "Nominale A/B e LFT equivalenti"                             "PASS"
+    "Cinque reali / due SISO dinamici e massa; ordine fisico"    "PASS"
+    "Copertura dinamica continua dei campioni SISO"              "PASS"
+    "Replay esatto dei dieci impianti comuni"                    "PASS"
+    "Esito stabilita interna da matrice esplicita"               "PASS"
+    "Controllabilita e osservabilita complete mediante PBH"      "PASS"
+
+Simulink Hinf_linear_sim, corrente, campione 0...
+Simulink Hinf_linear_sim, corrente, campione 1...
+Simulink Hinf_nonlinear_sim, corrente, campione 0...
+Simulink Hinf_nonlinear_sim, corrente, campione 1...
+Simulink LQGI_linear_sim, corrente, campione 0...
+Simulink LQGI_linear_sim, corrente, campione 1...
+Simulink LQGI_nonlinear_sim, corrente, campione 0...
+Simulink LQGI_nonlinear_sim, corrente, campione 1...
+Simulink LQG_linear_sim, corrente, campione 0...
+Simulink LQG_linear_sim, corrente, campione 1...
+Simulink LQG_nonlinear_sim, corrente, campione 0...
+Simulink LQG_nonlinear_sim, corrente, campione 1...
+Simulink mu_linear_sim, Mu_A, campione 0...
+Simulink mu_linear_sim, Mu_A, campione 1...
+Simulink mu_linear_sim, Mu_B, campione 0...
+Simulink mu_linear_sim, Mu_B, campione 1...
+Simulink mu_nonlinear_sim, Mu_A, campione 0...
+Simulink mu_nonlinear_sim, Mu_A, campione 1...
+Simulink mu_nonlinear_sim, Mu_B, campione 0...
+Simulink mu_nonlinear_sim, Mu_B, campione 1...
+Percorso completa terminato. Consultare i CSV in risultati/ per PASS/FAIL scientifici.
