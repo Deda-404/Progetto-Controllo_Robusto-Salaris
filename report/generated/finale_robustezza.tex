@@ -1,22 +1,18 @@
 \begin{table}[htbp]\centering\small
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrrrrrr}\toprule
-Controllore & A/B & Norma $r$ & $\mathrm{NP}_r$ & Intervallo RS & RS & Margine $\mathrm{RP}_r$ & $\mathrm{RP}_r$\\\midrule
-LQG & A & \num{0.8422} & PASS & [\num{1.512}, \num{1.566}] & PASS & [\num{0.9851}, \num{1.176}] & INC.\\
-LQG & B & \num{0.8422} & PASS & [\num{1.286}, \num{1.289}] & PASS & [\num{1.149}, \num{1.152}] & PASS\\
-LQGI & A & \num{0.6181} & PASS & [\num{1.437}, \num{1.493}] & PASS & [\num{1.439}, \num{1.491}] & PASS\\
-LQGI & B & \num{0.6181} & PASS & [\num{1.215}, \num{1.217}] & PASS & [\num{1.211}, \num{1.213}] & PASS\\
-Hinf1 & A & \num{2.075} & FAIL & [\num{1.41}, \num{1.437}] & PASS & 0 & FAIL\\
-Hinf1 & B & \num{2.075} & FAIL & [\num{1.015}, \num{1.017}] & PASS & 0 & FAIL\\
-Hinf2 & A & \num{0.03115} & PASS & [\num{0.04623}, \num{0.04535}] & INC. & $\leq$\num{0.04535} & FAIL\\
-Hinf2 & B & \num{0.03115} & PASS & [\num{0.03685}, \num{0.03692}] & FAIL & $\leq$\num{0.03692} & FAIL\\
-PID & A & \num{0.7879} & PASS & [\num{0.2305}, \num{0.2343}] & FAIL & $\leq$\num{0.2343} & FAIL\\
-PID & B & \num{0.7879} & PASS & [\num{0.17}, \num{0.1704}] & FAIL & $\leq$\num{0.1704} & FAIL\\
-Mu\_A & A & \num{1.103} & FAIL & [\num{1.537}, \num{1.546}] & PASS & 0 & FAIL\\
-Mu\_A & B & \num{1.103} & FAIL & [\num{1.257}, \num{1.259}] & PASS & 0 & FAIL\\
-Mu\_B & A & \num{0.3121} & PASS & [\num{1.996}, \num{2.079}] & PASS & [\num{1.958}, \num{2.079}] & PASS\\
-Mu\_B & B & \num{0.3121} & PASS & [\num{1.6}, \num{1.604}] & PASS & [\num{1.58}, \num{1.583}] & PASS\\
+Controllore & A/B & Norma & NP & Intervallo RS & RS & Margine RP & RP\\\midrule
+Hinf1 & A & \num{1.258} & FAIL & [\num{0.577}, \num{0.5786}] & FAIL & 0 & FAIL\\
+Hinf1 & B & \num{1.258} & FAIL & [\num{0.4399}, \num{0.4408}] & FAIL & 0 & FAIL\\
+Hinf2 & A & \num{0.7211} & PASS & [\num{0.4195}, \num{0.4213}] & FAIL & $\leq$\num{0.4213} & FAIL\\
+Hinf2 & B & \num{0.7211} & PASS & [\num{0.2818}, \num{0.2824}] & FAIL & $\leq$\num{0.2824} & FAIL\\
+PID & A & \num{1.189} & FAIL & [\num{0.2156}, \num{0.2167}] & FAIL & 0 & FAIL\\
+PID & B & \num{1.189} & FAIL & [\num{0.1568}, \num{0.1571}] & FAIL & 0 & FAIL\\
+Mu\_A & A & \num{0.7772} & PASS & [\num{1.711}, \num{1.719}] & PASS & [\num{1.505}, \num{1.511}] & PASS\\
+Mu\_A & B & \num{0.7772} & PASS & [\num{1.273}, \num{1.276}] & PASS & [\num{1.061}, \num{1.063}] & PASS\\
+Mu\_B & A & \num{0.7881} & PASS & [\num{2.287}, \num{2.32}] & PASS & [\num{1.753}, \num{1.848}] & PASS\\
+Mu\_B & B & \num{0.7881} & PASS & [\num{2.019}, \num{2.023}] & PASS & [\num{1.527}, \num{1.529}] & PASS\\
 \bottomrule\end{tabular}
-\caption{Post-analisi sul solo riferimento. La norma è quella di $T_{zr}$ sul nominale. Si riportano gli intervalli e gli esiti sulle famiglie A e B. INC. indica un esito inconcludente.}
+\caption{$\mu$-analysis dei controllori dei punti 2 e 3 della traccia, fase semplice. Norma di $T_{zr}$ sul nominale (solo riferimento, come nella sintesi), intervalli ed esiti su A e B.}
 \label{tab:cap9-robustezza}
 \end{table}

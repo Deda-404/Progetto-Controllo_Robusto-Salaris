@@ -3359,3 +3359,100 @@ Richiesta di Valerio: sostituire `File_di_Funzioni_Progetto-Accorpati` con una c
 - `Esame/Elaborati/`: relazione finale (ricompilata con i nuovi percorsi nelle appendici B, C, D e nel Capitolo 1) e presentazione ristrutturata del 01.12.2026 (PPTX e PDF, identici a `presentation/ristrutturata/`).
 - Non inclusi nella consegna: `risultati/candidati_riferimento.csv`, `candidati_specifiche.csv` (campagne precedenti, non prodotti dal codice attuale), `simulink_autonomo.csv` (prova manuale), `risultati/README.md`, `LEGGIMI.txt`, `MANIFEST_SHA256.json` (ora scritto in `delivery/`), testo orale e traccia. `Presentazione_orale.txt` spostato in `presentation/`. Restano nella cronologia Git.
 - Aggiornati i percorsi in README, AGENTS.md, `.gitignore`, `tools/` ed esportatori delle figure.
+
+## 2026-12-04 — Wu e Mo corretti contro il comando sotto rumore (proposta, non adottata)
+
+Richiesta di Valerio: Wu penalizza poco il comando ad alta frequenza (Wu(∞)=0.018) e Mo=9/(s+3)² è ancora tarato su Ts=2 s mentre la specifica è 5 s. Modificati solo Wu e Mo, rifatte sintesi e prove.
+
+- Tre studi rapidi (`tools/studio_wu_mo.m`, 23 candidati su Hinf1, Hinf2, PID; CSV `studio_wu_mo*.csv`). Wu del primo ordine non basta: la pianta attenua il canale d→q a ~1/s², quindi serve un peso che salga di 40 dB/decade.
+- Scelto Wu=0.05((s+20)/(s/100+20))² (nuovo parametro `p.nWu`=2, aggiunto in coda alla firma) e Mo=2.25/(s+1.5)² (Ts ≈ 3.9 s).
+- Campagna `run_all('completa')` in R2026a sul PC di Valerio: 1826 s, 8/8 verifiche PASS, 20/20 collaudi Simulink PASS.
+- Esito: il picco del comando sotto rumore scende sotto 0.2 N m per Hinf1, Hinf2, Mu_A, Mu_B (prima fino a 3.7·10⁵) e a 9 N m per il PID (prima 1.1·10³). Hinf2 passa NP, RS e RP su A e B ed è stabile su 11/11 impianti (prima 2/11).
+- Problemi nuovi: NP sul riferimento fallisce per LQG (norma 1.7·10⁴), LQGI (5.6), PID (2.8), Mu_A (3.8), Mu_B (6.5); LQGI e Mu_B perdono RP. Le D–K non convergono (picco μ 4.25 su A, 6.66 su B, prima 1.57 e 0.83): Mu_B ha errore statico 98% e Mu_A 55%, Hinf1 85% con sovraelongazione 671%. PID: Ts 9.3 s, RAS 7/15.
+- Confronto in `tools/confronto_wu_mo/` (3 PNG, `tracce_rumore.csv`, `riassunto_prima_dopo.csv`). Quality gate: rumore PASS, prestazioni FAIL. Stato PARTIAL: la modifica resta sul branch in attesa di decisione del gruppo.
+
+## 2026-12-04 — Nuovo Mo con Wu intermedio
+
+Decisione di Valerio dopo la prova con il Wu forte: tenere Mo=2.25/(s+1.5)² e provare un Wu intermedio.
+
+- Quarto studio rapido (10 candidati, ora con la norma pesata di LQG e LQGI): LQG perde NP già con il solo nuovo Mo (norma 1.81 con il Wu precedente) perché è molto più veloce del modello; LQGI resta 0.69 con tutti i Wu provati.
+- Scelto Wu=0.03(s+20)/(s/100+20) (primo ordine, Wu(∞)=3). Campagna `run_all('completa')` in R2026a: 1432 s, 8/8 verifiche PASS, 20/20 Simulink PASS.
+- Picco del comando sotto rumore (main → ora): Hinf2 3.7·10⁵ → 4.2, PID 1.1·10³ → 234, Mu_A 2.1·10⁴ → 0.08, Mu_B 663 → 21, Hinf1 0.30 → 0.04 N m.
+- Restano invariati NP/RS/RP di LQGI e Mu_B (PASS su A e B; picco D–K su B 1.22, prima 0.83). PID: NP PASS e Ts 4.97 s. Hinf2 stabile su 9/11 impianti (prima 2/11), NP PASS, RS FAIL.
+- Peggiorano: LQG perde NP (norma 99.6); la D–K su A si blocca a μ 6.68 e Mu_A ha comando nullo (errore statico 100%); Hinf1 sovraelongazione 413% ed errore statico 49%.
+- Confronto in `tools/confronto_wu_mo/` (PNG, `riassunto_tre_versioni.csv`); il confronto del Wu forte è in `tools/confronto_wu_mo/wu_forte/`. Stato PARTIAL: in attesa di decisione del gruppo; relazione e slide non aggiornate.
+- Precisazione: la NP usa la sola mappa Tzr (ingresso r, d=0, rumore=0; uscite We(q−Mo r) e Wu u). Per LQG il nuovo Mo porta la norma a 1.81; il valore 99.6 deriva soprattutto dal nuovo Wu, che pesa il comando rapido di LQG.
+
+## 2026-12-04 — Senza Mo, errore rispetto al riferimento, sintesi in due fasi
+
+Richiesta di Valerio: NP rispetto al riferimento (non a Mo), rivedere tutto il progetto secondo corso e traccia, percorso graduale del docente (prima senza disturbi e rumore, poi con d e n), Wu scelto e motivato.
+
+- Verificato che in main (PR 61) l'errore pesato era q − Mo·r dal 01.09.2026 (`interconnessione_sea.m`, righe 28–34). Con i controllori esistenti e la NP rispetto a r (`np_riferimento.csv`) passano solo LQG (0.68) e Hinf1 (0.95).
+- Codice: e = r − q; Mo rimosso; `p.fase` (`SEA_FASE`, `run_all(modalita,fase)`); rumore y = q + Wn·n nella pianta generalizzata della fase completa; Wt opzionale (`p.usaWt=false`); We a 1 rad/s; Wu invariato; robgain ripiega sull'opzione 'a' di mussv se il limite superiore non è valido (una volta, LQGI su A).
+- Studi: `studio_senza_mo.csv` (senza rumore in sintesi Hinf2 ha guadagno rumore → comando 10⁶–10⁸), `studio_rumore_wn.csv` (scelta Wn = 0.1, We a 1 rad/s).
+- Campagne R2026a: fase semplice 1195 s, fase completa 1145 s; 8/8 verifiche e 20/20 Simulink PASS in entrambe.
+- Fase completa rispetto a main: picco del comando sotto rumore Hinf2 3.7·10⁵ → 0.065, PID 1.1·10³ → 2.1, Mu_A 2.1·10⁴ → 0.58, Mu_B 663 → 1.6 N m; Hinf2 NP/RS/RP PASS su A e B e stabile su 11/11 impianti (prima 2/11); Hinf1 passa NP (0.80); LQG NP 0.68; Mu_B NP/RS/RP PASS. Peggiorano: LQGI perde RP (0.68), PID perde NP (1.08) e si assesta in 6.5 s, Mu_A NP 1.96 con Ts 8.3 s ed errore statico 29%; picco D–K 2.64 (A) e 1.05 (B).
+- Fase semplice: senza d e n i controllori 2-DoF tornano ad amplificare il rumore (Mu_B 2.7·10⁴ N m, Hinf2 2.4 N m, 8/11 stabili): giustifica il passaggio alla fase completa.
+- Confronto e motivazione dei pesi in `tools/confronto_wu_mo/README.md` e `riassunto_senza_mo.csv`. Relazione e slide non ancora aggiornate. Stato PARTIAL, in attesa di revisione del gruppo.
+
+## 2026-12-04 — D–K come nel corso, We coerente con le specifiche, verifica sulla mappa della sintesi
+
+Richiesta di Valerio: D–K coerente con il corso (nessun controllore iniziale), We coerente con le specifiche, sintesi e verifica sulla stessa mappa, mantenendo il percorso del docente (prima senza disturbi e rumore, poi con d e n).
+
+- We = (s/1.5 + 1)/(s + 0.05): As = ess = 0.05 (prima 0.15, errore a regime ammesso 15% contro una specifica del 5%), Ms = 1.5 (prima 3; GM ≥ 3, PM ≥ 39°), ωB = 1 rad/s (Ts ≈ 4 s < 5 s). Aggiunto `assert(As <= ess)`.
+- musyn con le sole opzioni dell'esercitazione `DK_Iteration_musyn`: `'Display','short','MixedMU','on','MaxIter',20` (più `'UseParallel',false` per la riproducibilità). Tolti l'avvio da Hinf1, il fit [2 1]/[4 2], le DG diagonali e la griglia μ dedicata (`p.dkFit`, `p.omegaMu`).
+- `postanalisi_sea`: la tabella ufficiale usa la mappa della sintesi della fase corrente, `Tzr_v1` (r → z) nella fase semplice e `Tzrdn_v1` ([r; d; n] → z, rumore normalizzato con Wn) nella fase completa. La colonna `NormaNominaleRD` resta come informazione. Esportatore Python aggiornato al nuovo nome di mappa.
+- Prima campagna (Wn = 0.1): nella fase completa nessun controllore passa NP. Con azione integrale T(0) = 1 e il rumore arriva sull'errore pesato con guadagno We(0)·Wn = 20·0.1 = 2 (norme di LQGI e PID esattamente 2.000); γ ottimo di Hinf2 = 1.974, uguale alla norma misurata dalla nuova verifica. Wn portato a σy/rAmp = 0.01 con `assert(Wn/As < 1)`; γ di Hinf2 → 0.721.
+- Seconda diagnosi: nella fase semplice la D–K su A da D = I si ferma a μ = 19.61 ≈ We(0) (controllore che non insegue, errore statico 100%). Lo stesso blocco compare con We vecchio (μ = 6.667 = 1/0.15), con μ complesso e con fit [2 1] o [4 2]: non dipende dal peso. Causa: LFT di A con 16 canali Δ molto sbilanciati (guadagni di riga ~10, di colonna ~0.15); con D = I il primo K-step ha γ = 73.
+- LFT ridotta senza cambiare il modello: m2 da 5 a 2 occorrenze (`simplify(...,'full')`; M ha rango 1 in m2, Kg rango 2), wn da 5 a 2 per drive (secondo ordine scritto con wn raccolto). A passa da 17 a 8 occorrenze; B, che condivide m2, ha anch'esso un blocco Δ più piccolo. Differenza delle risposte in frequenza ≤ 3·10⁻¹⁵ su estremi e interni; due assert ripetono il controllo a ogni esecuzione.
+- Campagne R2026a: fase semplice 1568 s, fase completa 1422 s; 8/8 verifiche e 20/20 collaudi Simulink PASS in entrambe.
+- D–K (picco μ migliore): fase semplice A 0.799 (17 iterazioni), B 0.796 (10); fase completa A 0.847 (13), B 0.822 (18). Prima: 1.73/0.71 (semplice) e 2.64/1.05 (completa), con avvio da Hinf1.
+- Fase semplice: Mu_A e Mu_B NP/RS/RP PASS su A e B (norma 0.78 e 0.79), Ts 2.8 s, nessuna sovraelongazione, errore statico 2–4%, 11/11 impianti stabili; senza rumore in sintesi il comando sotto rumore arriva a 1.5·10³ (Mu_A) e 10⁴ N m (Mu_B).
+- Fase completa: Mu_B NP 0.81, RS e RP PASS su A e B, Ts 2.7 s, errore statico 3.9%, 11/11 stabili, RAS 15/15; Mu_A NP 0.83, RP PASS su A e FAIL su B (0.91). Hinf2 NP 0.72 ma RS FAIL (0.13/0.10) e stabile su 3/11 impianti; LQG, LQGI, Hinf1 e PID non passano NP sulla mappa completa. Picco del comando sotto rumore: Mu_A 7.8, Mu_B 10.3, Hinf2 2.0, PID 27 N m (prima, con Wn = 0.1: 0.58, 1.6, 0.065, 2.1).
+- Quality gate: D–K e RP dei controllori μ PASS; Hinf2 robusto FAIL; comando sotto rumore peggiorato. Stato PARTIAL: in attesa di revisione del gruppo; relazione e slide non aggiornate.
+
+## 2026-12-04 — Punto 4, mu-analysis solo su H-inf e D–K, relazione e presentazione
+
+Richiesta di Valerio: rileggere la traccia (LQG e LQGI non vanno sottoposti a mu-analysis), svolgere il punto 4, aggiornare relazione, slide e discorso; in presentazione focus sul caso semplice e una sola slide sul caso completo.
+
+- `postanalisi_sea.m`: la mu-analysis riguarda i soli controllori dei punti 2 e 3 (Hinf1, Hinf2, PID, Mu_A, Mu_B); tolte le righe LQG/LQGI dai CSV robusti delle due fasi.
+- Esportatore per entrambe le fasi (macro `\Fin…` e `\FinC…`, tabelle `_completa`) e nuova tabella del punto 4 (margini RS/RP garantiti su A e B). Figure editoriali: pesi della sintesi e margini robusti delle due fasi.
+- Figure MATLAB delle due fasi rigenerate sul PC di Valerio e importate nella relazione e nei risultati (commit 2afb2ef, poi copiate in `report/figures/definitiva`).
+- Relazione: capitoli 6–9 riscritti (pesi dalle specifiche, due fasi, errore r − q, D–K da D = I, LFT ridotta), 10–11 con i numeri della fase semplice, nuovo capitolo sulla fase completa, capitolo di confronto con il punto 4, conclusioni, introduzione e appendici. Compilata: 89 pagine, nessun riferimento indefinito.
+- Punto 4 (fase semplice): nessun H∞ ha RS su A o B (migliore Hinf1, 0.577/0.440); Mu_A RS 1.71/1.27 e RP 1.50/1.06, Mu_B RS 2.29/2.02 e RP 1.75/1.53. Fase completa: Mu_B RS e RP su A e B, Mu_A RP FAIL su B (0.909).
+- Presentazione: modifiche minime sulle slide esistenti (pesi, H∞ senza Mo, D–K, quadro degli esiti, impianti, RAS, conclusioni), slide 16 dedicata al punto 4, nuova slide 23 sul caso completo (32 slide, 26 principali). Discorso e note del relatore aggiornati; `sincronizza_note_esame.py` portato a 32 note.
+- Quality gate: relazione PASS (compilazione), note PASS (`--check`). Stato PARTIAL: in attesa di revisione del gruppo.
+- 04.12.2026 sera: aggiunta in appendice la slide 31 "Perché la D–K su A si bloccava" (17 contro 8 occorrenze, μ fermo a 19.6 contro discesa a 0.799), con note; presentazione a 33 slide (26 principali, 7 di approfondimento), note sincronizzate.
+
+## 2026-12-05 — Incoerenze corrette e discorso completo nelle note
+
+Richiesta di Valerio: correggere le incoerenze emerse dall'analisi critica e inserire nelle note della presentazione un discorso completo, scorrevole e semplice da memorizzare, che anticipi le domande del docente, senza vincolo di durata.
+
+- Date: elaborato del 05.12.2026 in `README.md` e nel frontespizio della relazione; slide del titolo "Dicembre 2026".
+- `Esame/README.md`: `confronto_robusto_r` riguarda cinque controllori (Hinf1, Hinf2, PID, Mu_A, Mu_B), non sette.
+- PowerPoint: corretti i numeri di pagina memorizzati delle slide 20–23 e 31–33 (il campo numero mostrava valori della vecchia numerazione).
+- `presentation/Presentazione_orale.txt` riscritto: un discorso unico per slide (non più nucleo/approfondimento/se chiedono), in frasi brevi, con le risposte alle domande probabili inserite nel parlato. Circa 7800 parole per le slide 1–26 (stima 62 minuti a 125 parole/minuto); la traccia indica 20 minuti, durata da concordare. Numeri ripresi dai CSV delle campagne del 04.12.2026 e dal discorso precedente; nessun nuovo risultato.
+- `tools/sincronizza_note_esame.py`: il testo di ogni slide può occupare più righe; ogni riga diventa un paragrafo delle note, la riga "Relatore" in grassetto.
+- Versione impaginata del discorso in `presentation/ristrutturata/Discorso_presentazione.docx/.pdf`.
+- Quality gate: note PASS (`--check`, 33 note, copie identiche), relazione ricompilata. Stato PARTIAL: in attesa di revisione del gruppo.
+
+## 2026-12-05 — Revisione esterna della PR: We nei 2-DoF, normalizzazione di Wn, incoerenze
+
+Valerio ha riportato tre criticità da una revisione esterna della PR. Verifica e correzioni:
+
+- We e 2-DoF (fondata): la relazione attribuiva a $\|W_eS\|_\infty<1$ il picco della sensibilità e i margini classici anche per i controllori 2-DoF. Per $u=K_rr-K_yq$ la mappa pesata è $T_{er}=I-(I+GK_y)^{-1}GK_r$, diversa da $S_y=(I+GK_y)^{-1}$. Corretti Capitolo 6 e 8, commenti di `parametri_sea.m` e `interconnessione_sea.m`, slide 8 e discorso: i margini valgono solo nel 1-DoF (e come margini classici solo nel SISO o per variazioni simultanee); per i 2-DoF la robustezza è affidata alla µ-analysis. Nessun numero cambia: la sintesi e la verifica usavano già la mappa corretta.
+- Normalizzazione di Wn (fondata come spiegazione): aggiunta la lettura relativa (r in rad senza peso, n normalizzato, un'unità di n vale 0.01 rad, stesso rapporto delle prove) e il fatto che la norma H∞ tratta n come segnale di energia unitaria. Emerso un limite: il disturbo d entra in N m senza peso, mentre la stessa normalizzazione darebbe dAmp/rAmp ≈ 5.7. Documentato come limite; nessuna nuova sintesi.
+- Incoerenze (fondate): `Esame/README.md` citava 7 iterazioni da Hinf1 e il modello Mo; `progetto_mu.m` parlava di mu-analysis di tutti/sette i controllori; `interconnessione_sea.m` di NP sul solo riferimento; `run_all.m` di mu-analysis sul riferimento. Corretti. La frase del Capitolo 12 sul recupero dal disturbo "garantito dalla sintesi" è sostituita: il costo limita il guadagno disturbo–errore pesato, i tempi di rientro sono osservati in simulazione (anche nel discorso della slide 23). Descrizione della PR aggiornata.
+- Quality gate: relazione ricompilata (89 pagine, nessun riferimento indefinito), note PASS. Stato PARTIAL, in attesa di revisione del gruppo.
+
+## 2026-12-05 — Significato dei collaudi Simulink
+
+Criticità dalla revisione esterna (fondata): il collaudo Simulink 20/20 PASS verifica solo che la simulazione arrivi a 2 s con stati e Scope finiti; nella fase semplice `simulink.csv` riporta PASS con `massimoScope` 2.9e5 (Mu_A) e 1.17e6 N m (Mu_B). Resa esplicita la distinzione fra collaudo di esecuzione e verifica di stabilità/prestazioni in Capitolo 10 (sezione Simulink) e 13, `collaudo_simulink.m`, `Esame/README.md`, slide 22 e discorso, descrizione della PR. Relazione ricompilata (90 pagine), note PASS.
+
+## 2026-12-05 — Rianalisi completa della PR
+
+Rilettura critica di codice, CSV, relazione, slide e discorso. Numeri di slide e discorso ricontrollati sui CSV delle due fasi (dieci impianti, rumore, RAS, margini): coerenti. Correzioni testuali: margine RP di Hinf2 non nullo ma non garantito (intervallo [0, 0.42] su A e [0, 0.28] su B, limite superiore dato da RS) in slide 16 e discorso; motivazione delle due occorrenze di m2 (rango complessivo due, solo equazioni dei link) in Capitolo 9, `modello_sea.m` e discorso; RAS di Hinf2 nella fase completa (14/15) nel Capitolo 12; comando sotto rumore di Mu_B "quasi un milione" nel discorso. Restano limiti che richiedono nuove campagne MATLAB (disturbo non normalizzato, riduzione d'ordine, ritardo esatto al posto di Padé, saturazioni).
+
+## 2026-12-05 — Nessuna scalatura degli ingressi
+
+Valerio riferisce che il docente ha indicato che la scalatura degli ingressi non è necessaria. Decisione: nessuna scalatura; Wn = 0.01 resta come peso sul rumore (ruolo del peso W_T su T della sensibilità mista), il disturbo d resta senza peso. Tolti dalla relazione (Capitoli 6 e 12), dal discorso, dai commenti di `parametri_sea.m` e `interconnessione_sea.m` e dalla descrizione della PR la "normalizzazione relativa" e il limite sul peso del disturbo (≈5.7) aggiunti in mattinata. Nessuna nuova campagna.

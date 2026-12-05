@@ -4,12 +4,13 @@
 % stessi pesi We e Wu, per confrontare comandi e architetture.
 %
 %   Hinf1: 1-DoF, mixed sensitivity. Il controllore vede solo l'errore
-%          e=r-q e minimizza || [We*S ; Wu*K*S] ||_inf, con S=(I+GK)^-1.
+%          e=r-q e minimizza || [We*S ; Wu*K*S ; (Wt*T)] ||_inf, con
+%          S=(I+GK)^-1 e T=I-S (Wt solo se p.usaWt).
 %          Si risolve lo stesso problema con mixsyn e con hinfsyn: i due
 %          gamma devono coincidere (verifica di coerenza fra i comandi).
 %   Hinf2: 2-DoF, hinfsyn sulla pianta generalizzata comune
 %          (interconnessione_sea): il controllore riceve r e q separatamente
-%          e insegue il modello desiderato Mo, con disturbo d in ingresso.
+%          insegue r (errore e=r-q, stessi pesi), con disturbo d in ingresso.
 %   PID:   hinfstruct sulla stessa pianta di Hinf2, ma con struttura fissata
 %          a due PID 2-DoF indipendenti (uno per giunto). Il problema non e
 %          convesso: si usano avvii casuali e il risultato e un ottimo locale.
@@ -29,21 +30,15 @@ G=modello.P0(1:2,1:2); s=tf('s');  % da [u1 u2] a [q1 q2], 14 stati
 % W1=We: peso sull'errore, grande a bassa frequenza (precisione statica).
 % W2=Wu: peso sul comando, cresce ad alta frequenza (limita banda e rumore).
 W1=(s/p.Ms+p.omegaW1)/(s+p.omegaW1*p.As)*eye(2);
-W2=p.ku*(s+p.omegaU)/(s/p.alpha+p.omegaU)*eye(2);
+W2=p.ku*((s+p.omegaU)/(s/p.alpha+p.omegaU))^p.nWu*eye(2);
+% W3=Wt: peso su T, grande ad alta frequenza (roll-off, robustezza).
+W3=[]; if p.usaWt,W3=(s+p.omegaT/p.Mt)/(p.At*s+p.omegaT)*eye(2);end
 
 %% 2 - Pianta generalizzata del problema 1-DoF e del problema 2-DoF
-% 1 DoF: u=Ke*(r-q), costo [W1*S;W2*Ke*S]. W3 (peso su T) resta assente.
-% connect collega i blocchi per nome di segnale; sumblk definisce i nodi
-% sommatori. P1 ha ingressi [r;u] e uscite [ze;zu;e].
-Gn=G; Gn.InputName={'u1','u2'}; Gn.OutputName={'q1','q2'};
-We=ss(W1); We.InputName={'e1','e2'}; We.OutputName={'ze1','ze2'};
-Wu=ss(W2); Wu.InputName={'u1','u2'}; Wu.OutputName={'zu1','zu2'};
-P1=connect(Gn,We,Wu,sumblk('e1=r1-q1'),sumblk('e2=r2-q2'), ...
-    {'r1','r2','u1','u2'},{'ze1','ze2','zu1','zu2','e1','e2'});
-% augw costruisce la stessa pianta della mixed sensitivity: verifica.
-erroreAugw=max(abs(freqresp(P1,p.omega)-freqresp(augw(G,W1,W2,[]),p.omega)),[],'all');
-assert(erroreAugw<1e-8);
-% 2 DoF: [r;d;u] -> [We*(q-Mo*r); Wu*u; r; q]  (vedi interconnessione_sea).
+% 1 DoF: u=Ke*(r-q), costo [W1*S;W2*Ke*S;W3*T]. augw costruisce la pianta
+% della mixed sensitivity: ingressi [r;u], uscite [z;e].
+P1=augw(G,W1,W2,W3);
+% 2 DoF: [r;d;u] -> [We*(r-q); Wu*u; (Wt*q); r; q]  (vedi interconnessione_sea).
 P2=interconnessione_sea(modello.P0,p,2);
 
 %% 3 - Sintesi (completa) oppure caricamento dei controllori salvati (rapida)
@@ -52,7 +47,7 @@ if p.modalita=="completa"
     opt=hinfsynOptions('RelTol',1e-4);
     % mixsyn(G,W1,W2,W3): sintesi mixed sensitivity diretta, restituisce
     % il controllore sull'errore e il gamma ottenuto.
-    [KeMix,~,gammaMix]=mixsyn(G,W1,W2,[],opt);
+    [KeMix,~,gammaMix]=mixsyn(G,W1,W2,W3,opt);
     % hinfsyn(P,ny,nu): sintesi H-infinito su una pianta generalizzata con
     % ny misure e nu comandi (le ultime uscite/ingressi di P). Restituisce
     % il controllore, il chiuso pesato CL e gamma = ||CL||_inf.
@@ -99,7 +94,7 @@ colori=lines(3);
 if p.figure,f=figure('Name','H-infinity: S e T','Color','w'); theme(f,'light'); tiledlayout(1,2);end
 for j=1:3
     [~,chiuso]=interconnessione_sea(modello.P0,p,2,controllori{j});
-    NS=isstable(chiuso); gammaComune=norm(chiuso(5:8,1:4),inf);
+    NS=isstable(chiuso); gammaComune=norm(chiuso(5:end,1:4),inf);
     % Il rumore v entra come la misura: q_misurata = q + v. Quindi la
     % mappa v -> q vale -T e S = I + (v -> q).
     S=eye(2)+chiuso(1:2,5:6); T=-chiuso(1:2,5:6);

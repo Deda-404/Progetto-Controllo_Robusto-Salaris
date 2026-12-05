@@ -1,4 +1,5 @@
-\chapter{Simulazioni, rumore e regione di attrazione}
+\chapter{Simulazioni, rumore e regione di attrazione}\label{cap:validazione}
+Le prove di questo capitolo usano i controllori della fase semplice.
 
 \section{Perché simulare il modello non lineare}
 I controllori sono progettati attorno all'equilibrio verticale. La
@@ -58,15 +59,15 @@ gli angoli durante il moto. Il punto nero è la postura di equilibrio.}
 \end{figure}
 \input{generated/finale_ras.tex}
 
-Hinf2 ha \FinHinfTwoDiv\ arresti per allontanamento. Per esempio,
-la croce sul semiasse positivo parte da $(30^\circ,0^\circ)$:
-la traiettoria supera una soglia di arresto già attorno a 0.087 s
-(\texttt{ras.csv}). Le soglie di arresto sono $4\pi$ rad e
-1000 rad/s in modulo per angoli incrementali e velocità. Nel PID tutte le
-\FinPIDNonConv\ traiettorie raggiungono l'orizzonte senza soddisfare
-il criterio finale. Quest'ultimo esito può dipendere anche da un
-transitorio lento. Mu\_A e Mu\_B convergono in tutte le condizioni
-provate, pur mostrando errori rilevanti quando il riferimento cambia.
+LQG, LQGI, Hinf1 e Hinf2 convergono in tutte le 15 condizioni.
+Mu\_A ha \FinMuADiv\ arresti per allontanamento e Mu\_B
+\FinMuBDiv: le soglie di arresto sono $4\pi$ rad e 1000 rad/s in modulo
+per angoli incrementali e velocità, e i casi interessati sono quelli a
+$30^\circ$ (\texttt{ras.csv}). La garanzia $\mu$ riguarda il modello
+linearizzato con le incertezze dichiarate e non si estende a scostamenti
+così ampi dalla verticale. Nel PID tutte le \FinPIDNonConv\ traiettorie
+raggiungono l'orizzonte senza soddisfare il criterio finale; l'esito può
+dipendere anche da un transitorio lento.
 I punti verdi documentano il ritorno alla verticale nelle condizioni
 provate. Fra un punto e l'altro, o cambiando velocità iniziale,
 massa o ritardi, la convergenza rimane da verificare.
@@ -91,13 +92,13 @@ Le traiettorie di tracking e coppia sono conservate in \texttt{ras.mat}
 e il quadro delle esecuzioni è in \texttt{nonlineare.csv}.
 
 \subsection{Tracking e variazione della massa}
-Nella Figura~\ref{fig:tracking-nl}, LQG e Hinf2 arrivano vicino a
-$5^\circ$ rapidamente nel nominale, mentre LQGI raggiunge la
-stessa posizione con maggiore gradualità. Il PID raggiunge anch'esso
-il riferimento a 12 s. Hinf1 ha un picco superiore a $10^\circ$ e
-mantiene uno scarto visibile. Mu\_A si ferma sotto il riferimento,
-mentre Mu\_B si avvicina ai $5^\circ$ con uno scarto di circa il 3\%. Il secondo giunto mostra l'accoppiamento durante
-il movimento.
+Nella Figura~\ref{fig:tracking-nl}, LQG arriva a $5^\circ$ in meno
+di un secondo, mentre LQGI, Hinf2, Mu\_A e Mu\_B salgono senza
+sovraelongazione in circa due secondi e mezzo. Hinf2, Mu\_A e Mu\_B si
+fermano poco sotto il riferimento, con scarti del 2--4\%. Il PID
+raggiunge il riferimento ma muove molto il secondo giunto. Hinf1 ha
+un picco superiore a $10^\circ$ e mantiene uno scarto visibile. Il
+secondo giunto mostra l'accoppiamento durante il movimento.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth,height=.66\textheight,keepaspectratio]{figures/editoriale/nonlineare_tracking.png}
@@ -114,9 +115,11 @@ della chiusura stabile con il riferimento. Per il non lineare
 riportiamo il residuo a 12 s. Nella prova di sola massa
 (Tabella~\ref{tab:tracking-massa}) è l'errore maggiore fra i due giunti,
 in percentuale dei $5^\circ$ richiesti. LQG sale da circa 0.17\%
-al nominale a 6--7\% agli estremi. LQGI, Hinf2 e PID mantengono
-residui piccoli nelle tre prove, Mu\_B resta attorno al 3\%, mentre
-Hinf1 e Mu\_A conservano uno scarto di circa il 14--16\%. Qui varia soltanto $m_2$. Gli effetti della
+al nominale a 6--7\% agli estremi. LQGI e PID, che hanno azione
+integrale, mantengono residui trascurabili. Hinf2, Mu\_A e Mu\_B
+restano praticamente costanti al variare della massa, rispettivamente
+attorno al 3.6\%, 2.2\% e 3.9\%, entro il 5\% richiesto; Hinf1 resta
+fra il 6 e il 6.6\%. Qui varia soltanto $m_2$. Gli effetti della
 variazione congiunta dei drive sono discussi nel Capitolo 11.
 \input{generated/finale_carico_nonlineare.tex}
 
@@ -125,16 +128,18 @@ Nelle Figure~\ref{fig:coppia-nl-1} e~\ref{fig:coppia-nl-2} la prova
 inizia dalla verticale. La coppia esterna sposta il braccio e la
 retroazione genera il comando per contrastarla. LQGI e PID
 riportano entrambi i giunti vicino a zero. LQG si ferma con il primo
-giunto spostato. Hinf2 ha uno scostamento
-contenuto in questa prova nominale. Hinf1 e Mu\_A
-mostrano un residuo dopo il transitorio.
+giunto spostato di quasi $5^\circ$. Hinf2 ha lo scostamento più
+contenuto, sotto $1^\circ$. Hinf1, Mu\_A e Mu\_B mostrano un piccolo
+residuo dopo il transitorio, perché $W_e(0)$ finito non impone un
+integratore.
 
 Il picco di posizione dice quanto il robot si allontana dalla
 postura. Il residuo dice dove si trova a 12 s. Il recupero, nelle
 prove lineari del Capitolo 11, misura quando e se rientra nella fascia
 di $0.5^\circ$. Il picco di coppia è la richiesta istantanea massima
-a monte dei drive. Il PID, ad esempio, richiede circa 2.18 N\,m di
-picco in questa prova, contro circa 1.40 N\,m per LQGI. Le scale delle
+a monte dei drive. Il PID, ad esempio, richiede circa 2.2 N\,m di
+picco in questa prova e LQGI circa 1.4 N\,m; Mu\_A e Mu\_B hanno un
+impulso iniziale molto breve, rispettivamente di circa 6 e 15 N\,m. Le scale delle
 figure variano per pannello. Il completamento delle 14 simulazioni
 attesta il raggiungimento dell'orizzonte, con prestazioni da leggere
 sulle singole traiettorie.
@@ -183,9 +188,9 @@ posizione apparentemente regolare può accompagnarsi a un comando
 molto grande. La stabilità interna è verificata sui poli della
 chiusura e l'amplificazione del rumore è una proprietà distinta.
 Le covarianze di rumore entrano nel progetto del filtro di Kalman.
-Nei costi pesati di questo confronto il rumore encoder è invece
-un ingresso separato: è nullo sia nella mappa con riferimento e
-coppia sia in quella sul solo riferimento.
+Nella fase semplice il rumore encoder non entra nella mappa pesata:
+questa prova misura quindi una proprietà che la sintesi non ha
+controllato. La fase completa (Capitolo~\ref{cap:completa}) lo inserisce.
 
 La prova nominale dura 4 s con riferimento e disturbo nulli.
 La stessa sequenza gaussiana di deviazione standard $0.05^\circ$
@@ -201,12 +206,13 @@ fra i due canali, poi ne prende la radice.
 \input{generated/finale_rumore.tex}
 
 In Figura~\ref{fig:rumore-comando}, la scala logaritmica mette in
-evidenza la distanza tra i casi. Per Hinf2 il picco ai soli istanti
-di campionamento è 18.7 N\,m. Fra campioni si osservano circa
-$3.67\cdot 10^5$ N\,m e l'RMS integrato è circa $1.07\cdot 10^4$
-N\,m. Mu\_A e Mu\_B mostrano anch'essi picchi intercampione
-molto superiori ai valori letti ogni 2 ms. LQG, LQGI e Hinf1
-restano sotto 0.5 N\,m di picco nella sequenza comune. Sono
+evidenza la distanza tra i casi. Hinf2 resta a \FinHinfTwoPeak\ N\,m e il PID a \FinPIDPeak\ N\,m.
+Per Mu\_A il picco letto ogni 2 ms è circa 1490 N\,m, ma fra i campioni
+si arriva a \FinMuAPeak\ N\,m; per Mu\_B a \FinMuBPeak\ N\,m. Le due
+D--K hanno un guadagno molto alto dalla misura al comando alle alte
+frequenze, che il peso $W_u$ sul solo percorso del riferimento non
+limita. LQG, LQGI e Hinf1 restano sotto 0.5 N\,m di picco nella
+sequenza comune. Sono
 richieste teoriche in assenza di saturazione. La scansione
 quantifica questa realizzazione di rumore, senza stimare un massimo
 valido per ogni sequenza possibile o un limite dei motori.

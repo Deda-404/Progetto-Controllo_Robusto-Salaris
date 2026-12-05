@@ -1,68 +1,104 @@
-\chapter{Confronto finale e scelta per ruolo}
+\chapter{Confronto finale e scelta per ruolo}\label{cap:confronto}
 
 \section{Requisiti e mappe di prestazione}
 I quattro target nominali si applicano simultaneamente:
 $T_s\leq \FinTsLimit$ s, sovraelongazione $\leq15\%$,
 errore statico $\leq5\%$ e cross-coupling $\leq25\%$.
-Li soddisfano LQG, LQGI, Hinf2 e Mu\_B. Hinf1 supera i
-limiti di sovraelongazione, errore statico e accoppiamento,
-PID quello di accoppiamento e Mu\_A quello di errore statico.
-Le misure sono nella Tabella~\ref{tab:quattro-target}.
+Nella fase semplice li soddisfano LQG, LQGI, Hinf2, Mu\_A e Mu\_B.
+Hinf1 supera i limiti di sovraelongazione, errore statico e
+accoppiamento, il PID quello di accoppiamento
+(Tabella~\ref{tab:quattro-target}).
 
 NS richiede stabilità interna al nominale. RS la richiede su
 tutta la famiglia incerta scelta, A o B. NP richiede NS e
-norma del costo pesato inferiore a uno al nominale. RP
-richiede RS e il rispetto della stessa soglia per la famiglia.
-Per NP e RP è quindi necessario dichiarare quali ingressi
-alimentano errore e comando pesati: nella post-analisi
-$T_{zr}$ entra il solo riferimento, con disturbo e rumore
-nulli. Le prove encoder valutano il
-canale di misura a parte.
+norma della mappa pesata di sintesi inferiore a uno al nominale.
+RP richiede RS e il rispetto della stessa soglia per la famiglia.
+Nella fase semplice la mappa è $T_{zr}$, con disturbo e rumore nulli;
+nella fase completa è $[r;d;n]\to z$. Come chiede la traccia, NP, RS
+e RP sono valutate soltanto per i controllori dei punti 2 e 3.
 
 \input{generated/finale_confronto_finale.tex}
 
-La Tabella~\ref{tab:confronto-per-ruolo} affianca gli esiti.
-Tutti i sette controllori sono nominalmente stabili.
-Hinf2 e PID passano NP ma perdono RS e quindi RP; Hinf1 e
-Mu\_A hanno RS ma falliscono già NP. LQGI e Mu\_B passano
-RP in entrambe le rappresentazioni. LQG passa RP in B
-(intervallo \FinLQGIntervalloRPRB); in A l'intervallo
-\FinLQGIntervalloRPRA\ comprende uno e l'esito resta
-inconcludente. Il Capitolo 9 riporta gli intervalli e i
-motivi dei singoli esiti.
+\section{Punto 4: margini dei controllori \texorpdfstring{$H_\infty$}{H-inf} e D--K}
+La traccia chiede di confrontare i margini di robustezza dei
+controllori $H_\infty$ con quelli ottenuti dalla D--K. Il margine
+$m_{RS}$ è la scala dell'insieme incerto fino alla quale
+\texttt{robstab} garantisce la stabilità; $m_{RP}$ è l'analogo di
+\texttt{robgain} per la prestazione. Riportiamo i limiti inferiori,
+cioè i valori garantiti: un margine maggiore di uno certifica la
+proprietà sulla famiglia dichiarata.
+
+\input{generated/finale_punto4.tex}
+
+Nella fase semplice (Tabella~\ref{tab:punto4}) il miglior controllore
+$H_\infty$ in stabilità robusta è Hinf1, con $m_{RS}$ pari a
+\FinHinfOneRSA\ su A e \FinHinfOneRSB\ su B: tollera poco più di metà
+dell'incertezza dichiarata su A e meno della metà su B, e i suoi
+margini RP sono nulli perché NP fallisce già al nominale. Hinf2, l'unico
+$H_\infty$ che passa NP, ha $m_{RS}$ di \FinHinfTwoRSA\ e \FinHinfTwoRSB;
+il PID di \FinPIDRSA\ e \FinPIDRSB. Le due D--K hanno invece margini
+RS fra \FinMuARSB\ e \FinMuBRSA\ e margini RP fra \FinMuARPlowB\ e
+\FinMuBRPlowA: certificano stabilità e prestazione robusta su entrambe
+le famiglie, anche su quella che non hanno usato in sintesi. Mu\_B ha
+i margini più alti in tutte e quattro le colonne.
+
+\input{generated/finale_punto4_completa.tex}
+
+Nella fase completa (Tabella~\ref{tab:punto4_completa}) il confronto è
+lo stesso. I margini RS degli $H_\infty$ restano sotto uno e quello di
+Hinf2 scende a circa 0.13 su A. Mu\_B certifica ancora RS e RP su A e
+B; Mu\_A certifica RS su A e B e RP su A, mentre su B il margine RP
+garantito è circa 0.91.
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=\linewidth]{figures/editoriale/margini_robusti.png}
+\caption{Punto 4, fase semplice: margini RS e RP garantiti dei
+controllori $H_\infty$ e D--K e picco di $\mu$ nelle due D--K.}
+\label{fig:punto4}
+\end{figure}
+
+La differenza ha una ragione di metodo. La sintesi $H_\infty$ ottimizza
+la prestazione sul solo modello nominale: l'incertezza non entra nel
+problema e i margini si scoprono a posteriori. La D--K inserisce il
+blocco $\Delta$ strutturato nella sintesi e riduce il picco di $\mu$
+alternando il passo K e il passo D, così la prestazione robusta diventa
+l'obiettivo stesso del progetto. Il prezzo sono gli ordini elevati dei
+controllori (\FinMuAOrdine\ e \FinMuBOrdine\ stati nella fase
+semplice) e, nella fase semplice, un comando molto alto sotto rumore
+encoder.
 
 \section{Quali compromessi mostra ogni controllore}
 \begin{description}
 \item[LQG.] La stima da quattro encoder e il prefiltro danno
 tracking nominale rapido e un comando contenuto nella
 prova encoder. Il prefiltro dipende dalla pianta nominale.
+Come LQGI, non è sottoposto a $\mu$-analysis.
 Con massa diversa o sotto coppia costante rimane un offset
 nelle prove corrispondenti.
 \item[LQGI.] Due stati integrali correggono l'errore persistente
 nei casi stabili. Il vantaggio emerge con la massa variata
 e con la coppia costante. L'assestamento nominale è di circa
-\FinLQGITs\ s, entro il limite, e NP e RP sul riferimento
-sono soddisfatte.
-\item[$H_\infty$ 1-DoF.] La sensibilità mista dà RS su A e B
-e una bassa richiesta di comando sotto encoder rumorosi.
-Sul gradino la sovraelongazione supera il limite e il
-tracking ha un errore statico rilevante.
+\FinLQGITs\ s, entro il limite, e i dieci impianti restano
+stabili.
+\item[$H_\infty$ 1-DoF.] La sensibilità mista dà una bassa
+richiesta di comando sotto encoder rumorosi, ma $\gamma>1$ con
+i pesi ricavati dalle specifiche e RS non è garantita. Sul gradino
+la sovraelongazione supera il limite.
 \item[$H_\infty$ 2-DoF.] I canali distinti per riferimento
-e retroazione migliorano il nominale. La stabilità si
-perde entro entrambe le famiglie e il comando sotto
-rumore è il maggiore della campagna.
+e retroazione migliorano il nominale e Hinf2 passa NP e i
+quattro target. La stabilità si perde entro entrambe le
+famiglie: è stabile in \FinHinfTwoStable\ dei dieci impianti.
 \item[PID strutturato.] L'ordine contenuto rende la legge
 leggibile. Il tracking nominale ha offset DC nullo, con
 cross-coupling eccessivo. I margini RS e i casi instabili
 indicano la fragilità al variare della pianta.
-\item[Mu\_A e Mu\_B.] Le due D--K partono da Hinf1 e
-danno RS in A e B. Mu\_A resta con errore statico di circa
-\FinMuAEss\% e fallisce NP. Mu\_B riduce l'errore a circa
-\FinMuBEss\%, rispetta i quattro target e passa RP in A
-e B con il margine più alto della banca. Gli ordini
-\FinMuAOrdine\ e \FinMuBOrdine\ e i picchi encoder
-\FinMuAPeak\ e \FinMuBPeak\ N\,m pesano sulla possibilità
-di realizzazione.
+\item[Mu\_A e Mu\_B.] Le due D--K partono da $D=I$ come
+nell'esercitazione del corso e portano $\mu$ sotto uno. Nella fase
+semplice rispettano i quattro target, passano NP, RS e RP in A e B e
+restano stabili nei dieci impianti. Gli ordini \FinMuAOrdine\ e
+\FinMuBOrdine\ e i picchi encoder \FinMuAPeak\ e \FinMuBPeak\ N\,m
+pesano sulla realizzazione; nella fase completa i picchi scendono a
+\FinCMuAPeak\ e \FinCMuBPeak\ N\,m.
 \end{description}
 
 \section{Scelta rispetto all'obiettivo}
@@ -70,22 +106,18 @@ A permette di ricondurre un modo critico a un parametro
 come $m_2$ o il ritardo. B concentra i drive in
 perturbazioni dinamiche e rende diretto il confronto
 con l'inviluppo in frequenza, al prezzo di ammettere
-dinamiche più libere. Per LQG e i finali D--K i limiti
-inferiori RS sono più piccoli in B. Il margine dipende dal controllore e
-dall'insieme ammesso, oltre che dalla mappa prestazionale
-quando si valuta RP.
+dinamiche più libere. Per tutti i controllori analizzati i limiti
+inferiori RS sono più piccoli in B. Il margine dipende dal
+controllore e dall'insieme ammesso, oltre che dalla mappa
+prestazionale quando si valuta RP.
 
-LQG è la scelta più semplice e rapida: soddisfa i quattro
-target nominali con RS e il comando più basso nella prova
-encoder, ma con RP inconcludente in A. LQGI aggiunge
-l'integratore per la precisione sotto carico costante e passa
-RP, con un transitorio più lento. Mu\_B è la scelta quando
-conta la garanzia robusta più ampia, al prezzo di un
-controllore di ordine \FinMuBOrdine\ e di un comando
-sotto rumore molto più alto.
-I casi di perdita di stabilità e le richieste teoriche
-di coppia elevate restano ostacoli per la scelta
-operativa. L'inclusione del rumore nella sintesi e la
-verifica con saturazioni richiederebbero un nuovo
-confronto sugli stessi ingressi e impianti.
+LQG è la scelta più semplice e rapida nel nominale, con il comando
+più basso nella prova encoder; LQGI aggiunge l'integratore per la
+precisione sotto carico costante. Fra i controllori sottoposti a
+$\mu$-analysis, soltanto le D--K garantiscono robustezza sulle
+famiglie dichiarate. Mu\_B della fase completa è la scelta quando
+contano insieme la garanzia robusta su A e B, il rigetto della coppia
+e un comando contenuto sotto rumore, al prezzo di un controllore di
+ordine \FinCMuBOrdine. La verifica con saturazioni e una riduzione
+d'ordine restano passi successivi.
 \FloatBarrier

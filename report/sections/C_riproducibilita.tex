@@ -12,8 +12,9 @@ preesistenti nel Workspace.
 \section{Le due modalità}
 Dopo aver estratto lo ZIP e selezionato \texttt{Esame/Matlab} come cartella corrente in MATLAB si esegue
 \begin{lstlisting}
-run_all            % equivale a run_all('rapida')
-run_all('completa')
+run_all                          % rapida, fase completa
+run_all('completa','semplice')   % campagna completa, fase semplice
+run_all('completa','completa')   % campagna completa, fase completa
 \end{lstlisting}
 La modalità rapida ricostruisce meccanica, incertezze, peso e campioni,
 sintetizza LQG e LQGI, calcola le norme nominali sulle due mappe e ripete
@@ -30,8 +31,12 @@ di arrotondamento tra release non invalidino la cache, mentre un
 controllore diverso viene rifiutato. Un errore di coerenza richiede una
 campagna compatibile, non di rimuovere il controllo.
 
-La modalità completa ripete le due D--K (sette iterazioni ciascuna,
-partendo da Hinf1), la $\mu$-analysis su $T_{zr}$, le 105 prove RAS, le simulazioni non lineari e
+Il secondo argomento sceglie la fase: con \texttt{'semplice'} le
+sintesi e le verifiche NP/RP usano $T_{zr}$ e i risultati vanno in
+\path{risultati/fase_semplice}; con \texttt{'completa'} usano
+$[r;d;n]\to z$ e i risultati vanno in \path{risultati}. La modalità
+completa ripete le due D--K (al più 20 iterazioni ciascuna, partendo da
+$D=I$), la $\mu$-analysis dei controllori $H_\infty$ e D--K, le 105 prove RAS, le simulazioni non lineari e
 i 20 collaudi Simulink. Il tempo maggiore è assorbito dalla D--K e
 dall'analisi robusta. I parametri modificabili sono centralizzati in
 \texttt{parametri\_sea.m}.
@@ -50,9 +55,11 @@ riguarda la correttezza del software; non implica che un controllore
 soddisfi le specifiche.
 
 \section{Release e verifiche effettivamente eseguite}
-La campagna completa corrente (sintesi LQG/LQGI con la nuova $Q$,
-D--K a sette iterazioni, $\mu$-analysis, RAS, rumore, Simulink e
-test) è stata eseguita il 30 novembre 2026 con MATLAB R2026a.
+Le campagne complete delle due fasi (pesi ricavati dalle specifiche,
+LFT ridotta, D--K partita da $D=I$, $\mu$-analysis, RAS, rumore,
+Simulink e test) sono state eseguite il 4 dicembre 2026 con MATLAB
+R2026a; i registri sono \path{risultati/fase_semplice/esecuzione_completa.txt}
+e i registri di fase in \path{risultati}.
 Gli otto SLX sono salvati con la stessa release.
 
 \section{Gli originali Simulink}

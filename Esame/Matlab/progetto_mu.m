@@ -2,8 +2,9 @@
 %
 % Obiettivo (punti 2, 3 e 4 della traccia):
 %   1) sintesi robusta con D-K iteration (musyn) sulle famiglie A e B;
-%   2) mu-analysis a posteriori di TUTTI i controllori (NS, NP, RS, RP)
-%      sulle due famiglie.
+%   2) mu-analysis a posteriori (NS, NP, RS, RP) sulle due famiglie dei
+%      controllori dei punti 2 e 3 (Hinf1, Hinf2, PID, Mu_A, Mu_B);
+%      LQG e LQGI non sono sottoposti a mu-analysis.
 %
 % Idea della D-K iteration. Il valore singolare strutturato mu(M) e il
 % piu piccolo "ingrandimento" di una perturbazione strutturata Delta che
@@ -22,49 +23,49 @@
 % Salva: sintesi_mu.mat, confronto_robusto_r.{mat,csv}, dk_1.csv, dk_2.csv,
 % robustezza.png.
 
-%% 1 - Due modelli incerti, stessi pesi; controllore iniziale Hinf1
+%% 1 - Due modelli incerti, stessi pesi; D-K senza controllore iniziale
 cartella=fileparts(mfilename('fullpath')); addpath(cartella); p=parametri_sea;
 if ~isfile(fullfile(p.risultati,'incertezze.mat')),run(fullfile(cartella,'incertezze_attuatori.m'));end
 a=load(fullfile(p.risultati,'incertezze.mat')); modelli=a.modelli;
-% Hinf1 (Capitolo 8) ha ingressi [r;q] come la pianta generalizzata ed e
-% robustamente stabile su A e B: e il punto di partenza comune delle D-K.
-a=load(fullfile(p.risultati,'sintesi_hinf.mat')); K0=a.sintesi.K1;
+% Come nell'esercitazione del corso (DK_Iteration_musyn) musyn parte senza
+% controllore iniziale: la prima iterazione e un H-infinito con scalature
+% D = I sulla stessa pianta generalizzata, poi si alternano K-step e D-step.
 piante={modelli.PA,modelli.PB}; nomiModello=["A_parametrico","B_concentrato"];
 firma=p.firma;
 fileSintesi=fullfile(p.risultati,'sintesi_mu.mat');
 
 %% 2 - D-K iteration dedicata ad A e a B
-% musyn(P,nmeas,ncont,K0,opts): P e la pianta generalizzata incerta
-% (interconnessione_sea con l'impianto A o B), 4 misure [r;q] e 2 comandi.
-% K0=Hinf1 e il controllore iniziale comune ai due percorsi.
-% Opzioni: MaxIter=7 iterazioni; TolPerf=0 e TargetPerf=0 impediscono a
-% musyn di fermarsi prima; FitOrder = ordini delle scalature D e G;
-% MixedMU='on' sfrutta il fatto che i blocchi di m2, wn, td sono reali.
+% musyn(P,nmeas,ncont,opts): P e la pianta generalizzata incerta della fase
+% corrente (interconnessione_sea con l'impianto A o B), 4 misure [r;q] e 2
+% comandi. Stesse opzioni dell'esercitazione DK_Iteration_musyn: al piu
+% p.dkIterazioni = 20 iterazioni (musyn si ferma prima se mu non migliora),
+% MixedMU='on' perche m2, wn, td sono reali; ordini di fit di D e G e
+% griglia di frequenza lasciati ai valori predefiniti di musyn.
+% UseParallel=false solo per la riproducibilita.
 if p.modalita=="completa"
     candidati=cell(1,2);
     for modello=1:2
         P=interconnessione_sea(piante{modello},p,2);
         statoRng=rng; rng(p.seed,'twister');
-        opts=musynOptions('Display','short','MaxIter',p.dkIterazioni,'TolPerf',0,'TargetPerf',0, ...
-            'FitOrder',p.dkFit,'FullDG',false,'MixedMU','on', ...
-            'FrequencyGrid',p.omegaMu,'UseParallel',false);
-        fprintf('D-K dedicata %s, %d iterazioni.\n',nomiModello(modello),p.dkIterazioni);
+        opts=musynOptions('Display','short','MixedMU','on', ...
+            'MaxIter',p.dkIterazioni,'UseParallel',false);
+        fprintf('D-K dedicata %s, al piu %d iterazioni.\n',nomiModello(modello),p.dkIterazioni);
         % info(i) contiene, per ogni iterazione, il controllore K, il picco
         % di mu (PeakMu) e il gamma scalato del K-step.
-        [Knuovo,obiettivo,info]=musyn(P,4,2,K0,opts); rng(statoRng);
+        [Knuovo,obiettivo,info]=musyn(P,4,2,opts); rng(statoRng);
         assert(~isempty(Knuovo),'SEA:Sintesi','musyn non ha restituito un controllore.');
         candidati{modello}=struct('K',Knuovo,'obiettivo',obiettivo,'info',info, ...
-            'origine',nomiModello(modello),'seed',p.seed,'inizializzazione',"Hinf1, comune ad A/B");
+            'origine',nomiModello(modello),'seed',p.seed,'inizializzazione',"D=I, come nel corso");
     end
-    inizializzazione="Hinf1";
+    inizializzazione="D=I";
     save(fileSintesi,'candidati','firma','inizializzazione','-v7');
 else
     assert(isfile(fileSintesi),'SEA:Cache','Eseguire run_all(''completa'') per rigenerare le D-K.');
-    a=load(fileSintesi); assert(isfield(a,'inizializzazione') && a.inizializzazione=="Hinf1" && isequal(a.firma,firma),'SEA:Cache','Configurazione cache diversa.');
+    a=load(fileSintesi); assert(isfield(a,'inizializzazione') && a.inizializzazione=="D=I" && isequal(a.firma,firma),'SEA:Cache','Configurazione cache diversa.');
     candidati=a.candidati; disp('D-K A/B CARICATE da esecuzione validata; non risintetizzate.');
 end
 
-%% 3 - mu-analysis dei sette controllori ufficiali sulla mappa del riferimento
+%% 3 - mu-analysis dei controllori H-infinito e D-K sulla mappa della fase
 % Vedi postanalisi_sea per le definizioni di NS, NP, RS, RP e degli esiti.
 confronto=postanalisi_sea(p.modalita=="completa");
 nomi=unique(confronto.Controllore,'stable');

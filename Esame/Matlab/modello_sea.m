@@ -41,7 +41,18 @@ Btau=[zeros(6,2);Jm\I]; Bdu=[Z;Mu\I;zeros(4,2)];
 Cm=[I zeros(2,6);zeros(2,4) I Z];  % seleziona q e theta
 % ss costruisce il modello in spazio di stato; con matrici incerte
 % restituisce un modello incerto (uss) che dipende da m2.
-meccanicaIncerta=ss(Au,[Btau Bdu],Cm,zeros(4));
+% simplify(...,'full') cerca la LFT con il minimo numero di ripetizioni di
+% m2: nell'equilibrio M dipende da m2 con rango 1 e Kg con rango 2, ma
+% entrambe agiscono solo sulle 2 equazioni dei link: la parte che dipende
+% da m2 ha rango 2 e bastano 2 occorrenze invece delle 5 dirette. Il modello
+% e lo stesso (verificato su tutto l'intervallo di m2); cambia solo la
+% dimensione del blocco Delta, che rende piu agevole la D-K.
+diretta=ss(Au,[Btau Bdu],Cm,zeros(4));
+meccanicaIncerta=simplify(diretta,'full');
+for mj=p.masseCandidate
+    assert(max(abs(freqresp(usubs(diretta,'m2',mj),p.omega)-freqresp(usubs(meccanicaIncerta,'m2',mj),p.omega)),[],'all')<p.tolNominale, ...
+        'SEA:LFT','La semplificazione della LFT ha cambiato il modello.');
+end
 meccanica=meccanicaIncerta.NominalValue; Am=meccanica.A; Bd=meccanica.B(:,3:4);
 % Equilibrio: con qd=0 e qdd=0 la molla deve bilanciare la gravita,
 % Ks(theta-q)=G(qbar), quindi thetabar = qbar + Ks^-1 G e taubar = G.

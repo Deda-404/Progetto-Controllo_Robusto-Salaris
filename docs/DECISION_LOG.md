@@ -2552,3 +2552,76 @@ LQG e Mu_B passano ora NP sul riferimento. Entrambi soddisfano RS in A e B. Solo
 **Alternative.** Esportare i modelli del 4 novembre da R2026b (nessuna installazione disponibile); consegnare in R2026b dichiarando il requisito.
 
 **Conseguenze.** I modelli si aprono in R2026a e nelle release successive. Le modifiche per i campioni (m2, Gact1/Gact2) restano applicate in memoria dal runner, come già previsto. `LQG_linear_sim` richiede anche DSP System Toolbox. I collaudi Simulink vanno ripetuti con i nuovi file.
+
+## 2026-12-04 — Peso Wu di secondo ordine e Mo a 1.5 rad/s
+
+**Stato** — Proposta, non adottata: in attesa di decisione del gruppo.
+
+**Decisione proposta.** Wu(s)=0.05((s+20)/(s/100+20))², Mo(s)=2.25/(s+1.5)².
+
+**Alternative.** Wu del primo ordine con Wu(∞) fino a 30 (il rumore→comando di Hinf2 e PID resta 10³–10⁸); Wu più forte (ku 0.1, ωU 10), che porta il PID a 0.13 N m ma lo rende stabile su 5 impianti su 10; canale di rumore Wn sulla misura in `interconnessione_sea` (paragrafo 8.10), escluso dalla richiesta.
+
+**Conseguenze.** Comando sotto rumore risolto per tutti i controllori H∞/μ; Hinf2 diventa l'unico controllore con NP, RS e RP su A e B. Il peso ad alta frequenza molto grande (Wu(∞)=500) rende però la soglia NP irraggiungibile per i controllori non progettati con esso (LQG, LQGI) e porta le D–K a soluzioni con comando quasi nullo e tracking perso (Mu_B errore statico 98%). Dati in `tools/confronto_wu_mo/riassunto_prima_dopo.csv`.
+
+## 2026-12-04 — Wu intermedio con il nuovo Mo
+
+**Stato** — Proposta sul branch, in attesa di decisione del gruppo. Sostituisce la proposta del Wu di secondo ordine.
+
+**Decisione proposta.** Mo(s)=2.25/(s+1.5)², Wu(s)=0.03(s+20)/(s/100+20).
+
+**Conseguenze.** Comando sotto rumore ridotto di uno-cinque ordini di grandezza per tutti i controllori H∞/μ, LQGI e Mu_B conservano NP/RS/RP su A e B, PID conserva NP e Ts ≤ 5 s. LQG perde NP (norma 1.81 con il solo nuovo Mo, 99.6 con il nuovo Wu, che pesa il suo comando rapido); la D–K su A degenera (Mu_A con comando nullo) e andrebbe rivista (per esempio ripartendo da un altro K0) prima di adottare la proposta.
+
+## 2026-12-04 — Errore rispetto al riferimento, sintesi in due fasi e rumore nella pianta generalizzata
+
+**Stato** — Proposta sul branch, in attesa di revisione del gruppo. Sostituisce le proposte precedenti dello stesso giorno (Mo a 1.5 rad/s con Wu forte o intermedio).
+
+**Decisione proposta.** e = r − q (nessun Mo); fase semplice con il solo r e fase completa con w = [r; d; n], y = q + 0.1·n; We = (s/3 + 1)/(s + 0.15); Wu = 0.003(s + 80)/(s/6 + 80) invariato; Wt non usato.
+
+**Motivazione.** Coerenza con la mixed sensitivity del corso (NP ⇔ ‖[We S; Wu KS]‖∞ < 1) e con la richiesta del docente di procedere dal caso semplice a quello con disturbi e rumore. Il comando elevato sotto rumore di Hinf2, PID e D–K era dovuto all'assenza del rumore fra gli ingressi della sintesi 2-DoF; aumentare Wu non lo risolve senza perdere NP. La banda di We segue la specifica Ts = 5 s. Motivazione di Wu in `tools/confronto_wu_mo/README.md`.
+
+**Conseguenze.** Vedi diario del 04.12.2026: Hinf2 diventa robusto (NP/RS/RP PASS), rumore → comando sotto 2.1 N m per tutti; LQGI perde RP, PID perde NP di poco e supera Ts, la D–K su A resta sopra 1 (2.64). Relazione e slide da aggiornare se adottata.
+
+## 2026-12-04 — D–K del corso, We coerente con le specifiche, Wn fisico e verifica sulla mappa della sintesi
+
+**Stato** — Proposta sul branch, in attesa di revisione del gruppo. Aggiorna la proposta precedente dello stesso giorno (errore rispetto al riferimento, sintesi in due fasi).
+
+**Decisione proposta.**
+- We = (s/1.5 + 1)/(s + 0.05) (As = ess, Ms = 1.5, ωB = 1 rad/s).
+- Wn = σy/rAmp = 0.01, con vincolo Wn/As < 1.
+- musyn con le opzioni dell'esercitazione `DK_Iteration_musyn` (D = I, MixedMU, MaxIter 20, fit predefinito).
+- Post-analisi sulla mappa della sintesi della fase corrente.
+- LFT di m2 e wn ridotta al numero minimo di occorrenze, a parità di modello.
+
+**Alternative considerate.**
+- Avvio della D–K da Hinf1: evita il blocco su A, ma non è la procedura del corso.
+- Dichiarare Mu_B come unico controllore robusto e lasciare Mu_A non convergente.
+- Modificare il modello di incertezza A.
+- DG diagonali per contenere i tempi: con la LFT ridotta non serve.
+
+**Motivazione.**
+- Con As = 0.15 e Ms = 3 la NP ammetteva errore a regime del 15% e margini bassi, contro una specifica del 5%.
+- Con Wn costante il rumore entra sull'errore pesato a frequenza zero con guadagno Wn/As: con 0.1/0.05 = 2 la NP sulla mappa completa è impossibile per ogni controllore con azione integrale.
+- La D–K da D = I su A si bloccava a μ = We(0) per lo sbilanciamento della LFT (17 occorrenze). Con 8 occorrenze converge a μ < 1 in entrambe le fasi.
+- La verifica sulla stessa mappa della sintesi rende NP e γ/μ confrontabili.
+
+**Conseguenze.**
+- μ di sintesi: 0.80/0.80 nella fase semplice e 0.85/0.82 nella completa.
+- Mu_B: NP, RS e RP PASS su A e B in entrambe le fasi. Mu_A: RP PASS su A.
+- Hinf2 perde RS nella fase completa (3/11 impianti stabili).
+- Il comando sotto rumore dei controllori μ sale a 8–10 N m di picco. Un Wn dipendente dalla frequenza, basso in continua e alto in alta frequenza, è la variante naturale da valutare.
+- Relazione e slide da aggiornare se adottata.
+
+## 2026-12-04 — mu-analysis solo sui controllori dei punti 2 e 3
+- Decisione: la mu-analysis (NP/RS/RP su A e B) si applica a Hinf1, Hinf2, PID, Mu_A e Mu_B; LQG e LQGI sono valutati con prove nominali, impianti campione e RAS.
+- Motivazione: lettura della traccia confermata da Valerio; il punto 4 confronta i margini dei controllori H∞ con quelli D–K.
+- Presentazione: focus sul caso semplice, una sola slide sul caso completo. Stato: proposta, in attesa di revisione del gruppo.
+
+## 2026-12-05 — Discorso unico per slide nelle note
+- Decisione: le note di ogni slide contengono il discorso completo da pronunciare, senza blocchi separati per nucleo, approfondimento e domande; la durata non è vincolante (scelta di Valerio).
+- Motivazione: un testo fluido e omogeneo che risponde in anticipo alle domande probabili è più facile da memorizzare e da esporre.
+- Conseguenze: parlato stimato circa 62 minuti contro i 20 indicati dalla traccia; la durata va concordata con il docente o il testo va accorciato in prova. Stato: proposta, in attesa di revisione del gruppo.
+
+## 2026-12-05 — Nessuna scalatura degli ingressi della pianta generalizzata
+- Decisione: Wn = 0.01 resta come peso sul rumore (analogo a W_T su T); d resta senza peso; nessuna scalatura degli ingressi.
+- Motivazione: indicazione del docente riferita da Valerio (la scalatura aggiunge complessità non richiesta); Wn non è eliminabile (senza rumore in sintesi il comando delle D–K torna a 10⁵–10⁶ N m, con Wn = 1 NP impossibile, We(0)·Wn = 20).
+- Stato: adottata.

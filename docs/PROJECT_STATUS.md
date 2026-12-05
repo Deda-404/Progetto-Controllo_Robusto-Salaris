@@ -1,3 +1,21 @@
+# Stato corrente — 05.12.2026, discorso completo nelle note (branch `claude/project-thread-41osvk`)
+
+Discorso d'esame riscritto slide per slide (testo unico, frasi brevi, risposte alle domande probabili incluse) e sincronizzato nelle note dei due PPTX; corrette le incoerenze di date, numerazione delle slide ed `Esame/README.md`. Nessun nuovo risultato numerico. Prossimo passo: revisione del gruppo, prova orale, poi PR verso main.
+
+---
+
+# Stato corrente — 04.12.2026, punto 4 ed elaborati aggiornati (branch `claude/project-thread-41osvk`)
+
+mu-analysis limitata ai controllori H∞ e D–K (punti 2–3); tabella del punto 4 per le due fasi. Relazione (89 pagine, con capitolo sulla fase completa) e presentazione (32 slide, slide 16 sul punto 4 e slide 23 sul caso completo) aggiornate, con discorso e note sincronizzati. Ultimo risultato validato: campagne R2026a del 04.12.2026 nelle due fasi. Prossimo passo: revisione del gruppo, poi PR verso main.
+
+---
+
+# Stato corrente — 04.12.2026, D–K del corso e pesi coerenti con le specifiche (branch `claude/project-thread-41osvk`)
+
+Proposta in revisione. We = (s/1.5 + 1)/(s + 0.05), Wn = 0.01, musyn con le opzioni del corso (da D = I), LFT di A ridotta a 8 occorrenze, verifica sulla mappa della sintesi. Campagne R2026a nelle due fasi: 8/8 verifiche e 20/20 Simulink PASS. D–K a μ 0.80/0.80 (semplice) e 0.85/0.82 (completa); Mu_B NP/RS/RP PASS su A e B in entrambe le fasi, Ts 2.7 s, errore statico 3.9%, RAS 15/15. Problemi aperti: Hinf2 non robusto nella fase completa (RS FAIL, 3/11 impianti), comando sotto rumore dei controllori μ 8–10 N m di picco, LQG/LQGI/Hinf1/PID senza NP sulla mappa completa. Prossimo passo — revisione del gruppo; eventuale Wn dipendente dalla frequenza; aggiornamento di relazione e slide.
+
+---
+
 # Stato corrente — 30.11.2026, D–K a sette iterazioni e Q semplice
 
 Campagna completa rigenerata in MATLAB R2026a con Q diagonale (100/1/0) e D–K a sette iterazioni da Hinf1. LQG, LQGI, Hinf2 e Mu_B rispettano i quattro target; LQGI e Mu_B passano RP in A e B, LQG passa RP in B ed è inconcludente in A. 20/20 collaudi Simulink, 5/5 test, 8/8 verifiche PASS. Relazione e slide aggiornate sul branch `claude/project-thread-j1dui4`, in revisione.

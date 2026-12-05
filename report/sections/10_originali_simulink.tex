@@ -83,9 +83,16 @@ ritardo a ciascun drive. L'inizializzazione automatica permette
 anche una prova nominale aprendo il modello e premendo Run.
 Le 20 esecuzioni salvate durano 2 s. Il conteggio comprende
 Mu\_A e Mu\_B in entrambi i modelli $\mu$.
-Il collaudo verifica tempo finale, valori finiti e disponibilità
-dei segnali registrati. Le metriche di prestazione richiedono
-prove con ingressi, segnali e durate dedicati.
+Il collaudo verifica soltanto tre cose: che la simulazione arrivi al
+tempo finale di 2 s, che stati e segnali siano finiti e che gli Scope
+restituiscano dati validi. Un esito PASS è quindi un esito di
+\emph{esecuzione}, non una verifica di stabilità, di robustezza o delle
+specifiche temporali: in 2 s, con il gradino a 1 s, una chiusura
+instabile lenta o un comando enorme possono restare finiti. Nella fase
+semplice, infatti, i rami $\mu$ superano il collaudo con un massimo
+registrato dagli Scope di \FinScopeMaxMuA\ N\,m (Mu\_A) e
+\FinScopeMaxMuB\ N\,m (Mu\_B). Stabilità, NP/RS/RP e target temporali
+sono verificati negli script MATLAB con prove e durate dedicate.
 
 Nella Figura~\ref{fig:scope-servo} i grafici a sinistra mostrano
 le posizioni e il riferimento del primo giunto, a destra i comandi.
@@ -93,7 +100,9 @@ Nelle configurazioni combinate la coppia e il riferimento iniziano
 a 1 s. Resta un solo secondo per osservare il transitorio. Il comando
 si vede già prima del gradino quando il ramo encoder riceve rumore.
 Nei due rami $\mu$ le oscillazioni dei comandi sono evidenti
-anche con posizioni relativamente regolari.
+anche con posizioni relativamente regolari. Il massimo modulo registrato dagli Scope arriva a
+\FinScopeMaxMuA\ N\,m per Mu\_A e \FinScopeMaxMuB\ N\,m per Mu\_B,
+coerente con la prova encoder della Sezione~\ref{sec:rumore-encoder}.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth,height=.63\textheight,keepaspectratio]{figures/editoriale/scope_salvati.png}

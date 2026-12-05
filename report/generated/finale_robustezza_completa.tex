@@ -1,0 +1,18 @@
+\begin{table}[htbp]\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrr}\toprule
+Controllore & A/B & Norma & NP & Intervallo RS & RS & Margine RP & RP\\\midrule
+Hinf1 & A & \num{1.484} & FAIL & [\num{0.577}, \num{0.5786}] & FAIL & 0 & FAIL\\
+Hinf1 & B & \num{1.484} & FAIL & [\num{0.4399}, \num{0.4408}] & FAIL & 0 & FAIL\\
+Hinf2 & A & \num{0.7214} & PASS & [\num{0.1284}, \num{0.129}] & FAIL & $\leq$\num{0.129} & FAIL\\
+Hinf2 & B & \num{0.7214} & PASS & [\num{0.09629}, \num{0.09651}] & FAIL & $\leq$\num{0.09651} & FAIL\\
+PID & A & \num{1.273} & FAIL & [\num{0.3714}, \num{0.3724}] & FAIL & 0 & FAIL\\
+PID & B & \num{1.273} & FAIL & [\num{0.2693}, \num{0.2699}] & FAIL & 0 & FAIL\\
+Mu\_A & A & \num{0.829} & PASS & [\num{1.855}, \num{1.858}] & PASS & [\num{1.521}, \num{1.524}] & PASS\\
+Mu\_A & B & \num{0.829} & PASS & [\num{1.205}, \num{1.208}] & PASS & [\num{0.9088}, \num{0.9106}] & FAIL\\
+Mu\_B & A & \num{0.8066} & PASS & [\num{1.952}, \num{2.015}] & PASS & [\num{1.632}, \num{1.64}] & PASS\\
+Mu\_B & B & \num{0.8066} & PASS & [\num{1.796}, \num{1.8}] & PASS & [\num{1.493}, \num{1.496}] & PASS\\
+\bottomrule\end{tabular}
+\caption{$\mu$-analysis dei controllori dei punti 2 e 3, fase completa. Norma della mappa di sintesi $[r;d;n]\to z$ sul nominale, intervalli ed esiti su A e B.}
+\label{tab:cap9-robustezza_completa}
+\end{table}

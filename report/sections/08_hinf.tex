@@ -80,29 +80,20 @@ effettiva dell'anello dipende poi dal controllore e dalla pianta.
 Nel secondo peso $k_u$ fissa il livello di base e $\omega_u$
 determina da dove cresce la penalizzazione, fino a $6k_u$.
 
-I parametri di \path{parametri_sea.m} sono $\omega_e=2$ rad/s,
-$A_s=0.15$, $M_s=3$, $k_u=0.003$ e $\omega_u=80$ rad/s.
-Sono scelte didattiche per dare priorità agli errori lenti e
-far crescere il costo delle coppie nelle frequenze alte.
-Con gli stessi pesi riformuliamo poi il problema 2-DoF,
+I parametri di \path{parametri_sea.m} sono $\omega_e=\omega_B=1$ rad/s,
+$A_s=0.05$, $M_s=1.5$, $k_u=0.003$ e $\omega_u=80$ rad/s, ricavati dalle
+specifiche nella Sezione~\ref{sec:pesi}. Gli stessi pesi servono al
+problema 1-DoF e al 2-DoF,
 \[
- W_e=W_1=\frac{s/3+2}{s+0.3}I_2,\qquad
+ W_e=W_1=\frac{s/1.5+1}{s+0.05}I_2,\qquad
  W_u=W_2=0.003\frac{s+80}{s/6+80}I_2.
 \]
-$W_1$ scende da $6.67$ a $0.333$, con polo a $-0.3$ e zero a
-$-6$ rad/s. $W_2$ sale da $0.003$ a $0.018$, con zero a $-80$
-e polo a $-480$ rad/s. La Figura~\ref{fig:hinfweights} riporta
-anche gli inversi. Dove un peso è più alto, l'inverso è più basso
-e la richiesta sulla mappa che quel peso moltiplica è più severa.
-
-\begin{figure}[!htb]\centering
-\includegraphics[width=.49\textwidth]{figures/hinf_final/weights_error.png}
-\includegraphics[width=.49\textwidth]{figures/hinf_final/weights_control.png}
-\caption{Peso sull'errore $W_1$ a sinistra e sul comando $W_2$ a destra.
-Le linee continue mostrano i pesi e le tratteggiate i rispettivi
-inversi. I due giunti hanno gli stessi profili.}
-\label{fig:hinfweights}
-\end{figure}
+$W_1$ scende da $20$ a $0.667$, con polo a $-0.05$ e zero a
+$-1.5$ rad/s. $W_2$ sale da $0.003$ a $0.018$, con zero a $-80$
+e polo a $-480$ rad/s. La Figura~\ref{fig:pesi-sintesi} del
+Capitolo 6 riporta anche gli inversi. Dove un peso è più alto,
+l'inverso è più basso e la richiesta sulla mappa che quel peso
+moltiplica è più severa.
 
 \section{Che cosa minimizza \texorpdfstring{$H_\infty$}{H infinity}}
 \label{sec:hinfmeaning}
@@ -127,40 +118,36 @@ $r$ e le uscite pesate 2-DoF, con il controllore già fissato.
 NS e RS riguardano la stabilità interna della chiusura completa.
 I target temporali si verificano sulle risposte ai gradini.
 
-Con la sensibilità mista usiamo $w=r$ e
-$z=[W_1(r-q);\,W_2u]$. Nel 2-DoF usiamo $w=[r;d]$ e
-$z=[W_e(q-M_or);\,W_uu]$. In quest'ultima mappa valutiamo
-anche l'effetto del disturbo e l'errore rispetto a una traiettoria
-desiderata. I due valori di sintesi si riferiscono a obiettivi diversi.
-Il confronto comune di questo capitolo conserva $[r;d]$ per tutti
-e tre i controllori. La post-analisi $T_{zr}$ del Capitolo~\ref{cap:mu}
-seleziona le sole colonne di $r$ dalla stessa interconnessione.
+In tutte le sintesi l'errore è misurato rispetto al riferimento,
+$e=r-q$, come nella sensibilità mista del corso. Nella fase semplice
+l'ingresso esterno è il solo riferimento, $w=r$, e le uscite pesate
+sono $z=[W_e(r-q);\,W_uu]$. Per il 1-DoF la mappa è
+$[W_1S;\,W_2KS]$. Per i controllori 2-DoF, $u=K_rr-K_yq$, è la stessa
+interconnessione con riferimento e misura separati, ma la mappa diventa
+$[W_1(I-(I+GK_y)^{-1}GK_r);\,W_2(I+K_yG)^{-1}K_r]$: il peso $W_1$ agisce
+sull'errore di inseguimento, che non coincide con la sensibilità
+$(I+GK_y)^{-1}$ dell'anello di retroazione. La verifica NP e
+RP del Capitolo~\ref{cap:mu} usa esattamente questa mappa. La fase
+completa (Capitolo~\ref{cap:completa}) aggiunge $d$ e il rumore $n$.
 
 \section{Dallo schema alla pianta generalizzata}
 \label{sec:generalizedplant}
 
-Nel 2-DoF usiamo la traiettoria del Capitolo 6,
-\[
- q_m=M_or,\qquad e_m=q-q_m,\qquad
- M_o=\frac{9}{s^2+6s+9}I_2.
-\]
-Il ramo $M_o$ fornisce la posizione da seguire nel costo.
 Nello schema superiore della Figura~\ref{fig:generalizedplant} il ramo
-fisico passa da $u$ a $q$, mentre $M_o$ alimenta il confronto fra
-$q_m$ e $q$. In questo modo possiamo chiedere un transitorio graduale
-anche a fronte di un gradino di riferimento.
+fisico passa da $u$ a $q$ e l'errore $e=r-q$ alimenta il peso $W_e$.
+Il controllore 2-DoF riceve separatamente $r$ e $q$.
 
 \begin{figure}[!htb]\centering
 \resizebox{.92\textwidth}{!}{\input{figures/schemes/generalized_plant.tex}}
 \caption{In alto, percorsi di controllo e segnali pesati del 2-DoF.
 In basso, gli stessi collegamenti raccolti in $P$. Il controllore
-usa $r$ e $q$ e restituisce $u$. Le porte $w$ e $z$ servono a
-valutare il sistema chiuso.}
+usa $r$ e $q$ e restituisce $u$. Nella fase semplice $w=r$; nella
+fase completa $w=[r;d;n]$ e la misura è $q+W_nn$.}
 \label{fig:generalizedplant}
 \end{figure}
 
-La pianta generalizzata $P$ raccoglie la pianta fisica, i pesi,
-l'eventuale traiettoria desiderata e i collegamenti fra i segnali.
+La pianta generalizzata $P$ raccoglie la pianta fisica, i pesi
+e i collegamenti fra i segnali.
 Partiamo con il controllore esterno, come nel pannello inferiore.
 Le uscite sono $z$ e $y_K$, i segnali disponibili al controllore.
 Gli ingressi sono $w$ e i comandi $u$.
@@ -194,9 +181,14 @@ I pesi prestazionali $W_1$ e $W_2$ agiscono su errore e comando.
 La chiamata è \texttt{mixsyn(G,W1,W2,[],options)}, con $G$ da
 comando a posizioni dei link. La tolleranza relativa $10^{-4}$
 riguarda la ricerca numerica del livello di prestazione.
-Il valore ottenuto nella campagna è $\gamma_{\rm mix}=\FinGammaMix$.
-La coppia $d$ entra nelle prove e nella valutazione comune.
-La sintesi mista qui usa il solo riferimento.
+Il valore ottenuto è $\gamma_{\rm mix}=\FinGammaMix$: con i pesi
+ricavati dalle specifiche la sensibilità mista 1-DoF non riesce a
+portare il costo sotto uno. Un regolatore con un solo canale deve
+usare la stessa dinamica per seguire il riferimento e per stabilizzare
+i due poli instabili, e il compromesso fra $|S|<5\%$ in continua, picco
+di $|S|$ sotto $1.5$ e comando limitato non è raggiungibile. È il primo
+segnale che serve una struttura più ricca (2-DoF) o, sulle famiglie
+incerte, la sintesi $\mu$.
 
 \section{Da \texttt{hinfsyn} alla struttura 2-DoF}
 
@@ -223,12 +215,10 @@ quando le realizzazioni dei controllori usano coordinate diverse.
 Hinf1 è il candidato a \FinHinfOneOrdine\ stati ricavato con
 \texttt{hinfsyn} su $P_1$.
 
-Hinf1 ha circa \FinHinfOneMp\% di sovraelongazione. Il costo
-pesato limita un'amplificazione in frequenza, mentre il 15\% di
-sovraelongazione è un vincolo sul massimo della risposta al gradino.
-Inoltre, con $W_1(0)=I_2/A_s$, la soglia unitaria limita il
-guadagno statico dell'errore al $15\%$. Il target del $5\%$ è
-più restrittivo. Nel 1-DoF
+Hinf1 ha circa \FinHinfOneMp\% di sovraelongazione e un errore
+statico del \FinHinfOneEss\%, coerenti con $\gamma_{\rm mix}>1$: il
+costo non è rispettato e quindi nemmeno i limiti su $|S|$ che i pesi
+traducono. Nel 1-DoF
 riferimento e misura passano attraverso la stessa dinamica del
 controllore. Per modellare meglio la risposta al riferimento
 diamo al controllore due canali distinti.
@@ -250,28 +240,24 @@ desiderata o per effetto del suo stato interno.
 
 \subsection{Porte e obiettivo del 2-DoF}
 
-Come nello schema della Figura~\ref{fig:generalizedplant},
-ora $w=[r;d]$, $z=[W_e(q-M_or);\,W_uu]$ e $y_K=[r;q]$.
+Come nello schema della Figura~\ref{fig:generalizedplant}, nella
+fase semplice $w=r$, $z=[W_e(r-q);\,W_uu]$ e $y_K=[r;q]$.
 $P$ ha otto uscite, quattro pesate e quattro per il controllore,
-e sei ingressi, quattro esterni e due di comando.
+e quattro ingressi, due esterni e due di comando.
 In \texttt{hinfsyn(P,4,2,options)}, \texttt{nmeas=4} conta due
 riferimenti e due posizioni, mentre \texttt{ncont=2} conta le due
-coppie. Il disturbo entra nella pianta dal lato dei link.
+coppie.
 
-Con $S_y=(I_2-GK_y)^{-1}$ otteniamo le mappe verso la posizione
-$T_{qr}=S_yGK_r$ e $T_{qd}=S_yG_d$. Sostituendole nella legge
-di controllo si ricavano $T_{ur}=K_r+K_yT_{qr}$ e
-$T_{ud}=K_yT_{qd}$. La mappa di sintesi è
+Con $S_y=(I_2-GK_y)^{-1}$ otteniamo la mappa verso la posizione
+$T_{qr}=S_yGK_r$ e, sostituendola nella legge di controllo,
+$T_{ur}=K_r+K_yT_{qr}$. La mappa di sintesi della fase semplice è
 \begin{equation}\label{eq:twodofweighted}
- T_{zw}=\begin{bmatrix}
- W_e(T_{qr}-M_o)&W_eT_{qd}\\W_uT_{ur}&W_uT_{ud}
- \end{bmatrix}.
+ T_{zr}=\begin{bmatrix}W_e(I_2-T_{qr})\\W_uT_{ur}\end{bmatrix}.
 \end{equation}
-Le due colonne descrivono rispettivamente l'effetto di $r$ e $d$.
-Le due righe riguardano l'errore rispetto a $q_m$ e il comando.
-Hinf2 ha \FinHinfTwoOrdine\ stati dinamici. La sintesi a ordine
-pieno usa l'ordine della pianta generalizzata, che comprende i
-14 stati fisici e gli altri otto di $M_o$ e dei due pesi.
+Il livello ottenuto è $\gamma=\FinHinfTwoNormaR<1$: Hinf2 rispetta la
+prestazione nominale pesata. Hinf2 ha \FinHinfTwoOrdine\ stati
+dinamici. La sintesi a ordine pieno usa l'ordine della pianta
+generalizzata, che comprende i 14 stati fisici e i quattro dei due pesi.
 
 \section{PID 2-DoF con \texttt{hinfstruct}}
 
@@ -296,30 +282,29 @@ stato integrale e uno per il filtro derivativo, per un totale di
 \FinPIDOrdine\ stati. L'ottimizzazione può dipendere dal punto di
 partenza. Sono stati usati l'avvio iniziale e due avvii casuali
 a seed fissato. L'obiettivo di tuning del candidato selezionato è
-\FinGammaPID. La norma della chiusura originale con il PID
-realizzato vale \FinPIDNorma.
+\FinGammaPID, sopra uno: con quattro stati la struttura PID non
+raggiunge la prestazione pesata richiesta dai pesi.
 
 \section{Dalla sintesi al confronto comune}
 
 Partiamo dalla sensibilità mista, che stabilizza il nominale
-ma lascia un tracking aggressivo. Con il 2-DoF e il modello
-desiderato il tracking migliora. Il PID esplora il vantaggio
-di una realizzazione più compatta. Per confrontare i tre
-candidati usiamo la stessa mappa pesata da $[r;d]$ a $z$
-e le stesse prove. Il rumore encoder è un ingresso della
-valutazione, aggiunto dopo la sintesi.
+ma lascia un tracking aggressivo. Con il 2-DoF il tracking migliora e
+il costo scende sotto uno. Il PID esplora il vantaggio di una
+realizzazione più compatta. Le tre sintesi usano il solo riferimento;
+il disturbo e il rumore encoder sono ingressi delle prove, aggiunti
+dopo la sintesi.
 
 \section{Risultati dei tre controllori}
 \label{sec:hinfconclusions}
 
 \subsection{Norme e tracking nominale}
 
-La Tabella~\ref{tab:cap8-norme} confronta le norme sulla stessa
-mappa da riferimento e disturbo alle uscite pesate.
-Il valore \FinHinfOneNorma\ di Hinf1 appartiene a questa mappa.
-Il precedente \FinGammaMix\ riguarda la sola sensibilità mista.
-L'ultima colonna della tabella misura l'amplificazione da rumore
-encoder a comando in frequenza, con riferimento e disturbo nulli.
+La Tabella~\ref{tab:cap8-norme} riporta, come diagnostica, la norma
+della mappa da riferimento e disturbo alle uscite pesate, che i tre
+controllori condividono. Gli esiti NP sulla mappa di sintesi sono nel
+Capitolo~\ref{cap:mu}. L'ultima colonna misura l'amplificazione da
+rumore encoder a comando in frequenza, con riferimento e disturbo
+nulli: è il canale che la sintesi della fase semplice non vede.
 
 \input{generated/finale_hinf.tex}
 
@@ -346,9 +331,8 @@ due gradini separati.}
 
 Nella Figura~\ref{fig:cap8-tracking}, Hinf1 supera ampiamente il
 riferimento e richiede il comando più alto in questi gradini.
-Hinf2 soddisfa i quattro target e segue da vicino il transitorio
-desiderato. Il PID annulla l'errore DC e si assesta entro
-\FinTsLimit\ s, ma supera la soglia di cross-coupling.
+Hinf2 soddisfa i quattro target. Il PID annulla l'errore DC e si
+assesta entro \FinTsLimit\ s, ma supera la soglia di cross-coupling.
 
 \begin{figure}[H]\centering
 \includegraphics[width=.94\linewidth]{figures/editoriale/hinf_tracking_comando.png}
@@ -413,42 +397,27 @@ Con riferimento e disturbo nulli applichiamo la sequenza comune
 del Capitolo 6. Per Hinf2 il picco osservato fra campioni è
 \FinHinfTwoPeak\ N m e l'RMS integrato è \FinHinfTwoRms\ N m.
 Per il PID i valori sono \FinPIDPeak\ e \FinPIDRms\ N m. La
-pianta di sintesi lascia fuori il canale da rumore a comando.
-Le coppie sono richieste del modello senza saturazioni. Il
-picco fra campioni è particolarmente importante per Hinf2,
-perché i valori letti ogni 2 ms perdono il massimo del transitorio.
+pianta di sintesi della fase semplice non contiene il canale da
+rumore a comando: è il motivo della fase completa
+(Capitolo~\ref{cap:completa}). Le coppie sono richieste del modello
+senza saturazioni.
 
 \paragraph{RAS e analisi robusta.}
 Nella sezione di regione di attrazione campionata, con stati
 iniziali dei controllori nulli, convergono \FinHinfOneConv/15
 prove per Hinf1, \FinHinfTwoConv/15 per Hinf2 e \FinPIDConv/15
 per il PID. I conteggi descrivono le condizioni iniziali provate.
-La verifica RS del Capitolo~\ref{cap:mu} riguarda invece le famiglie
-lineari incerte A e B. Gli esiti A/B sono
+La $\mu$-analysis del Capitolo~\ref{cap:mu} riguarda invece le
+famiglie lineari incerte A e B. Gli esiti RS A/B sono
 \FinHinfOneRSesitoA/\FinHinfOneRSesitoB\ per Hinf1,
 \FinHinfTwoRSesitoA/\FinHinfTwoRSesitoB\ per Hinf2 e
-\FinPIDRSesitoA/\FinPIDRSesitoB\ per il PID. Hinf1 fallisce NP
-sul riferimento. Hinf2 e PID passano NP sul riferimento e perdono
-stabilità nella famiglia ammessa. Per questi tre controllori RP sul
-riferimento è quindi esclusa.
+\FinPIDRSesitoA/\FinPIDRSesitoB\ per il PID: nessuno dei tre
+controllori $H_\infty$ resta stabile su tutta la famiglia dichiarata.
 
-\section{Estensione teorica con rumore esplicito}
-
-Un'estensione della sintesi introdurrebbe un ingresso normalizzato
-$\nu$ e il percorso $\nu\xrightarrow{W_n}v$, con
-\[
- q_{\mathrm{mis}}=q+v,\qquad y_K=[r;q_{\mathrm{mis}}],\qquad
- z=[W_e(q-M_or);\,W_uu].
-\]
-Si aggiungerebbe il rumore dopo l'uscita $q$ dello schema in
-Figura~\ref{fig:generalizedplant}, sul ramo verso $K$.
-Il costo continuerebbe a valutare l'errore della posizione fisica.
-$W_n$ fisserebbe il livello deterministico attribuito al rumore nel
-nuovo ingresso. La deviazione standard della sequenza campionata
-descrive invece la prova numerica. Per questa estensione teorica
-servirebbero una sintesi e verifiche dedicate di rumore e robustezza.
-
+\section{Sintesi}
 Il confronto 1-DoF conferma l'accordo fra \texttt{mixsyn} e
-\texttt{hinfsyn}. Hinf2 ottiene il tracking nominale più vicino al
-modello desiderato e il PID riduce l'ordine. Le prove di rumore e
-gli esiti su A e B mostrano quali requisiti restano aperti.
+\texttt{hinfsyn}, ma con i pesi delle specifiche il costo resta sopra
+uno. Hinf2 rispetta la prestazione nominale e i quattro target, il PID
+riduce l'ordine a scapito della prestazione. Nessuno dei tre è
+robustamente stabile: la sintesi $\mu$ del Capitolo~\ref{cap:mu}
+affronta questo limite.

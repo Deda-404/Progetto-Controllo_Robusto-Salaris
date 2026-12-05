@@ -38,65 +38,102 @@ il caso peggiore fra le prove sui due giunti.
 
 Questi obiettivi temporali affiancano le verifiche del Capitolo 9.
 La stabilità robusta (RS) riguarda la chiusura completa e le
-incertezze A e B. Per la prestazione nominale (NP) e robusta (RP)
-misuriamo il guadagno pesato dal solo riferimento, con coppie di
-disturbo e rumore encoder nulli. Nelle prove separate di disturbo
-riportiamo il picco di posizione e il tempo di rientro entro
-$0.5^\circ$, come indicatori del recupero.
+incertezze A e B. La prestazione nominale (NP) e robusta (RP) si
+misurano sulla stessa mappa pesata usata nella sintesi, così che il
+livello $\gamma$ ottenuto dal solutore e la verifica successiva
+riguardino la stessa funzione di trasferimento. Nelle prove separate
+di disturbo riportiamo il picco di posizione e il tempo di rientro
+entro $0.5^\circ$, come indicatori del recupero.
 
-\section{Scelta della banda}
-Nel problema $H_\infty$ a due gradi di libertà (2-DoF) usiamo un
-modello di riferimento per descrivere il movimento desiderato.
-Dato il riferimento $r$, il modello genera la traiettoria $q_m=M_o r$.
-La sintesi confronta la posizione reale $q$ con $q_m$ mediante
-l'errore $e_m=q-q_m=q-M_or$. In questo modo, a fronte di un gradino
-di riferimento, chiediamo al manipolatore di seguire una transizione
-graduale verso la nuova posizione.
+\section{Due fasi: prima il caso semplice, poi disturbi e rumore}
+\label{sec:due-fasi}
+Seguendo l'indicazione del corso procediamo per gradi. Nella
+\emph{fase semplice} la pianta generalizzata ha come ingresso esterno
+il solo riferimento $r$: è la sensibilità mista vista a lezione, con
+errore $e=r-q$ e comando $u$ pesati. Tutti i progetti $H_\infty$, PID
+e D--K e le relative verifiche NP/RP usano questa mappa,
 \[
- M_o(s)=\frac{\omega_M^2}{(s+\omega_M)^2}I_2
-       =\frac{9}{s^2+6s+9}I_2,
- \qquad \omega_M=3\,\mathrm{rad/s}.
+ T_{zr}:\ r\longmapsto z=\begin{bmatrix}W_e(r-q)\\W_uu\end{bmatrix},
+ \qquad d=0,\quad n=0 .
 \]
-Il secondo ordine criticamente smorzato ha guadagno statico unitario
-e raggiunge il riferimento in modo monotono. Con $\omega_M=3$ rad/s
-il solo modello si assesta al 2\% in circa $1.94$ s. Questo tempo
-descrive la traiettoria desiderata. Il limite di \FinTsLimit\ s si
-applica alle risposte del manipolatore in anello chiuso. Nel Capitolo 7 il fattore di $12$ rad/s
-serve a definire la scala con cui normalizziamo le velocità nel costo LQR.
-
-La sintesi $H_\infty$ esprime le priorità di progetto attraverso
-pesi che agiscono sulle mappe ingresso-uscita. Un peso grande
-sull'errore richiede una risposta più piccola in quella banda
-per rispettare l'obiettivo pesato. Diamo più importanza alle basse
-frequenze con $W_e$, così da penalizzare scarti persistenti dal
-riferimento ed effetti lenti delle coppie di disturbo. Con $W_u$
-penalizziamo il comando, soprattutto le componenti rapide che
-sollecitano i drive e possono eccitare la dinamica elastica.
+Nella \emph{fase completa} aggiungiamo agli ingressi esterni la coppia
+di disturbo $d$ sui link e il rumore degli encoder,
+pesato da $W_n$, con misura $y=q+W_nn$,
 \[
- W_e(s)=\frac{s/3+2}{s+0.3}I_2,\qquad
- W_u(s)=0.003\frac{s+80}{s/6+80}I_2.
+ T_{zw}:\ w=[r;d;n]\longmapsto z .
 \]
-Nella pianta generalizzata 2-DoF del Capitolo 8, le uscite
-prestazionali sono $z_e=W_e(q-M_or)$ e $z_u=W_u u$. La sintesi
-cerca di ridurre l'amplificazione dagli ingressi esterni
-$w=[r;d]$ alle uscite $z=[z_e;z_u]$. Nella post-analisi A e B
-mantengono gli stessi pesi e lo stesso $M_o$. La mappa per NP
-e RP è $T_{zr}$ e la soglia in norma è uno. Il peso $W_A$
-del Capitolo 5 descrive invece l'ampiezza delle perturbazioni
-attuative. Nel problema 1-DoF con \texttt{mixsyn}, gli stessi
-pesi prestazionali agiscono sull'errore diretto $r-q$ e sul comando.
+Il passaggio alla fase completa è motivato dai risultati della prima:
+i controllori a due gradi di libertà sintetizzati sul solo $r$ non
+pesano il percorso dalla misura al comando alle alte frequenze e,
+sotto rumore encoder, richiedono coppie molto elevate
+(Capitolo~\ref{cap:completa}). Gli stessi pesi $W_e$ e $W_u$ valgono
+nelle due fasi; LQG e LQGI non dipendono da questi pesi.
 
-La condizione $\|T_{zr}\|_\infty<1$ limita il guadagno dal
-riferimento a entrambe le uscite pesate. Il blocco DC da $r$ a
-$z_e$ vale $W_e(0)(T_{qr}(0)-I_2)$. La norma di $T_{zr}$ limita
-in modulo ogni elemento di quel blocco.
-Dato $W_e(0)=(2/0.3)I_2$ e usando i riferimenti direttamente in
-radianti, la soglia unitaria implicherebbe un errore statico relativo
-inferiore al 15\% su ogni componente, per un gradino su un solo asse.
-Il 5\% adottato richiede quindi una verifica diretta. Allo stesso
-modo, l'assestamento, l'overshoot e il cross-coupling si valutano
-sulle risposte al gradino. Il peso $W_u$ definisce una penalità nel
-costo frequenziale, mentre il picco di coppia si rileva nelle prove.
+\section{Pesi prestazionali ricavati dalle specifiche}
+\label{sec:pesi}
+Usiamo la forma dei pesi delle esercitazioni sulla sensibilità mista,
+\[
+ W_e(s)=\frac{s/M_s+\omega_B}{s+\omega_BA_s}I_2
+       =\frac{s/1.5+1}{s+0.05}I_2,\qquad
+ W_u(s)=0.003\,\frac{s+80}{s/6+80}I_2 .
+\]
+Il peso $W_e$ agisce sulla mappa dal riferimento all'errore di
+inseguimento, $T_{er}$, con $e=r-q$. Va distinta dalla sensibilità
+dell'anello di retroazione. Con un controllore 1-DoF, $u=K(r-q)$, le
+due coincidono: $T_{er}=S=(I+GK)^{-1}$. Con un controllore 2-DoF,
+$u=K_rr-K_yq$, si ha invece
+\[
+ T_{er}=I-(I+GK_y)^{-1}GK_r\neq S_y=(I+GK_y)^{-1}.
+\]
+La condizione $\bar\sigma(W_eT_{er})<1$ impone quindi
+$\bar\sigma(T_{er}(j\omega))<1/|W_e(j\omega)|$ a ogni frequenza; i tre
+parametri di $W_e$ traducono le specifiche sull'inseguimento:
+\begin{itemize}
+ \item $A_s=e_{ss}=0.05$, quindi $W_e(0)=20$ e $\bar\sigma(T_{er}(0))<5\%$:
+ l'errore statico ammesso dal costo coincide con la specifica del $5\%$;
+ \item $M_s=1.5$, quindi $W_e(\infty)=1/1.5$ e picco di
+ $\bar\sigma(T_{er})$ minore di $1.5$, che limita l'amplificazione
+ dell'errore di inseguimento e quindi la sovraelongazione. Solo nel
+ 1-DoF, dove $T_{er}=S$, lo stesso vincolo limita anche il picco della
+ sensibilità; e soltanto nel caso SISO, o per variazioni simultanee
+ di guadagno o fase nei canali di un sistema MIMO, ne seguono i margini
+ classici (guadagno almeno $3$, fase almeno $39^\circ$). Per i
+ controllori 2-DoF il peso non garantisce margini dell'anello di
+ retroazione: la robustezza è verificata con la $\mu$-analysis
+ (Capitolo~\ref{cap:mu});
+ \item $\omega_B=1$ rad/s, banda minima richiesta: con la regola
+ $T_s\approx4/\omega_B$ si ottiene circa $4$ s, entro i \FinTsLimit\ s.
+\end{itemize}
+$W_u$ vale $0.003$ in bassa frequenza, perché la coppia lenta deve
+restare libera di sostenere il braccio contro la gravità e di
+compensare il disturbo. Cresce attorno a $80$ rad/s, il doppio della
+banda dei drive ($\omega_n=40$ rad/s): oltre questa frequenza il motore
+non segue più il comando, che servirebbe solo ad amplificare il rumore.
+Il valore ad alta frequenza, $6\cdot0.003=0.018$, limita $|KS|$ a circa
+$55$, cioè a circa $5$ N\,m di comando rapido per un gradino di $5^\circ$.
+La Figura~\ref{fig:pesi-sintesi} riporta i due pesi e i loro inversi.
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=\linewidth]{figures/editoriale/pesi_sintesi.png}
+\caption{Pesi della sintesi. A sinistra $W_e$ e il limite $1/|W_e|$ su
+$|S|$: $5\%$ in bassa frequenza e $1.5$ in alta. A destra $W_u$, il
+limite su $|KS|$ e il livello del rumore $W_n$ usato nella sola fase
+completa.}
+\label{fig:pesi-sintesi}
+\end{figure}
+
+Nella fase completa il rumore è pesato da $W_n=\sigma_y/r_0=0.05^\circ/5^\circ=0.01$,
+il rapporto fra la deviazione standard degli encoder e l'ampiezza del
+gradino. Il rumore entra sulla misura e la mappa dal rumore alla
+posizione è la sensibilità complementare $T$: $W_n$ ha quindi lo stesso
+ruolo del peso $W_T$ nel termine $W_TT$ della sensibilità mista del
+corso, $N=[W_PS;\,W_TT;\,W_UKS]$, qui come peso costante. Il disturbo
+$d$ entra invece senza peso, in N\,m; non introduciamo scalature degli
+ingressi. Con azione integrale, il rumore costante raggiunge l'errore
+pesato con guadagno $W_e(0)W_n$; il vincolo $W_n<A_s$, verificato nel
+codice, mantiene questo contributo sotto la soglia unitaria. Un valore
+più alto, ad esempio $W_n=0.1$, renderebbe NP impossibile per
+qualunque controllore con azione integrale ($20\cdot0.1=2>1$).
 
 \section{Motivazione quantitativa delle soglie}\label{sec:motivazione-soglie}
 \paragraph{Che cosa stiamo facendo.} Le quattro soglie temporali non
@@ -121,31 +158,15 @@ guadagno del controllore alle alte frequenze.
 
 \paragraph{Separare stabilizzazione e inseguimento.} Con un
 controllore a due gradi di libertà la velocità dell'inseguimento non
-coincide con la banda dell'anello: il riferimento passa attraverso
-$M_o$, che si assesta in circa $1.94$ s. Il manipolatore può quindi
-stabilizzarsi con un anello veloce e muoversi con una traiettoria
-lenta e regolare, con poco comando.
+coincide con la banda dell'anello: il ramo $K_r$ modella la risposta al
+riferimento, mentre $K_y$ stabilizza i modi instabili. Il manipolatore
+può quindi stabilizzarsi con un anello veloce e muoversi in modo
+regolare verso il riferimento.
 
-\paragraph{Perché 5 s e non 2 s.} Il peso $W_e$ fissa che cosa la
-soglia unitaria richiede davvero all'errore. Il modulo di $W_e$ vale
-$1$ a circa $2.1$ rad/s, soluzione di $\omega^2/9+4=\omega^2+0.09$, e
-il suo polo è a $0.3$ rad/s. Al di sotto di $2.1$ rad/s si chiede
-attenuazione dell'errore, con un limite statico del $15\%$ (vedi
-sopra). Una coda lenta dell'errore con costante di tempo dell'ordine
-di $1/0.3\approx3.3$ s e ampiezza inferiore al $15\%$ non viola il
-costo pesato. Per rientrare nella fascia del $2\%$ partendo dal $15\%$
-servono circa $3.3\ln(0.15/0.02)\approx6.7$ s. Un limite di $2$ s era
-quindi più severo di quanto la sintesi chiedesse: alcuni controllori
-potevano rispettare il costo e violare il tempo, senza contraddizione.
-Il limite di $5$ s si colloca fra l'assestamento di $M_o$ ($1.94$ s)
-e il comportamento più lento ammesso dal peso, ed è dello stesso ordine
-delle costanti di tempo che $W_e$ codifica. Lo presentiamo come scelta
-di progetto coerente con i pesi, non come vincolo fisico misurato.
-
-Per trasparenza, il limite è stato portato da $2$ a $5$ s il
-16.11.2026, dopo la campagna numerica. La modifica non ha cambiato
-pesi, $M_o$, incertezze né le definizioni di NS, NP, RS e RP. I
-quattro target restano richiesti insieme.
+\paragraph{Perché 5 s.} Il peso $W_e$ chiede attenuazione dell'errore
+sotto circa $1$ rad/s. Con la regola $T_s\approx4/\omega_B$ questa
+banda corrisponde a circa $4$ s: il limite di \FinTsLimit\ s è coerente
+con il peso, con un piccolo margine (Sezione~\ref{sec:pesi}).
 
 \paragraph{Assestamento e valore finale.} \texttt{stepinfo} misura
 l'assestamento nella fascia del $2\%$ attorno al valore finale
@@ -159,8 +180,7 @@ controllore viene promosso solo se rispetta i quattro target insieme.
 $15\%$ corrisponde a $0.75^\circ$ sul gradino di $5^\circ$; è una
 tolleranza tipica per movimenti di posizionamento e lascia spazio al
 modo poco smorzato del secondo giunto. Il $5\%$ di errore statico
-($0.25^\circ$) è più stretto del $15\%$ implicato da $W_e(0)$, perché
-vogliamo una precisione superiore a quella garantita dal solo costo.
+($0.25^\circ$) coincide con il limite imposto da $W_e(0)=20$.
 Il $25\%$ sul giunto non comandato tiene conto dell'accoppiamento
 inerziale fra i link, che a $\bar q$ vale $m_{12}/m_{11}\approx0.30$.
 
@@ -179,9 +199,8 @@ fra i campioni. L'RMS ne misura l'intensità quadratica media sulla
 durata della prova e sui due comandi. I due valori descrivono la
 risposta alla sequenza usata.
 
-Nella formulazione 2-DoF usata per la sintesi, $w$ comprende riferimento
-e disturbo sui link. Valutiamo il rumore encoder a parte nel
-Capitolo 10. I Capitoli 8 e 9 discutono anche l'estensione della
-sintesi con il rumore come ingresso esplicito. La sequenza a tratti
-costante della prova è distinta dal modello di rumore bianco
-continuo usato per il filtro di Kalman.
+Nella fase semplice questa prova valuta un ingresso escluso dalla
+sintesi. Nella fase completa il rumore entra anche nella pianta
+generalizzata, con il peso $W_n$ della Sezione~\ref{sec:pesi}. La
+sequenza a tratti costante della prova è distinta dal modello di rumore
+bianco continuo usato per il filtro di Kalman.

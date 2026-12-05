@@ -4,6 +4,12 @@ Tutte le modifiche tecniche rilevanti del progetto sono documentate in questo fi
 
 ## Unreleased
 
+- (Branch, proposta) Revisione esterna: distinta la mappa errore di inseguimento $T_{er}$ dalla sensibilità per i 2-DoF (margini classici solo 1-DoF), Wn spiegato come peso sul rumore (ruolo di W_T su T), nessuna scalatura degli ingressi (d senza peso, scelta confermata dal docente), tolto il recupero dal disturbo "garantito"; commenti MATLAB e `Esame/README.md` allineati alla versione corrente.
+- (Branch, proposta) Discorso d'esame riscritto come testo unico e scorrevole per ognuna delle 33 slide, inserito nelle note dei PPTX (un paragrafo per riga); sincronizzatore esteso al testo su più righe. Corrette date (05.12.2026), numeri di pagina delle slide 20–23 e 31–33 e descrizione di `confronto_robusto_r` in `Esame/README.md`.
+- (Branch, proposta) D–K con le opzioni del corso (musyn da D = I, MixedMU, 20 iterazioni, ordini di fit predefiniti); We = (s/1.5 + 1)/(s + 0.05) coerente con ess, Ts e i margini; Wn = σy/rAmp = 0.01 con vincolo Wn/As < 1; post-analisi sulla stessa mappa della sintesi (`Tzr_v1` fase semplice, `Tzrdn_v1` fase completa); LFT di A ridotta da 17 a 8 occorrenze a parità di modello. μ di sintesi 0.80/0.80 (semplice) e 0.85/0.82 (completa); RP PASS per Mu_B su A e B e per Mu_A sulla propria famiglia.
+- (Branch, proposta) Tolto Mo: errore e = r − q; sintesi in due fasi (solo r; r, d e rumore y = q + 0.1·n); We a 1 rad/s; Wu invariato; ripiego di robgain sull'opzione 'a'. Confronto in `tools/confronto_wu_mo/riassunto_senza_mo.csv`.
+- (Branch, proposta) Mo=2.25/(s+1.5)² e Wu=0.03(s+20)/(s/100+20): rumore→comando ridotto, LQGI e Mu_B invariati in NP/RP, LQG perde NP, Mu_A degenere. Confronto in `tools/confronto_wu_mo/riassunto_tre_versioni.csv`.
+- (Branch, scartato) Wu di secondo ordine 0.05((s+20)/(s/100+20))² e Mo=2.25/(s+1.5)²: comando sotto rumore ridotto di 2–6 ordini di grandezza, ma NP perso da 5 controllori e D–K degeneri. Studi in `tools/studio_wu_mo.m`, confronto in `tools/confronto_wu_mo/`.
 - Cartella di consegna rinominata e riorganizzata in `Esame/` con `Elaborati/` (relazione e presentazione ristrutturata), `Matlab/` e `Simulink/`; README con una descrizione per file. Percorsi aggiornati in `run_all.m`, `collaudo_simulink.m`, callback `InitFcn` degli SLX, relazione e strumenti. Tolti dalla consegna i file non prodotti dal codice attuale.
 - D–K a sette iterazioni partendo da Hinf1 su A e B; matrice Q dell'LQR diagonale a numeri tondi (100 posizioni, 1 velocità, 0 resto). Rimossi il riesame D–K, la mappa completa nelle tabelle (colonna RP_rd) e `dati/banca_validata.mat`. Campagna completa rigenerata in R2026a; aggiornati relazione, slide, testo orale e README.
 - Revisione definitiva per l'elaborato del 01.12.2026: cartella di consegna autonoma con `supporto/`, `test/`, `simulink/`, `elaborati/`, README operativo, LEGGIMI, manifest SHA-256 e ZIP. LQG e LQGI accorpati; confronto delle cache a tolleranza.
@@ -824,3 +830,9 @@ Collaudo effettivo della ZIP estratta fuori dal repository con restoredefaultpat
 Aggiornati soltanto documentazione, evidenze e manifest dopo il collaudo, mantenendo i medesimi ingressi testati. Consegna con due PDF verificati, sorgenti autorevoli, dati correnti, otto SLX e istruzioni R2026b. Gate tecnico e confezionamento COMPLETE/PASS; accettazione prestazionale PARTIAL, nessun RP PASS. Nessun merge. Responsabile: Alessio.
 
 Nota del confronto estratto: Nel CSV Simulink differisce soltanto il contatore attuatori (maschere ancora chiamate Gact da riconfigurare): negli SLX salvati i canali sono già Gact1/Gact2, quindi il contatore è zero. Tutte le altre colonne, inclusi picchi Scope, massa, tempo finale e stato, coincidono byte per byte nei valori.
+
+## 2026-12-04 — Punto 4 e aggiornamento degli elaborati
+- mu-analysis limitata ai controllori H∞ e D–K (punti 2–3 della traccia); LQG/LQGI esclusi.
+- Tabella del punto 4 e figure dei margini per la fase semplice e completa; esportatore per entrambe le fasi.
+- Relazione aggiornata (nuovo capitolo sulla fase completa, punto 4) e ricompilata; figure MATLAB del 04.12.
+- Presentazione: slide 16 sul punto 4, nuova slide 23 sul caso completo, numeri aggiornati; discorso e note sincronizzati (32 slide).

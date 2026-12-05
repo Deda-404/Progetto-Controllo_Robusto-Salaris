@@ -1,6 +1,6 @@
 # Controllo robusto di un manipolatore SEA a due giunti
 
-Alessio de Dato (635256) e Valerio Rebechi (722224). Corso di Controllo Robusto, professor Salaris, Traccia n. 2. Elaborato finale del **01.12.2026**.
+Alessio de Dato (635256) e Valerio Rebechi (722224). Corso di Controllo Robusto, professor Salaris, Traccia n. 2. Elaborato finale del **05.12.2026**.
 
 Il progetto modella un manipolatore planare 2R con attuatori elastici in serie (SEA) e drive del secondo ordine con ritardo (Padé), descrive le incertezze in due modi (A parametrica, B concentrata additiva) e confronta controllori LQG/LQGI, H∞ (mixsyn, hinfsyn, hinfstruct) e µ-synthesis con analisi NS, NP, RS e RP.
 
