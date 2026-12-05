@@ -11,10 +11,13 @@ function [P,CL]=interconnessione_sea(pianta,p,ny,K)
 %   y = q + Wn*n (ingresso n presente solo se p.Wn>0). Con p.fase="semplice"
 %   P ha ingressi [r;u]: sintesi senza disturbi e rumore.
 %   L'errore e misurato rispetto al riferimento, come nella mixed
-%   sensitivity: dal solo r si ottiene [We*S; Wu*K*S; Wt*T].
+%   sensitivity. Con K 1-DoF (u = K*(r-q)) dal solo r si ottiene
+%   [We*S; Wu*K*S]; con K 2-DoF (u = Kr*r - Ky*q) la mappa r -> e e
+%   I-(I+G*Ky)^-1*G*Kr, diversa dalla sensibilita (I+G*Ky)^-1.
 %   ze = We*e, zu = Wu*u (e zt = Wt*q se p.usaWt) sono le uscite pesate.
 % CL: [r;d;v] -> [q;u;ze;zu;(zt)], con rumore v aggiunto ai soli encoder.
-% NP: ||CL(z <- r)||_inf < 1 (nominale, d=0, v=0).
+% NP: norma < 1 della mappa della fase sul nominale: r -> z nella fase
+%   semplice, [r;d;n] -> z nella completa (vedi postanalisi_sea).
 % Pesi diagonali 2x2 (stesso peso sui due giunti), vedi parametri_sea.
 arguments
     pianta

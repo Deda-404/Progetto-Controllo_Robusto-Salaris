@@ -81,13 +81,16 @@ p.tolNominale=1e-8; p.marginePeso=1.02; p.eccessoPesoMax=1.6; % peso di incertez
 
 %% Pesi prestazionali (Capitolo 6)
 % We(s) = (s/Ms + omegaW1)/(s + omegaW1*As) = (s/1.5 + 1)/(s + 0.05)
-%   Stessa forma del peso wP dell'esercitazione di mixed sensitivity. NP
-%   impone |S| < 1/|We|, quindi i tre parametri traducono le specifiche:
-%   - As = ess = 0.05: |S(0)| < 0.05, errore a regime <= 5%;
+%   Stessa forma del peso wP dell'esercitazione di mixed sensitivity. We
+%   pesa la mappa r -> e (errore di inseguimento, e = r - q): NP impone
+%   sigma_max(Ter) < 1/|We|. Ter = S solo per K 1-DoF; per K 2-DoF
+%   Ter = I-(I+G*Ky)^-1*G*Kr, diversa dalla sensibilita (I+G*Ky)^-1.
+%   - As = ess = 0.05: |Ter(0)| < 0.05, errore a regime <= 5%;
 %   - omegaW1 = 1 rad/s: banda minima, Ts ~ 4/omegaW1 = 4 s < 5 s;
-%   - Ms = 1.5: picco di |S| <= 1.5, margine di guadagno >= Ms/(Ms-1) = 3 e
-%     margine di fase >= 2*asin(1/(2*Ms)) = 39 gradi (sovraelongazione
-%     contenuta); e il valore usato nelle esercitazioni del corso.
+%   - Ms = 1.5: picco di Ter <= 1.5 (sovraelongazione contenuta); solo nel
+%     1-DoF e il picco di S e, nel caso SISO, da margine di guadagno >= 3
+%     e di fase >= 39 gradi. Per i 2-DoF i margini si verificano con la
+%     mu-analysis. Ms = 1.5 e il valore usato nelle esercitazioni del corso.
 %   Prima As=0.15 e Ms=3: NP poteva passare con errore a regime del 15% e
 %   sovraelongazioni ampie, cioe il peso non rappresentava le specifiche.
 % Wu(s) = ku*((s + omegaU)/(s/alpha + omegaU))^nWu = 0.003(s+80)/(s/6+80)
@@ -98,7 +101,10 @@ p.tolNominale=1e-8; p.marginePeso=1.02; p.eccessoPesoMax=1.6; % peso di incertez
 %   adottato (usaWt=false), nessun beneficio chiaro.
 % Wn: peso del rumore encoder nella pianta generalizzata, y = q + Wn*n,
 %   usato solo nella fase "completa". Wn = sigmaY/rAmp = 0.05/5 = 0.01:
-%   rumore reale rapportato all'ampiezza del riferimento. Vincolo di
+%   rumore reale rapportato all'ampiezza del riferimento. Normalizzazione
+%   relativa: r entra in rad senza peso, n e normalizzato, quindi
+%   un'unita di n vale 0.01 rad. Il disturbo d entra in N m senza peso
+%   (con la stessa normalizzazione sarebbe dAmp/rAmp ~ 5.7). Vincolo di
 %   coerenza: con azione integrale T(0)=1, quindi il rumore arriva
 %   sull'errore pesato con guadagno We(0)*Wn = Wn/As, che deve essere < 1.
 %   Il valore precedente 0.1 dava 0.1/0.05 = 2 e rendeva NP impossibile

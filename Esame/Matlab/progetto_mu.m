@@ -2,8 +2,9 @@
 %
 % Obiettivo (punti 2, 3 e 4 della traccia):
 %   1) sintesi robusta con D-K iteration (musyn) sulle famiglie A e B;
-%   2) mu-analysis a posteriori di TUTTI i controllori (NS, NP, RS, RP)
-%      sulle due famiglie.
+%   2) mu-analysis a posteriori (NS, NP, RS, RP) sulle due famiglie dei
+%      controllori dei punti 2 e 3 (Hinf1, Hinf2, PID, Mu_A, Mu_B);
+%      LQG e LQGI non sono sottoposti a mu-analysis.
 %
 % Idea della D-K iteration. Il valore singolare strutturato mu(M) e il
 % piu piccolo "ingrandimento" di una perturbazione strutturata Delta che
@@ -64,7 +65,7 @@ else
     candidati=a.candidati; disp('D-K A/B CARICATE da esecuzione validata; non risintetizzate.');
 end
 
-%% 3 - mu-analysis dei sette controllori ufficiali sulla mappa del riferimento
+%% 3 - mu-analysis dei controllori H-infinito e D-K sulla mappa della fase
 % Vedi postanalisi_sea per le definizioni di NS, NP, RS, RP e degli esiti.
 confronto=postanalisi_sea(p.modalita=="completa");
 nomi=unique(confronto.Controllore,'stable');

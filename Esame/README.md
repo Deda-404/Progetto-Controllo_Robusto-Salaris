@@ -38,7 +38,7 @@ Toolbox richiesti: Control System, Robust Control, Simulink; per `LQG_linear_sim
 | `incertezze_attuatori.m` | Famiglie di incertezza A (parametrica) e B (massa + dinamiche additive), LFT, peso WI e dieci impianti campione (Capitolo 5). |
 | `progetto_lqg_lqgi.m` | Sintesi LQG (LQR + filtro di Kalman + prefiltro) e LQGI con azione integrale (Capitolo 7). |
 | `progetto_hinf_tre_controllori.m` | Sintesi H∞: mixsyn/hinfsyn 1-DoF, hinfsyn 2-DoF e PID strutturato con hinfstruct (Capitolo 8). |
-| `progetto_mu.m` | Due D–K (7 iterazioni partendo da Hinf1) e µ-analysis NS/NP/RS/RP di tutti i controllori (Capitoli 9 e 12). |
+| `progetto_mu.m` | Due D–K con `musyn` (opzioni del corso: µ misto, al più 20 iterazioni, partenza da D = I) e µ-analysis NS/NP/RS/RP dei controllori H∞ e D–K (punti 2–4), sulla mappa della fase corrente (Capitoli 9, 12 e 13). |
 | `confronto_ras.m` | Confronto sui dieci impianti comuni, rumore encoder, prove non lineari e regione di attrazione (Capitoli 10–12). |
 
 **`supporto/`** (funzioni condivise dagli script)
@@ -47,7 +47,7 @@ Toolbox richiesti: Control System, Robust Control, Simulink; per `LQG_linear_sim
 |---|---|
 | `matrici_sea.m` | Matrici del manipolatore: inerzia M, Coriolis C, gravità G, rigidezze Kg. |
 | `dinamica_sea.m` | Equazioni non lineari del manipolatore con giunti elastici. |
-| `interconnessione_sea.m` | Pianta generalizzata comune (pesi We, Wu, modello Mo) usata per H∞, PID e D–K. |
+| `interconnessione_sea.m` | Pianta generalizzata comune (errore e = r − q, pesi We e Wu, nella fase completa anche d e rumore y = q + Wn·n) usata per H∞, PID e D–K. |
 | `controllori_sea.m` | Carica l'elenco dei sette controllori finali dai MAT in `risultati/`. |
 | `postanalisi_sea.m` | Calcolo di stabilità e prestazioni nominali e robuste (NS/NP/RS/RP). |
 | `simula_sea.m` | Simulatore non lineare in anello chiuso, usato per prove temporali e RAS. |

@@ -77,15 +77,30 @@ Usiamo la forma dei pesi delle esercitazioni sulla sensibilità mista,
        =\frac{s/1.5+1}{s+0.05}I_2,\qquad
  W_u(s)=0.003\,\frac{s+80}{s/6+80}I_2 .
 \]
-La condizione $\|W_eS\|_\infty<1$ impone $|S(j\omega)|<1/|W_e(j\omega)|$
-a ogni frequenza. I tre parametri di $W_e$ traducono le specifiche:
+Il peso $W_e$ agisce sulla mappa dal riferimento all'errore di
+inseguimento, $T_{er}$, con $e=r-q$. Va distinta dalla sensibilità
+dell'anello di retroazione. Con un controllore 1-DoF, $u=K(r-q)$, le
+due coincidono: $T_{er}=S=(I+GK)^{-1}$. Con un controllore 2-DoF,
+$u=K_rr-K_yq$, si ha invece
+\[
+ T_{er}=I-(I+GK_y)^{-1}GK_r\neq S_y=(I+GK_y)^{-1}.
+\]
+La condizione $\bar\sigma(W_eT_{er})<1$ impone quindi
+$\bar\sigma(T_{er}(j\omega))<1/|W_e(j\omega)|$ a ogni frequenza; i tre
+parametri di $W_e$ traducono le specifiche sull'inseguimento:
 \begin{itemize}
- \item $A_s=e_{ss}=0.05$, quindi $W_e(0)=20$ e $|S(0)|<5\%$: l'errore
- statico ammesso dal costo coincide con la specifica del $5\%$;
- \item $M_s=1.5$, quindi $W_e(\infty)=1/1.5$ e picco di $|S|$ minore
- di $1.5$, che garantisce margine di guadagno di almeno $3$ e margine
- di fase di almeno $39^\circ$; un picco contenuto di $S$ limita anche
- la sovraelongazione;
+ \item $A_s=e_{ss}=0.05$, quindi $W_e(0)=20$ e $\bar\sigma(T_{er}(0))<5\%$:
+ l'errore statico ammesso dal costo coincide con la specifica del $5\%$;
+ \item $M_s=1.5$, quindi $W_e(\infty)=1/1.5$ e picco di
+ $\bar\sigma(T_{er})$ minore di $1.5$, che limita l'amplificazione
+ dell'errore di inseguimento e quindi la sovraelongazione. Solo nel
+ 1-DoF, dove $T_{er}=S$, lo stesso vincolo limita anche il picco della
+ sensibilità; e soltanto nel caso SISO, o per variazioni simultanee
+ di guadagno o fase nei canali di un sistema MIMO, ne seguono i margini
+ classici (guadagno almeno $3$, fase almeno $39^\circ$). Per i
+ controllori 2-DoF il peso non garantisce margini dell'anello di
+ retroazione: la robustezza è verificata con la $\mu$-analysis
+ (Capitolo~\ref{cap:mu});
  \item $\omega_B=1$ rad/s, banda minima richiesta: con la regola
  $T_s\approx4/\omega_B$ si ottiene circa $4$ s, entro i \FinTsLimit\ s.
 \end{itemize}
@@ -107,9 +122,23 @@ completa.}
 \label{fig:pesi-sintesi}
 \end{figure}
 
-Nella fase completa il rumore è pesato da $W_n=\sigma_y/r=0.05^\circ/5^\circ=0.01$,
+Nella fase completa il rumore è pesato da $W_n=\sigma_y/r_0=0.05^\circ/5^\circ=0.01$,
 il rapporto fra la deviazione standard degli encoder e l'ampiezza del
-gradino. Con azione integrale, il rumore costante raggiunge l'errore
+gradino. La normalizzazione è relativa. Nella pianta generalizzata il
+riferimento entra in radianti senza peso, il rumore come segnale
+normalizzato $n$ e la misura è $y=q+W_nn$: un'unità di $n$ vale
+$0.01$ rad, cioè un centesimo di un'unità di $r$. Il rapporto fra
+rumore e riferimento nel costo è quindi lo stesso fra le ampiezze
+delle prove, $\sigma_y=8.73\cdot10^{-4}$ rad e $r_0=8.73\cdot10^{-2}$
+rad. La norma $H_\infty$ tratta $n$ come un qualsiasi segnale di
+energia unitaria, non come la sequenza bianca campionata delle
+simulazioni: $W_n$ fissa un livello, non un modello stocastico, e il
+comando sotto rumore resta verificato con la prova dedicata. Il
+disturbo $d$ entra invece senza peso, in N\,m: con la stessa
+normalizzazione relativa al gradino avrebbe peso
+$d_0/r_0=0.5/0.0873\approx5.7$. Il disturbo è quindi meno pesato del
+riferimento rispetto alle ampiezze delle prove; è una scelta della
+fase completa che indichiamo come limite e come possibile variante. Con azione integrale, il rumore costante raggiunge l'errore
 pesato con guadagno $W_e(0)W_n$; il vincolo $W_n<A_s$, verificato nel
 codice, mantiene questo contributo sotto la soglia unitaria. Un valore
 più alto, ad esempio $W_n=0.1$, renderebbe NP impossibile per

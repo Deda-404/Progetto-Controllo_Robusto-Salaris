@@ -3435,3 +3435,12 @@ Richiesta di Valerio: correggere le incoerenze emerse dall'analisi critica e ins
 - `tools/sincronizza_note_esame.py`: il testo di ogni slide può occupare più righe; ogni riga diventa un paragrafo delle note, la riga "Relatore" in grassetto.
 - Versione impaginata del discorso in `presentation/ristrutturata/Discorso_presentazione.docx/.pdf`.
 - Quality gate: note PASS (`--check`, 33 note, copie identiche), relazione ricompilata. Stato PARTIAL: in attesa di revisione del gruppo.
+
+## 2026-12-05 — Revisione esterna della PR: We nei 2-DoF, normalizzazione di Wn, incoerenze
+
+Valerio ha riportato tre criticità da una revisione esterna della PR. Verifica e correzioni:
+
+- We e 2-DoF (fondata): la relazione attribuiva a $\|W_eS\|_\infty<1$ il picco della sensibilità e i margini classici anche per i controllori 2-DoF. Per $u=K_rr-K_yq$ la mappa pesata è $T_{er}=I-(I+GK_y)^{-1}GK_r$, diversa da $S_y=(I+GK_y)^{-1}$. Corretti Capitolo 6 e 8, commenti di `parametri_sea.m` e `interconnessione_sea.m`, slide 8 e discorso: i margini valgono solo nel 1-DoF (e come margini classici solo nel SISO o per variazioni simultanee); per i 2-DoF la robustezza è affidata alla µ-analysis. Nessun numero cambia: la sintesi e la verifica usavano già la mappa corretta.
+- Normalizzazione di Wn (fondata come spiegazione): aggiunta la lettura relativa (r in rad senza peso, n normalizzato, un'unità di n vale 0.01 rad, stesso rapporto delle prove) e il fatto che la norma H∞ tratta n come segnale di energia unitaria. Emerso un limite: il disturbo d entra in N m senza peso, mentre la stessa normalizzazione darebbe dAmp/rAmp ≈ 5.7. Documentato come limite; nessuna nuova sintesi.
+- Incoerenze (fondate): `Esame/README.md` citava 7 iterazioni da Hinf1 e il modello Mo; `progetto_mu.m` parlava di mu-analysis di tutti/sette i controllori; `interconnessione_sea.m` di NP sul solo riferimento; `run_all.m` di mu-analysis sul riferimento. Corretti. La frase del Capitolo 12 sul recupero dal disturbo "garantito dalla sintesi" è sostituita: il costo limita il guadagno disturbo–errore pesato, i tempi di rientro sono osservati in simulazione (anche nel discorso della slide 23). Descrizione della PR aggiornata.
+- Quality gate: relazione ricompilata (89 pagine, nessun riferimento indefinito), note PASS. Stato PARTIAL, in attesa di revisione del gruppo.

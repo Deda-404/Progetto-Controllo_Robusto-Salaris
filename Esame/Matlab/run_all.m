@@ -12,7 +12,7 @@ function run_all(modalita,fase)
 %       risultati/fase_semplice. Predefinita: fase 'completa' (r, d e n).
 %   run_all('completa')
 %       Rigenera davvero tutto: sintesi H-infinito/PID, due D-K, mu-analysis
-%       sul riferimento in A/B, prove non lineari, 105 RAS e
+%       dei controllori H-infinito e D-K in A/B sulla mappa della fase, prove non lineari, 105 RAS e
 %       20 prove Simulink. Richiede molto tempo (ore).
 %
 % Ogni script gira in un Workspace separato: nessuna variabile viene

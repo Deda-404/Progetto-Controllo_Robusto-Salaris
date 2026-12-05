@@ -122,8 +122,11 @@ In tutte le sintesi l'errore è misurato rispetto al riferimento,
 $e=r-q$, come nella sensibilità mista del corso. Nella fase semplice
 l'ingresso esterno è il solo riferimento, $w=r$, e le uscite pesate
 sono $z=[W_e(r-q);\,W_uu]$. Per il 1-DoF la mappa è
-$[W_1S;\,W_2KS]$; per i controllori 2-DoF è la stessa
-interconnessione con riferimento e misura separati. La verifica NP e
+$[W_1S;\,W_2KS]$. Per i controllori 2-DoF, $u=K_rr-K_yq$, è la stessa
+interconnessione con riferimento e misura separati, ma la mappa diventa
+$[W_1(I-(I+GK_y)^{-1}GK_r);\,W_2(I+K_yG)^{-1}K_r]$: il peso $W_1$ agisce
+sull'errore di inseguimento, che non coincide con la sensibilità
+$(I+GK_y)^{-1}$ dell'anello di retroazione. La verifica NP e
 RP del Capitolo~\ref{cap:mu} usa esattamente questa mappa. La fase
 completa (Capitolo~\ref{cap:completa}) aggiunge $d$ e il rumore $n$.
 
