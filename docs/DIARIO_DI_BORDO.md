@@ -3423,3 +3423,15 @@ Richiesta di Valerio: rileggere la traccia (LQG e LQGI non vanno sottoposti a mu
 - Presentazione: modifiche minime sulle slide esistenti (pesi, H∞ senza Mo, D–K, quadro degli esiti, impianti, RAS, conclusioni), slide 16 dedicata al punto 4, nuova slide 23 sul caso completo (32 slide, 26 principali). Discorso e note del relatore aggiornati; `sincronizza_note_esame.py` portato a 32 note.
 - Quality gate: relazione PASS (compilazione), note PASS (`--check`). Stato PARTIAL: in attesa di revisione del gruppo.
 - 04.12.2026 sera: aggiunta in appendice la slide 31 "Perché la D–K su A si bloccava" (17 contro 8 occorrenze, μ fermo a 19.6 contro discesa a 0.799), con note; presentazione a 33 slide (26 principali, 7 di approfondimento), note sincronizzate.
+
+## 2026-12-05 — Incoerenze corrette e discorso completo nelle note
+
+Richiesta di Valerio: correggere le incoerenze emerse dall'analisi critica e inserire nelle note della presentazione un discorso completo, scorrevole e semplice da memorizzare, che anticipi le domande del docente, senza vincolo di durata.
+
+- Date: elaborato del 05.12.2026 in `README.md` e nel frontespizio della relazione; slide del titolo "Dicembre 2026".
+- `Esame/README.md`: `confronto_robusto_r` riguarda cinque controllori (Hinf1, Hinf2, PID, Mu_A, Mu_B), non sette.
+- PowerPoint: corretti i numeri di pagina memorizzati delle slide 20–23 e 31–33 (il campo numero mostrava valori della vecchia numerazione).
+- `presentation/Presentazione_orale.txt` riscritto: un discorso unico per slide (non più nucleo/approfondimento/se chiedono), in frasi brevi, con le risposte alle domande probabili inserite nel parlato. Circa 7800 parole per le slide 1–26 (stima 62 minuti a 125 parole/minuto); la traccia indica 20 minuti, durata da concordare. Numeri ripresi dai CSV delle campagne del 04.12.2026 e dal discorso precedente; nessun nuovo risultato.
+- `tools/sincronizza_note_esame.py`: il testo di ogni slide può occupare più righe; ogni riga diventa un paragrafo delle note, la riga "Relatore" in grassetto.
+- Versione impaginata del discorso in `presentation/ristrutturata/Discorso_presentazione.docx/.pdf`.
+- Quality gate: note PASS (`--check`, 33 note, copie identiche), relazione ricompilata. Stato PARTIAL: in attesa di revisione del gruppo.

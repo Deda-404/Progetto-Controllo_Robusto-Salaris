@@ -28,7 +28,7 @@ NS = {"p": "http://schemas.openxmlformats.org/presentationml/2006/main",
       "rel": "http://schemas.openxmlformats.org/package/2006/relationships"}
 PATTERN = re.compile(
     r"^SLIDE (\d+) — ([^\n]*)\nStudente: [^\n]*\nTempo previsto: [^\n]*\n"
-    r"Testo da pronunciare:\n([^\n]+)", re.M
+    r"Testo da pronunciare:\n(.+?)(?=\n\n|\n*\Z)", re.M | re.S
 )
 
 
@@ -68,8 +68,10 @@ def body_shape(xml):
 
 
 def note_text(xml):
-    return "".join(t.text or "" for t in
-                   body_shape(xml).findall("./p:txBody//a:t", NS))
+    """Testo delle note: un paragrafo per riga."""
+    paragraphs = body_shape(xml).findall("./p:txBody/a:p", NS)
+    return "\n".join("".join(t.text or "" for t in p.findall(".//a:t", NS))
+                     for p in paragraphs)
 
 
 def replace_body(xml, text):
@@ -83,12 +85,16 @@ def replace_body(xml, text):
         shape = match.group()
         if not re.search(r'<p:ph\b[^>]*\btype="body"', shape):
             return shape
-        new_body = (
-            '<p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r>'
-            '<a:rPr lang="it-IT" dirty="0"/><a:t>' + escape(text) +
-            '</a:t></a:r><a:endParaRPr lang="it-IT" dirty="0"/>'
-            '</a:p></p:txBody>'
-        )
+        # Un paragrafo delle note per ogni riga del discorso; la prima
+        # riga (Relatore) in grassetto.
+        paras = []
+        for i, line in enumerate(text.split("\n")):
+            bold = ' b="1"' if i == 0 else ''
+            paras.append('<a:p><a:r><a:rPr lang="it-IT"' + bold +
+                         ' dirty="0"/><a:t>' + escape(line) +
+                         '</a:t></a:r></a:p>')
+        new_body = ('<p:txBody><a:bodyPr/><a:lstStyle/>' + "".join(paras) +
+                    '</p:txBody>')
         result, count = re.subn(r"<p:txBody>.*?</p:txBody>",
                                 lambda _: new_body, shape, flags=re.S)
         if count != 1:

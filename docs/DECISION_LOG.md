@@ -2615,3 +2615,8 @@ LQG e Mu_B passano ora NP sul riferimento. Entrambi soddisfano RS in A e B. Solo
 - Decisione: la mu-analysis (NP/RS/RP su A e B) si applica a Hinf1, Hinf2, PID, Mu_A e Mu_B; LQG e LQGI sono valutati con prove nominali, impianti campione e RAS.
 - Motivazione: lettura della traccia confermata da Valerio; il punto 4 confronta i margini dei controllori H∞ con quelli D–K.
 - Presentazione: focus sul caso semplice, una sola slide sul caso completo. Stato: proposta, in attesa di revisione del gruppo.
+
+## 2026-12-05 — Discorso unico per slide nelle note
+- Decisione: le note di ogni slide contengono il discorso completo da pronunciare, senza blocchi separati per nucleo, approfondimento e domande; la durata non è vincolante (scelta di Valerio).
+- Motivazione: un testo fluido e omogeneo che risponde in anticipo alle domande probabili è più facile da memorizzare e da esporre.
+- Conseguenze: parlato stimato circa 62 minuti contro i 20 indicati dalla traccia; la durata va concordata con il docente o il testo va accorciato in prova. Stato: proposta, in attesa di revisione del gruppo.
