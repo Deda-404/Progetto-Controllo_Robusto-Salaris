@@ -63,9 +63,9 @@ ampiezza ammessa.
 \subsection{Una LFT con meno ripetizioni, a parità di modello}
 \label{sec:lft-ridotta}
 Un parametro reale può comparire più volte nel blocco $\Delta$:
-dipende da come il modello è scritto, non dalla fisica. Nella prima
-scrittura $m_2$, $\omega_{n1}$ e $\omega_{n2}$ comparivano cinque volte
-ciascuno, per 17 occorrenze in A. Abbiamo ridotto le ripetizioni senza
+dipende da come il modello è scritto, non dalla fisica. Nella scrittura
+diretta $m_2$, $\omega_{n1}$ e $\omega_{n2}$ compaiono cinque volte
+ciascuno, per 17 occorrenze in A. Riduciamo le ripetizioni senza
 cambiare il modello. Per la massa \texttt{simplify(\dots,'full')} trova
 una LFT con due occorrenze: all'equilibrio verticale $m_2$ entra
 nell'inerzia con rango uno e nella rigidezza gravitazionale con rango
@@ -75,11 +75,11 @@ $\omega_n$,
  \dot x_1=\omega_nx_2,\qquad \dot x_2=\omega_n(u-x_1-2\zeta x_2),
 \]
 così $\omega_n$ compare una volta per integratore invece che in
-$\omega_n^2$, $\omega_n^2$ e $2\zeta\omega_n$. A contiene ora
+$\omega_n^2$, $\omega_n^2$ e $2\zeta\omega_n$. A contiene così
 \FinOccorrenze\ occorrenze. Il codice confronta le risposte in
-frequenza della nuova scrittura con quella originale agli estremi
+frequenza della scrittura ridotta con quella diretta agli estremi
 degli intervalli e si ferma se differiscono; lo scarto osservato è
-dell'ordine di $10^{-15}$. La riduzione è stata decisiva per la D--K
+dell'ordine di $10^{-15}$. La riduzione è decisiva per la D--K
 (Sezione~\ref{sec:dk}).
 
 \section{Lo schema \texorpdfstring{$N$--$\Delta$}{N--Delta}}
@@ -281,15 +281,14 @@ A e una sulla B, con gli stessi pesi; \texttt{musyn} si ferma quando
 il picco smette di migliorare e restituisce il controllore con picco
 minimo.
 
-Con la prima scrittura della LFT, a 17 occorrenze, la D--K su A
-partita da $D=I$ restava ferma: il primo passo $H_\infty$, dominato dai
-canali d'incertezza non scalati e molto sbilanciati, restituiva un
-controllore che quasi non inseguiva il riferimento, con picco
+Con la scrittura diretta della LFT, a 17 occorrenze, la D--K su A
+partita da $D=I$ resta ferma: il primo passo $H_\infty$, dominato dai
+canali d'incertezza non scalati e molto sbilanciati, restituisce un
+controllore che quasi non insegue il riferimento, con picco
 $\mu\approx W_e(0)=20$, e le scalature stimate su quel controllore non
-permettevano di uscirne. Il blocco non dipendeva dai pesi (si
-ripresentava con quelli precedenti, a $\mu\approx W_e(0)$) né dal
-numero di iterazioni o dall'ordine degli scaling. Con la LFT ridotta
-della Sezione~\ref{sec:lft-ridotta} la prima iterazione su A parte già
+permettono di uscirne; il blocco non dipende dal numero di iterazioni
+né dall'ordine degli scaling. Per questo usiamo la LFT ridotta della
+Sezione~\ref{sec:lft-ridotta}, con cui la prima iterazione su A parte
 da \FinDkPrimoA.
 
 Nella Tabella~\ref{tab:cap9-dk}, il picco $\mu$ è la stima superiore
