@@ -14,7 +14,7 @@ Esame/
 ## Come si usa
 
 1. In MATLAB selezionare `Esame/Matlab` come *Current Folder* e scrivere `run_all` (modalità rapida, pochi minuti; log in `risultati/esecuzione_rapida.txt`).
-2. `run_all('completa')` rigenera davvero tutto, comprese le due D–K e i 20 collaudi Simulink (circa 35 minuti in R2026a).
+2. `run_all('completa')` rigenera davvero tutto, comprese le due D–K e i 20 collaudi di esecuzione Simulink (circa 35 minuti in R2026a).
 3. Test unitari: `runtests('test/seaFinaleTest.m')` dalla stessa cartella.
 4. Ogni modello in `Simulink/` si apre e si avvia con *Run*: la callback `InitFcn` carica da sola modello e controllori da `Matlab/risultati/`. Le cartelle `Matlab` e `Simulink` devono restare affiancate.
 
@@ -84,7 +84,7 @@ Toolbox richiesti: Control System, Robust Control, Simulink; per `LQG_linear_sim
 | `dieci_impianti.csv` | Metriche temporali (assestamento, sovraelongazione, errore, cross-coupling) sui dieci impianti. |
 | `rumore.csv` | Effetto del rumore encoder su comando e posizione per ogni controllore. |
 | `nonlineare.csv`, `massa_nonlineare.csv` | Prove sul modello non lineare: tracking, disturbo e variazione di m2. |
-| `simulink.csv` | Esito dei 20 collaudi dei modelli Simulink. |
+| `simulink.csv` | Esito dei 20 collaudi di esecuzione dei modelli Simulink (2 s, stati e Scope finiti). PASS non certifica stabilità né specifiche: la colonna `massimoScope` arriva oltre 10⁶ N m per Mu_B nella fase semplice. |
 | `verifiche.csv`, `riassunto_numerico.json` | Esito degli 8 controlli scientifici e riepilogo dei numeri principali. |
 | `esecuzione_fase1.txt`, `esecuzione_fase2.txt` | Log della campagna completa del 30.11.2026 (MATLAB R2026a). |
 | `esecuzione_rapida.txt` | Log dell'ultima esecuzione di `run_all` in modalità rapida. |

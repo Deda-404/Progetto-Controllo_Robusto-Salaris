@@ -12,8 +12,11 @@ function risultati=collaudo_simulink(nomeModello)
 %   collaudo_simulink  (senza argomenti, usato da run_all('completa'))
 %       simula ogni modello per 2 s sul nominale e sul primo impianto
 %       campionato, controlla che stati e Scope siano finiti e salva
-%       Matlab/risultati/simulink.csv. E un test di esecuzione: RS/RP e specifiche
-%       sono valutate negli script MATLAB.
+%       Matlab/risultati/simulink.csv. E un test di esecuzione: PASS
+%       significa solo che la simulazione arriva a 2 s con stati e Scope
+%       finiti. Non certifica stabilita, RS/RP ne specifiche temporali
+%       (nella fase semplice i rami mu passano con Scope oltre 1e5-1e6
+%       N m); queste sono valutate negli script MATLAB.
 % Gli SLX non vengono mai salvati: le modifiche (massa m2 dei blocchi
 % MATLAB Function, sistema Gact dei drive) restano in memoria.
 if nargin==0,nomeModello="";end
