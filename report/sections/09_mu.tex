@@ -68,8 +68,9 @@ diretta $m_2$, $\omega_{n1}$ e $\omega_{n2}$ compaiono cinque volte
 ciascuno, per 17 occorrenze in A. Riduciamo le ripetizioni senza
 cambiare il modello. Per la massa \texttt{simplify(\dots,'full')} trova
 una LFT con due occorrenze: all'equilibrio verticale $m_2$ entra
-nell'inerzia con rango uno e nella rigidezza gravitazionale con rango
-due. Per ciascun drive il secondo ordine è scritto raccogliendo
+nell'inerzia (con rango uno) e nella rigidezza gravitazionale (con rango
+due), ma soltanto nelle due equazioni dei link; la parte che dipende da
+$m_2$ ha quindi rango due complessivo e bastano due ripetizioni. Per ciascun drive il secondo ordine è scritto raccogliendo
 $\omega_n$,
 \[
  \dot x_1=\omega_nx_2,\qquad \dot x_2=\omega_n(u-x_1-2\zeta x_2),

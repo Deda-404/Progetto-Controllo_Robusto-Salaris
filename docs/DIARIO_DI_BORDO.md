@@ -3448,3 +3448,7 @@ Valerio ha riportato tre criticità da una revisione esterna della PR. Verifica 
 ## 2026-12-05 — Significato dei collaudi Simulink
 
 Criticità dalla revisione esterna (fondata): il collaudo Simulink 20/20 PASS verifica solo che la simulazione arrivi a 2 s con stati e Scope finiti; nella fase semplice `simulink.csv` riporta PASS con `massimoScope` 2.9e5 (Mu_A) e 1.17e6 N m (Mu_B). Resa esplicita la distinzione fra collaudo di esecuzione e verifica di stabilità/prestazioni in Capitolo 10 (sezione Simulink) e 13, `collaudo_simulink.m`, `Esame/README.md`, slide 22 e discorso, descrizione della PR. Relazione ricompilata (90 pagine), note PASS.
+
+## 2026-12-05 — Rianalisi completa della PR
+
+Rilettura critica di codice, CSV, relazione, slide e discorso. Numeri di slide e discorso ricontrollati sui CSV delle due fasi (dieci impianti, rumore, RAS, margini): coerenti. Correzioni testuali: margine RP di Hinf2 non nullo ma non garantito (intervallo [0, 0.42] su A e [0, 0.28] su B, limite superiore dato da RS) in slide 16 e discorso; motivazione delle due occorrenze di m2 (rango complessivo due, solo equazioni dei link) in Capitolo 9, `modello_sea.m` e discorso; RAS di Hinf2 nella fase completa (14/15) nel Capitolo 12; comando sotto rumore di Mu_B "quasi un milione" nel discorso. Restano limiti che richiedono nuove campagne MATLAB (disturbo non normalizzato, riduzione d'ordine, ritardo esatto al posto di Padé, saturazioni).

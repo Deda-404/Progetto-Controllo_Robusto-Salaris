@@ -42,8 +42,9 @@ Cm=[I zeros(2,6);zeros(2,4) I Z];  % seleziona q e theta
 % ss costruisce il modello in spazio di stato; con matrici incerte
 % restituisce un modello incerto (uss) che dipende da m2.
 % simplify(...,'full') cerca la LFT con il minimo numero di ripetizioni di
-% m2: nell'equilibrio M dipende da m2 con rango 1 e Kg con rango 2, quindi
-% bastano 2 occorrenze invece delle 5 della costruzione diretta. Il modello
+% m2: nell'equilibrio M dipende da m2 con rango 1 e Kg con rango 2, ma
+% entrambe agiscono solo sulle 2 equazioni dei link: la parte che dipende
+% da m2 ha rango 2 e bastano 2 occorrenze invece delle 5 dirette. Il modello
 % e lo stesso (verificato su tutto l'intervallo di m2); cambia solo la
 % dimensione del blocco Delta, che rende piu agevole la D-K.
 diretta=ss(Au,[Btau Bdu],Cm,zeros(4));
