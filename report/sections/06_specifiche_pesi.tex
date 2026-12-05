@@ -57,7 +57,7 @@ e D--K e le relative verifiche NP/RP usano questa mappa,
  \qquad d=0,\quad n=0 .
 \]
 Nella \emph{fase completa} aggiungiamo agli ingressi esterni la coppia
-di disturbo $d$ sui link e il rumore degli encoder, normalizzato e
+di disturbo $d$ sui link e il rumore degli encoder,
 pesato da $W_n$, con misura $y=q+W_nn$,
 \[
  T_{zw}:\ w=[r;d;n]\longmapsto z .
@@ -124,21 +124,12 @@ completa.}
 
 Nella fase completa il rumore è pesato da $W_n=\sigma_y/r_0=0.05^\circ/5^\circ=0.01$,
 il rapporto fra la deviazione standard degli encoder e l'ampiezza del
-gradino. La normalizzazione è relativa. Nella pianta generalizzata il
-riferimento entra in radianti senza peso, il rumore come segnale
-normalizzato $n$ e la misura è $y=q+W_nn$: un'unità di $n$ vale
-$0.01$ rad, cioè un centesimo di un'unità di $r$. Il rapporto fra
-rumore e riferimento nel costo è quindi lo stesso fra le ampiezze
-delle prove, $\sigma_y=8.73\cdot10^{-4}$ rad e $r_0=8.73\cdot10^{-2}$
-rad. La norma $H_\infty$ tratta $n$ come un qualsiasi segnale di
-energia unitaria, non come la sequenza bianca campionata delle
-simulazioni: $W_n$ fissa un livello, non un modello stocastico, e il
-comando sotto rumore resta verificato con la prova dedicata. Il
-disturbo $d$ entra invece senza peso, in N\,m: con la stessa
-normalizzazione relativa al gradino avrebbe peso
-$d_0/r_0=0.5/0.0873\approx5.7$. Il disturbo è quindi meno pesato del
-riferimento rispetto alle ampiezze delle prove; è una scelta della
-fase completa che indichiamo come limite e come possibile variante. Con azione integrale, il rumore costante raggiunge l'errore
+gradino. Il rumore entra sulla misura e la mappa dal rumore alla
+posizione è la sensibilità complementare $T$: $W_n$ ha quindi lo stesso
+ruolo del peso $W_T$ nel termine $W_TT$ della sensibilità mista del
+corso, $N=[W_PS;\,W_TT;\,W_UKS]$, qui come peso costante. Il disturbo
+$d$ entra invece senza peso, in N\,m; non introduciamo scalature degli
+ingressi. Con azione integrale, il rumore costante raggiunge l'errore
 pesato con guadagno $W_e(0)W_n$; il vincolo $W_n<A_s$, verificato nel
 codice, mantiene questo contributo sotto la soglia unitaria. Un valore
 più alto, ad esempio $W_n=0.1$, renderebbe NP impossibile per

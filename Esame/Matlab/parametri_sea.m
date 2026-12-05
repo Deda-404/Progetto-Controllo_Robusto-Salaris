@@ -101,10 +101,9 @@ p.tolNominale=1e-8; p.marginePeso=1.02; p.eccessoPesoMax=1.6; % peso di incertez
 %   adottato (usaWt=false), nessun beneficio chiaro.
 % Wn: peso del rumore encoder nella pianta generalizzata, y = q + Wn*n,
 %   usato solo nella fase "completa". Wn = sigmaY/rAmp = 0.05/5 = 0.01:
-%   rumore reale rapportato all'ampiezza del riferimento. Normalizzazione
-%   relativa: r entra in rad senza peso, n e normalizzato, quindi
-%   un'unita di n vale 0.01 rad. Il disturbo d entra in N m senza peso
-%   (con la stessa normalizzazione sarebbe dAmp/rAmp ~ 5.7). Vincolo di
+%   rumore reale rapportato all'ampiezza del riferimento. Ha il ruolo del
+%   peso WT su T della mixed sensitivity (n -> q e T). Il disturbo d entra
+%   senza peso; nessuna scalatura degli ingressi. Vincolo di
 %   coerenza: con azione integrale T(0)=1, quindi il rumore arriva
 %   sull'errore pesato con guadagno We(0)*Wn = Wn/As, che deve essere < 1.
 %   Il valore precedente 0.1 dava 0.1/0.05 = 2 e rendeva NP impossibile

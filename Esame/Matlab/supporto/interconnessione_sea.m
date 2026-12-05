@@ -38,7 +38,7 @@ if p.usaWt
     blocchi{end+1}=Wt; z=[z,{'zt1','zt2'}];
 end
 opzioni=connectOptions('Simplify',false);
-% Rumore di misura nella sintesi: y = q + Wn*n (n normalizzato). Senza
+% Rumore di misura nella sintesi: y = q + Wn*n. Senza
 % questo ingresso un controllore 2-DoF vede r e q separatamente e il suo
 % guadagno misura -> comando ad alta frequenza non viene penalizzato.
 % Fase "semplice": solo il riferimento r (nessun disturbo, nessun rumore).

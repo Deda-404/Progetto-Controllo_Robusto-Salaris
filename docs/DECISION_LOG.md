@@ -2620,3 +2620,8 @@ LQG e Mu_B passano ora NP sul riferimento. Entrambi soddisfano RS in A e B. Solo
 - Decisione: le note di ogni slide contengono il discorso completo da pronunciare, senza blocchi separati per nucleo, approfondimento e domande; la durata non è vincolante (scelta di Valerio).
 - Motivazione: un testo fluido e omogeneo che risponde in anticipo alle domande probabili è più facile da memorizzare e da esporre.
 - Conseguenze: parlato stimato circa 62 minuti contro i 20 indicati dalla traccia; la durata va concordata con il docente o il testo va accorciato in prova. Stato: proposta, in attesa di revisione del gruppo.
+
+## 2026-12-05 — Nessuna scalatura degli ingressi della pianta generalizzata
+- Decisione: Wn = 0.01 resta come peso sul rumore (analogo a W_T su T); d resta senza peso; nessuna scalatura degli ingressi.
+- Motivazione: indicazione del docente riferita da Valerio (la scalatura aggiunge complessità non richiesta); Wn non è eliminabile (senza rumore in sintesi il comando delle D–K torna a 10⁵–10⁶ N m, con Wn = 1 NP impossibile, We(0)·Wn = 20).
+- Stato: adottata.

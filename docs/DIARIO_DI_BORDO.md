@@ -3452,3 +3452,7 @@ Criticità dalla revisione esterna (fondata): il collaudo Simulink 20/20 PASS ve
 ## 2026-12-05 — Rianalisi completa della PR
 
 Rilettura critica di codice, CSV, relazione, slide e discorso. Numeri di slide e discorso ricontrollati sui CSV delle due fasi (dieci impianti, rumore, RAS, margini): coerenti. Correzioni testuali: margine RP di Hinf2 non nullo ma non garantito (intervallo [0, 0.42] su A e [0, 0.28] su B, limite superiore dato da RS) in slide 16 e discorso; motivazione delle due occorrenze di m2 (rango complessivo due, solo equazioni dei link) in Capitolo 9, `modello_sea.m` e discorso; RAS di Hinf2 nella fase completa (14/15) nel Capitolo 12; comando sotto rumore di Mu_B "quasi un milione" nel discorso. Restano limiti che richiedono nuove campagne MATLAB (disturbo non normalizzato, riduzione d'ordine, ritardo esatto al posto di Padé, saturazioni).
+
+## 2026-12-05 — Nessuna scalatura degli ingressi
+
+Valerio riferisce che il docente ha indicato che la scalatura degli ingressi non è necessaria. Decisione: nessuna scalatura; Wn = 0.01 resta come peso sul rumore (ruolo del peso W_T su T della sensibilità mista), il disturbo d resta senza peso. Tolti dalla relazione (Capitoli 6 e 12), dal discorso, dai commenti di `parametri_sea.m` e `interconnessione_sea.m` e dalla descrizione della PR la "normalizzazione relativa" e il limite sul peso del disturbo (≈5.7) aggiunti in mattinata. Nessuna nuova campagna.
