@@ -199,7 +199,7 @@ che arrivano effettivamente al controllore.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{File:} \path{confronto_ras.m}.
-\lstinputlisting[firstline=92,lastline=93]{../Esame/Matlab/confronto_ras.m}
+\lstinputlisting[firstline=94,lastline=95]{../Esame/Matlab/confronto_ras.m}
 \end{minipage}\par\medskip
 
 Per $\dot x=Ax+Bv_k$ a ingresso costante vale
@@ -221,7 +221,7 @@ esterna resta applicata direttamente ai link.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{File:} \path{supporto/simula_sea.m}.
-\lstinputlisting[firstline=78,lastline=82]{../Esame/Matlab/supporto/simula_sea.m}
+\lstinputlisting[firstline=79,lastline=83]{../Esame/Matlab/supporto/simula_sea.m}
 \end{minipage}\par\medskip
 
 La similitudine numerica di $K$ migliora il condizionamento senza
@@ -229,14 +229,14 @@ cancellare stati. Il ritorno delle coordinate originali è importante
 per confrontare lo stato finale e non altera le traiettorie fisiche.
 
 \section{Lyapunov e sezione comune dello stato aumentato}
-La campagna disponibile usa quindici condizioni iniziali fisiche per
+La campagna usa quarantotto condizioni iniziali fisiche per
 controllore, con $\delta\theta=\delta q$, velocità e memorie nulle.
 Il solver classifica la coda finale e mantiene separati mancata
 convergenza, allontanamento osservato, timeout ed errore numerico.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
 \noindent\textbf{File:} \path{supporto/simula_sea.m}.
-\lstinputlisting[firstline=49,lastline=53]{../Esame/Matlab/supporto/simula_sea.m}
+\lstinputlisting[firstline=50,lastline=54]{../Esame/Matlab/supporto/simula_sea.m}
 \end{minipage}\par\medskip
 
 Il metodo di Lyapunov del Capitolo 10 è un approfondimento teorico:

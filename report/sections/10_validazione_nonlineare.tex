@@ -29,48 +29,85 @@ un sottolivello certificato numericamente. La campagna valuta invece
 punti iniziali specifici, dai quali si possono leggere le traiettorie
 e il relativo esito.
 
-\subsection{Come leggere le sezioni empiriche}
+\subsection{Partenze, orizzonte e criterio di convergenza}
 Gli assi della Figura~\ref{fig:ras-empirica} sono gli scostamenti iniziali
-dei due angoli dei link dalla verticale, in gradi. Per ciascuno dei
-raggi $5^\circ$, $15^\circ$ e $30^\circ$ proviamo cinque direzioni
-equidistanti, partendo dall'asse positivo del primo giunto.
-I motori sono spostati quanto i link ($\delta\theta=\delta q$), così
-la deformazione delle molle parte dal suo valore di equilibrio.
-Le velocità e gli stati incrementali dei drive e del controllore
-partono da zero. Si ottengono 15 condizioni per controllore con
-impianto nominale e orizzonte di 15 s.
+dei due angoli dei link dalla verticale, in gradi. Usiamo quattro
+distanze dall'equilibrio, $30^\circ$, $45^\circ$, $60^\circ$ e $90^\circ$,
+e per ciascuna dodici direzioni equidistanti, una ogni $30^\circ$ a
+partire dall'asse positivo del primo giunto: 48 condizioni iniziali per
+controllore. Sotto i $30^\circ$ tutti i controllori tornano
+all'equilibrio, quindi i raggi scelti si concentrano dove le regioni
+dei controllori si separano. I motori sono spostati quanto i link
+($\delta\theta=\delta q$), così la deformazione delle molle parte dal suo
+valore di equilibrio. Le velocità e gli stati incrementali dei drive e
+del controllore partono da zero. Riferimento, disturbo e rumore sono
+nulli, l'impianto è quello nominale e i controllori sono quelli della
+fase semplice.
 
-Per contare una convergenza osservata, nell'ultimo secondo campionato
-gli angoli di link e motori devono restare entro $0.5^\circ$,
-le velocità entro $0.5^\circ$/s e il comando incrementale entro
-0.05 N\,m. I quadrati indicano traiettorie che arrivano a 15 s senza
-rispettare il criterio. Le croci indicano un arresto per superamento
-delle soglie di posizione o velocità durante il moto. Timeout
-(limite di calcolo) ed errore numerico hanno categorie proprie,
-entrambe senza casi in questa campagna.
+Ogni prova dura 60 s. L'orizzonte deve contenere il transitorio più
+lento: il PID impiega circa 33 s a rientrare, mentre gli altri
+controllori si fermano entro 12 s. Una partenza è contata come
+convergente se, nell'ultimo secondo simulato, gli angoli di link e motori
+restano entro $0.5^\circ$ dall'equilibrio, le velocità entro
+$0.5^\circ$/s e il comando incrementale entro 0.05 N\,m: il sistema deve
+quindi essere tornato fermo alla postura verticale, a meno di una
+tolleranza numerica. La simulazione viene interrotta come allontanamento
+osservato solo se l'angolo di un link supera $4\pi$ rad, cioè due giri.
+Non poniamo limiti su velocità, angoli dei motori o comando, coerentemente
+con un modello senza saturazioni: la RAS descrive la dinamica
+dell'anello chiuso, non i limiti fisici dei drive, che andrebbero
+introdotti con una saturazione esplicita. Timeout (limite di calcolo) ed
+errore numerico hanno categorie proprie.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth]{figures/definitiva/ras.png}
-\caption{Sezioni della RAS. I segni indicano le condizioni iniziali
-(cerchi verdi per convergenza, quadrati rossi per mancata convergenza,
-croci rosse per allontanamento osservato). Le curve grigie seguono
-gli angoli durante il moto. Il punto nero è la postura di equilibrio.}
+\caption{Sezioni della RAS, fase semplice: 48 condizioni iniziali per
+controllore (4 raggi, 12 direzioni), orizzonte 60 s. Cerchi verdi:
+convergenza; croci rosse: allontanamento osservato. Le curve grigie seguono
+gli angoli dei link durante il moto, il punto nero è la postura di
+equilibrio e il cerchio tratteggiato è il raggio entro cui convergono
+tutte le direzioni provate.}
 \label{fig:ras-empirica}
 \end{figure}
 \input{generated/finale_ras.tex}
 
-LQG, LQGI, Hinf1 e Hinf2 convergono in tutte le 15 condizioni.
-Mu\_A ha \FinMuADiv\ arresti per allontanamento e Mu\_B
-\FinMuBDiv: le soglie di arresto sono $4\pi$ rad e 1000 rad/s in modulo
-per angoli incrementali e velocità, e i casi interessati sono quelli a
-$30^\circ$ (\texttt{ras.csv}). La garanzia $\mu$ riguarda il modello
-linearizzato con le incertezze dichiarate e non si estende a scostamenti
-così ampi dalla verticale. Nel PID tutte le \FinPIDNonConv\ traiettorie
-raggiungono l'orizzonte senza soddisfare il criterio finale; l'esito può
-dipendere anche da un transitorio lento.
+\subsection{Lettura dei risultati}
+Fino a $30^\circ$ tutti i sette controllori tornano all'equilibrio da
+ogni direzione. Oltre, le regioni si separano
+(Tabella~\ref{tab:ras}). Nessuna partenza termina con mancata
+convergenza: ogni prova o rientra entro l'orizzonte o si allontana.
+
+LQG e LQGI convergono in tutte le 48 condizioni. Misurano anche gli
+angoli dei motori e smorzano bene il modo elastico fra rotore e link
+(70--80 rad/s), che nella linearizzazione in anello chiuso ha
+smorzamento 0.20; rientrano entro 1.4 e 3.3 s.
+
+Hinf1 e Mu\_B convergono in tutte le direzioni fino a $60^\circ$. A
+$90^\circ$ Hinf1 perde le partenze vicine all'asse di $\delta q_2$ e alle
+diagonali, mentre tiene quelle lungo $\delta q_1$; Mu\_B perde solo due
+direzioni. Hinf1 ha il transitorio più lungo dopo il PID (12 s), perché
+il modo elastico resta poco smorzato (0.009).
+
+Hinf2 e Mu\_A convergono in tutte le direzioni fino a $45^\circ$.
+Hinf2 ha la regione più stretta oltre questa distanza (4 direzioni su 12
+a $60^\circ$, nessuna a $90^\circ$); Mu\_A conserva le partenze lungo $\delta q_2$ e perde quelle
+con ampio scostamento del primo giunto.
+
+Il PID converge da tutte le direzioni a $30^\circ$ ma è il più lento: il
+modo elastico ha smorzamento 0.004 e le oscillazioni si estinguono in
+circa 33 s. Misura solo gli angoli dei link e, con pochi parametri, non
+smorza la molla. Anche la sua regione è allungata lungo $\delta q_2$: lo
+scostamento del primo giunto, che sostiene il peso di entrambi i link,
+è il più difficile da recuperare.
+
+La garanzia $\mu$ riguarda il modello linearizzato con le incertezze
+dichiarate e non si estende a scostamenti così ampi dalla verticale; per
+questo i controllori D--K non hanno necessariamente la regione più ampia.
 I punti verdi documentano il ritorno alla verticale nelle condizioni
 provate. Fra un punto e l'altro, o cambiando velocità iniziale,
-massa o ritardi, la convergenza rimane da verificare.
+massa o ritardi, la convergenza rimane da verificare: il raggio indicato
+dipende anche dalle direzioni scelte ed è una stima, non una regione
+certificata.
 
 \section{Prove di movimento e di coppia}
 Partiamo dall'equilibrio per tutte le prove di 12 s. Nel tracking,

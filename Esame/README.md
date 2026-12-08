@@ -71,7 +71,7 @@ Toolbox richiesti: Control System, Robust Control, Simulink; per `LQG_linear_sim
 | `sintesi_hinf.mat` | Controllori Hinf1, Hinf2 e PID. |
 | `sintesi_mu.mat` | Controllori Mu_A e Mu_B ottenuti con la D–K. |
 | `confronto_robusto_r.mat`, `.csv` | Esiti NS/NP/RS/RP dei cinque controllori sottoposti alla µ-analysis (Hinf1, Hinf2, PID, Mu_A, Mu_B) sulle famiglie A e B. |
-| `ras.mat`, `ras.csv` | Traiettorie ed esiti delle 105 prove di regione di attrazione. |
+| `ras.mat`, `ras.csv` | Traiettorie ed esiti delle 336 prove di regione di attrazione (48 per controllore). |
 | `candidati_massa.csv` | Confronto dei valori di massa m2 considerati per il link 2. |
 | `sensibilita_attuatori.csv` | Effetto delle variazioni di ωn e del ritardo del drive sulla risposta. |
 | `candidati_ritardo.csv` | Tolleranze del ritardo e scarto additivo/di fase corrispondente. |

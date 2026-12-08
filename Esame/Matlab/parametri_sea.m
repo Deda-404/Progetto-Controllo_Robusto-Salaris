@@ -62,17 +62,18 @@ p.rwn=.15; p.rritardo=.20; % incertezze relative: wn +-15%, td +-20%
 %% Griglie di frequenza e di tempo
 p.omega=logspace(-3,4,601);   % [rad/s] griglia per risposte in frequenza
 p.tempo=(0:.002:12)';         % [s] prove lineari e non lineari
-p.rasTempo=(0:.02:15)';       % [s] orizzonte della RAS empirica
+p.rasTempo=(0:.02:60)';       % [s] orizzonte della RAS empirica (il PID rientra in circa 33 s)
 p.tempoRumore=(0:.002:4)';    % [s] prova di rumore, passo 2 ms
 
-%% RAS empirica: 15 condizioni iniziali (3 raggi x 5 direzioni)
-p.rasRaggi=deg2rad([5 15 30]);         % [rad] distanza dall'equilibrio
-p.rasDirezioni=(0:4)'*2*pi/5;          % [rad] direzioni nel piano (dq1,dq2)
+%% RAS empirica: 48 condizioni iniziali (4 raggi x 12 direzioni)
+p.rasRaggi=deg2rad([30 45 60 90]);     % [rad] distanza dall'equilibrio
+p.rasDirezioni=(0:11)'*2*pi/12;        % [rad] direzioni nel piano (dq1,dq2), ogni 30 gradi
 p.rasPosTol=deg2rad(.5); p.rasVelTol=deg2rad(.5); % tolleranze di convergenza
-p.timeout=30;          % [s] tempo di calcolo massimo per singola simulazione
+p.timeout=120;         % [s] tempo di calcolo massimo per singola simulazione
 p.limiteNumerico=1e8;  % soglia oltre la quale lo stato e considerato non numerico
 p.rasUTol=.05;         % [N m] comando residuo ammesso a convergenza
-p.sogliaPosizione=4*pi; p.sogliaVelocita=1000; % [rad], [rad/s] divergenza osservata
+p.sogliaPosizione=4*pi; % [rad] angolo di un link oltre due giri: divergenza osservata
+                       % (nessun limite su velocita o comando: il modello non ha saturazioni)
 
 %% Opzioni di sintesi
 p.dkIterazioni=20; % iterazioni massime D-K, come in DK_Iteration_musyn del corso
