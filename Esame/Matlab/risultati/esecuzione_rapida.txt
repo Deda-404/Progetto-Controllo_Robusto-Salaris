@@ -1,4 +1,4 @@
-SEA - rapida - MATLAB 26.1.0.3312084 (R2026a) Update 4 - seed 20261101
+SEA - rapida - fase completa - MATLAB 26.1.0.3312084 (R2026a) Update 4 - seed 20261101
 
 --- modello_sea ---
     Massa2kg    RapportoNominale     M11      NormaKg
@@ -67,45 +67,37 @@ CARICATI DALLA CAMPAGNA COMPLETA, nessuna nuova sintesi
     Controllore    Ordine     NS      NormaComune    GuadagnoRumoreComando
     ___________    ______    _____    ___________    _____________________
 
-    "Hinf1"          18      true        2.1309                270.6      
-    "Hinf2"          22      true      0.031204           1.6841e+08      
-    "PID_nuovo"       4      true       0.82662           2.5485e+05      
+    "Hinf1"          18      true         1.469             321.89        
+    "Hinf2"          18      true       0.72135             2278.6        
+    "PID_nuovo"       4      true        1.2725             6486.3        
 
 
 --- progetto_mu ---
 D-K A/B CARICATE da esecuzione validata; non risintetizzate.
 Analisi A/B sul solo riferimento caricata. Verifica nominale in corso.
-Post-analisi LQG / A_parametrico / Tzr_v1
-Post-analisi LQG / B_concentrato / Tzr_v1
-Post-analisi LQGI / A_parametrico / Tzr_v1
-Post-analisi LQGI / B_concentrato / Tzr_v1
-Post-analisi Hinf1 / A_parametrico / Tzr_v1
-Post-analisi Hinf1 / B_concentrato / Tzr_v1
-Post-analisi Hinf2 / A_parametrico / Tzr_v1
-Post-analisi Hinf2 / B_concentrato / Tzr_v1
-Post-analisi PID / A_parametrico / Tzr_v1
-Post-analisi PID / B_concentrato / Tzr_v1
-Post-analisi Mu_A / A_parametrico / Tzr_v1
-Post-analisi Mu_A / B_concentrato / Tzr_v1
-Post-analisi Mu_B / A_parametrico / Tzr_v1
-Post-analisi Mu_B / B_concentrato / Tzr_v1
-    Controllore                Sintesi                     Analisi        Ordine     NS      NormaNominaleR    NP_r     RS_lower    RS_upper          RS           RP_r_lower    RP_r_upper         RP_r             MetodoRP       FrequenzaCritica    NormaNominaleRD     Mappa  
-    ___________    ________________________________    _______________    ______    _____    ______________    _____    ________    ________    _______________    __________    __________    _______________    ______________    ________________    _______________    ________
+Post-analisi Hinf1 / A_parametrico / Tzrdn_v1
+Post-analisi Hinf1 / B_concentrato / Tzrdn_v1
+Post-analisi Hinf2 / A_parametrico / Tzrdn_v1
+Post-analisi Hinf2 / B_concentrato / Tzrdn_v1
+Post-analisi PID / A_parametrico / Tzrdn_v1
+Post-analisi PID / B_concentrato / Tzrdn_v1
+Post-analisi Mu_A / A_parametrico / Tzrdn_v1
+Post-analisi Mu_A / B_concentrato / Tzrdn_v1
+Post-analisi Mu_B / A_parametrico / Tzrdn_v1
+Post-analisi Mu_B / B_concentrato / Tzrdn_v1
+    Controllore                Sintesi                     Analisi        Ordine     NS      NormaNominaleR    NP_r     RS_lower    RS_upper      RS      RP_r_lower    RP_r_upper     RP_r        MetodoRP       FrequenzaCritica    NormaNominaleRD      Mappa   
+    ___________    ________________________________    _______________    ______    _____    ______________    _____    ________    ________    ______    __________    __________    ______    ______________    ________________    _______________    __________
 
-      "LQG"        "Sintesi nominale della traccia"    "A_parametrico"      14      true         0.84217       true       1.5116      1.5665    "PASS"              0.98509         1.1764     "INCONCLUDENTE"    "robgain"              57.821              3.0782        "Tzr_v1"
-      "LQG"        "Sintesi nominale della traccia"    "B_concentrato"      14      true         0.84217       true       1.2863      1.2889    "PASS"               1.1494         1.1517     "PASS"             "robgain"              43.858              3.0782        "Tzr_v1"
-      "LQGI"       "Sintesi nominale della traccia"    "A_parametrico"      16      true         0.61805       true       1.4373      1.4926    "PASS"               1.4385         1.4912     "PASS"             "robgain"              58.525               0.667        "Tzr_v1"
-      "LQGI"       "Sintesi nominale della traccia"    "B_concentrato"      16      true         0.61805       true       1.2148      1.2173    "PASS"               1.2106          1.213     "PASS"             "robgain"              43.202               0.667        "Tzr_v1"
-      "Hinf1"      "Sintesi nominale della traccia"    "A_parametrico"      18      true          2.0754       false      1.4101      1.4366    "PASS"                    0              0     "FAIL"             "NP_FAIL"              78.867              2.1309        "Tzr_v1"
-      "Hinf1"      "Sintesi nominale della traccia"    "B_concentrato"      18      true          2.0754       false      1.0146      1.0168    "PASS"                    0              0     "FAIL"             "NP_FAIL"              78.965              2.1309        "Tzr_v1"
-      "Hinf2"      "Sintesi nominale della traccia"    "A_parametrico"      22      true        0.031149       true     0.046226    0.045348    "INCONCLUDENTE"           0       0.045348     "FAIL"             "LIMITE_DA_RS"         62.833            0.031204        "Tzr_v1"
-      "Hinf2"      "Sintesi nominale della traccia"    "B_concentrato"      22      true        0.031149       true     0.036848    0.036922    "FAIL"                    0       0.036922     "FAIL"             "LIMITE_DA_RS"          63.32            0.031204        "Tzr_v1"
-      "PID"        "Sintesi nominale della traccia"    "A_parametrico"       4      true         0.78786       true      0.23051     0.23434    "FAIL"                    0        0.23434     "FAIL"             "LIMITE_DA_RS"         18.493             0.82662        "Tzr_v1"
-      "PID"        "Sintesi nominale della traccia"    "B_concentrato"       4      true         0.78786       true      0.17002     0.17037    "FAIL"                    0        0.17037     "FAIL"             "LIMITE_DA_RS"         18.537             0.82662        "Tzr_v1"
-      "Mu_A"       "D-K su A"                          "A_parametrico"     352      true          1.1028       false      1.5372       1.546    "PASS"                    0              0     "FAIL"             "NP_FAIL"              75.657              1.1053        "Tzr_v1"
-      "Mu_A"       "D-K su A"                          "B_concentrato"     352      true          1.1028       false      1.2569      1.2594    "PASS"                    0              0     "FAIL"             "NP_FAIL"              82.663              1.1053        "Tzr_v1"
-      "Mu_B"       "D-K su B"                          "A_parametrico"     100      true         0.31211       true       1.9956      2.0791    "PASS"               1.9583         2.0792     "PASS"             "robgain"              62.245             0.34659        "Tzr_v1"
-      "Mu_B"       "D-K su B"                          "B_concentrato"     100      true         0.31211       true       1.6003      1.6035    "PASS"               1.5803         1.5835     "PASS"             "robgain"              40.569             0.34659        "Tzr_v1"
+      "Hinf1"      "Sintesi nominale della traccia"    "A_parametrico"      18      true         1.4843        false     0.57703    0.57861     "FAIL"           0             0      "FAIL"    "NP_FAIL"              70.313               1.469        "Tzrdn_v1"
+      "Hinf1"      "Sintesi nominale della traccia"    "B_concentrato"      18      true         1.4843        false     0.43987    0.44078     "FAIL"           0             0      "FAIL"    "NP_FAIL"              69.854               1.469        "Tzrdn_v1"
+      "Hinf2"      "Sintesi nominale della traccia"    "A_parametrico"      18      true        0.72144        true      0.12841    0.12902     "FAIL"           0       0.12902      "FAIL"    "LIMITE_DA_RS"         70.378             0.72135        "Tzrdn_v1"
+      "Hinf2"      "Sintesi nominale della traccia"    "B_concentrato"      18      true        0.72144        true     0.096285    0.09651     "FAIL"           0       0.09651      "FAIL"    "LIMITE_DA_RS"         69.695             0.72135        "Tzrdn_v1"
+      "PID"        "Sintesi nominale della traccia"    "A_parametrico"       4      true         1.2729        false     0.37137    0.37244     "FAIL"           0             0      "FAIL"    "NP_FAIL"              17.517              1.2725        "Tzrdn_v1"
+      "PID"        "Sintesi nominale della traccia"    "B_concentrato"       4      true         1.2729        false     0.26933    0.26988     "FAIL"           0             0      "FAIL"    "NP_FAIL"              17.458              1.2725        "Tzrdn_v1"
+      "Mu_A"       "D-K su A"                          "A_parametrico"     230      true        0.82903        true       1.8545     1.8581     "PASS"      1.5212        1.5243      "PASS"    "robgain"              56.392              0.8289        "Tzrdn_v1"
+      "Mu_A"       "D-K su A"                          "B_concentrato"     230      true        0.82903        true       1.2054     1.2079     "PASS"     0.90881       0.91063      "FAIL"    "robgain"              39.713              0.8289        "Tzrdn_v1"
+      "Mu_B"       "D-K su B"                          "A_parametrico"      92      true        0.80658        true       1.9522     2.0149     "PASS"      1.6325        1.6395      "PASS"    "robgain"              64.522             0.80575        "Tzrdn_v1"
+      "Mu_B"       "D-K su B"                          "B_concentrato"      92      true        0.80658        true       1.7962     1.7998     "PASS"      1.4934        1.4964      "PASS"    "robgain"               37.55             0.80575        "Tzrdn_v1"
 
 
 --- confronto_ras ---
