@@ -23,8 +23,8 @@ Servono i toolbox Control System, Robust Control e Simulink; il DSP System Toolb
 ## Elaborati
 
 - `Progetto_CR_Relazione_finale.pdf`: la relazione completa, dal modello e dalle incertezze fino alla sintesi dei controllori, alla µ-analysis e al confronto finale.
-- `Progetto_CR_Presentazione.pptx`: la presentazione che porteremo all'esame. Le ultime tre slide sono nascoste: le teniamo come appendice per eventuali domande.
-- `Progetto_CR_Presentazione.pdf`: la stessa presentazione in PDF, senza le slide nascoste.
+- `Progetto_CR_Presentazione.pptx`: la presentazione che porteremo all'esame (25 slide).
+- `Progetto_CR_Presentazione.pdf`: la stessa presentazione in PDF.
 
 ## Matlab: gli script principali, nell'ordine in cui li lancia `run_all`
 
