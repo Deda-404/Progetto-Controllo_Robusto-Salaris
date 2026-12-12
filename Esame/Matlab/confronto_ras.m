@@ -140,15 +140,17 @@ if p.modalita=="completa"
         indici=(j-1)*numel(p.rasDirezioni)+(1:numel(p.rasDirezioni));
         punti(indici,:)=p.rasRaggi(j)*[cos(p.rasDirezioni),sin(p.rasDirezioni)];
     end
-    righe=cell(numel(nomi)*size(punti,1),6); percorsi=cell(numel(nomi),size(punti,1));
+    righe=cell(numel(nomi)*size(punti,1),7); percorsi=cell(numel(nomi),size(punti,1));
     for k=1:numel(nomi)
         for j=1:size(punti,1)
             fprintf('RAS %s, punto %d/%d\n',nomi(k),j,size(punti,1));
             out=simula_sea(controllori{k},modello,p,struct('dq',punti(j,:)')); percorsi{k,j}=out;
-            righe((k-1)*size(punti,1)+j,:)={nomi(k),rad2deg(punti(j,1)),rad2deg(punti(j,2)),out.esito,out.tempo(end),out.secondi};
+            righe((k-1)*size(punti,1)+j,:)={nomi(k),rad2deg(punti(j,1)),rad2deg(punti(j,2)),out.esito,out.tempo(end),out.rientro,out.secondi};
         end
     end
-    ras=cell2table(righe,'VariableNames',{'Controllore','DeltaQ1deg','DeltaQ2deg','Esito','TempoFinale','SecondiCalcolo'});
+    % TempoRientro: istante dal quale la partenza resta entro le tolleranze
+    % (NaN se non converge).
+    ras=cell2table(righe,'VariableNames',{'Controllore','DeltaQ1deg','DeltaQ2deg','Esito','TempoFinale','TempoRientro','SecondiCalcolo'});
     save(fileRas,'ras','percorsi','punti','nonlineare','traiettorie','nomi','controllori','firma','-v7');
 else
     assert(isfile(fileRas),'SEA:Cache','RAS assente: eseguire modalita completa.');
@@ -186,6 +188,16 @@ if p.figure
             else,simbolo='k+';
             end
             plot(rad2deg(punti(j,1)),rad2deg(punti(j,2)),simbolo,'LineWidth',1.5);
+        end
+        % Cerchio tratteggiato: raggio massimo provato entro cui convergono
+        % tutte le direzioni.
+        convergenti=cellfun(@(out)out.convergenza,percorsi(k,:)); raggioTutti=0;
+        for j=1:numel(p.rasRaggi)
+            indici=(j-1)*numel(p.rasDirezioni)+(1:numel(p.rasDirezioni));
+            if all(convergenti(indici)),raggioTutti=p.rasRaggi(j);else,break;end
+        end
+        if raggioTutti>0
+            fi=linspace(0,2*pi,200); plot(rad2deg(raggioTutti)*cos(fi),rad2deg(raggioTutti)*sin(fi),'k--');
         end
         plot(0,0,'k.'); title(nomi(k),'Interpreter','none'); grid on;
         xlim([-100 100]); ylim([-100 100]); axis square; xlabel('delta q1 [deg]'); ylabel('delta q2 [deg]');

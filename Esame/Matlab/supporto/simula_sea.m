@@ -53,12 +53,21 @@ if arresto=="" && all(scenario.r==0) && all(scenario.d==0)
         max(abs(z(coda,[3:4 7:8])),[],'all')<p.rasVelTol && ...
         max(abs(u(coda,:)),[],'all')<p.rasUTol;
 end
+% Tempo di rientro (solo partenze convergenti): istante dal quale posizioni,
+% velocita e comando restano entro le tolleranze fino alla fine.
+rientro=NaN;
+if convergenza
+    dentro=max(abs(z(:,[1:2 5:6])),[],2)<p.rasPosTol & ...
+        max(abs(z(:,[3:4 7:8])),[],2)<p.rasVelTol & max(abs(u),[],2)<p.rasUTol;
+    ultimoFuori=find(~dentro,1,'last');
+    if isempty(ultimoFuori),rientro=t(1);else,rientro=t(min(ultimoFuori+1,numel(t)));end
+end
 if arresto==""
     if any(scenario.r~=0) || any(scenario.d~=0),arresto="COMPLETATO";
     elseif convergenza,arresto="CONVERGENZA";else,arresto="MANCATA_CONVERGENZA";end
 end
 risultato=struct('tempo',t,'q',q,'u',u,'statoFinale',z(end,:), ...
-    'esito',arresto,'convergenza',convergenza,'completato',t(end)>=tempo(end)-1e-8, ...
+    'esito',arresto,'convergenza',convergenza,'rientro',rientro,'completato',t(end)>=tempo(end)-1e-8, ...
     'secondi',toc(timer),'messaggio',messaggio,'scenario',scenario);
 risultato.statoFinale(15:end)=(Tk*z(end,15:end)')';
     function J=jacobiano(~,stato)
