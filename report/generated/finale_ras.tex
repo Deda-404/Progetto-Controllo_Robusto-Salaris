@@ -1,14 +1,19 @@
 \begin{table}[htbp]\centering\small
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{lrrrrr}\toprule
-Controllore & Conv. & Non conv. & Allont. & Timeout & Errore\\\midrule
-LQG & 15 & 0 & 0 & 0 & 0\\
-LQGI & 15 & 0 & 0 & 0 & 0\\
-Hinf1 & 15 & 0 & 0 & 0 & 0\\
-Hinf2 & 15 & 0 & 0 & 0 & 0\\
-PID & 0 & 15 & 0 & 0 & 0\\
-Mu\_A & 13 & 0 & 2 & 0 & 0\\
-Mu\_B & 12 & 0 & 3 & 0 & 0\\
+\begin{tabular}{lrrrrrr}\toprule
+Controllore & $30^\circ$ & $45^\circ$ & $60^\circ$ & $90^\circ$ & Raggio & Rientro max [s]\\\midrule
+LQG & 12 & 12 & 12 & 12 & $\geq 90^\circ$ & 1.4\\
+LQGI & 12 & 12 & 12 & 12 & $\geq 90^\circ$ & 3.3\\
+Hinf1 & 12 & 12 & 12 & 6 & $60^\circ$ & 12.1\\
+Hinf2 & 12 & 12 & 4 & 0 & $45^\circ$ & 4.4\\
+PID & 12 & 8 & 6 & 4 & $30^\circ$ & 33.4\\
+Mu\_A & 12 & 12 & 8 & 6 & $45^\circ$ & 7.5\\
+Mu\_B & 12 & 12 & 12 & 10 & $60^\circ$ & 8.4\\
 \bottomrule\end{tabular}
-\caption{Quindici condizioni iniziali per controllore. Gli esiti numerici restano separati dall'attrazione osservata.}
+\caption{RAS empirica, fase semplice: partenze convergenti su 12 direzioni
+per ciascun raggio. Raggio: distanza massima provata entro cui convergono
+tutte le direzioni. Rientro: tempo dopo il quale le partenze convergenti
+restano entro le tolleranze. Le partenze non convergenti sono tutte
+allontanamenti osservati.}
+\label{tab:ras}
 \end{table}

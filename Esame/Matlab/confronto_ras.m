@@ -10,7 +10,8 @@
 %      comando, anche fra i campioni (rumore_continuo_sea);
 %   4) simulazioni non lineari (simula_sea): gradino, disturbo e massa m2
 %      ai bordi dell'intervallo;
-%   5) RAS empirica: 15 condizioni iniziali attorno all'equilibrio.
+%   5) RAS empirica: 48 condizioni iniziali attorno all'equilibrio
+%      (4 raggi x 12 direzioni), orizzonte 60 s.
 %
 % Il campionamento mostra la risposta di alcune realizzazioni: e evidenza
 % empirica, non una garanzia sull'insieme (quella viene dalla mu-analysis).
@@ -18,12 +19,13 @@
 % e controllore la risposta e unica, quindi qui non si distingue A da B.
 %
 % La RAS e una stima empirica della regione di attrazione: un punto marcato
-% CONVERGENZA converge entro 15 s, ma l'insieme dei punti non e una regione
-% certificata (nessuna funzione di Lyapunov). Esiti possibili:
+% CONVERGENZA e all'equilibrio nell'ultimo secondo dei 60 s simulati, ma
+% l'insieme dei punti non e una regione certificata (nessuna funzione di
+% Lyapunov). Esiti possibili:
 %   CONVERGENZA          posizioni, velocita e comando entro le tolleranze
 %                        nell'ultimo secondo;
 %   MANCATA_CONVERGENZA  simulazione completata senza convergere;
-%   DIVERGENZA_OSSERVATA stato oltre 4*pi rad o 1000 rad/s;
+%   DIVERGENZA_OSSERVATA angolo di un link oltre 4*pi rad (due giri);
 %   TIMEOUT              tempo di calcolo esaurito (NON prova instabilita);
 %   ERRORE_NUMERICO      solver interrotto o stato non finito.
 %
@@ -33,7 +35,7 @@
 % Salva: dieci_impianti.csv, rumore.csv, nonlineare.csv, massa_nonlineare.csv,
 % ras.csv, ras.mat e le figure correlate.
 
-%% 1 - Banca comune: dieci impianti fisici e quindici condizioni RAS separate
+%% 1 - Banca comune: dieci impianti fisici e condizioni RAS separate
 cartella=fileparts(mfilename('fullpath')); addpath(cartella); p=parametri_sea;
 if ~isfile(fullfile(p.risultati,'incertezze.mat')),run(fullfile(cartella,'incertezze_attuatori.m'));end
 a=load(fullfile(p.risultati,'modello.mat')); modello=a.modello;
@@ -129,24 +131,26 @@ if p.modalita=="completa"
     end
     carico=cell2table(carico,'VariableNames',{'Controllore','Massa2','Esito','PiccoU','ErroreFinale','Completato'});
     writetable(carico,fullfile(p.risultati,'massa_nonlineare.csv'));
-    %% 5 - RAS: cinque direzioni per tre distanze, nessuna frontiera dedotta
-    % Punti nel piano (dq1,dq2) a 5, 15 e 30 gradi dall'equilibrio qbar,
-    % su cinque direzioni. Gli altri stati partono dall'equilibrio (vedi
+    %% 5 - RAS: dodici direzioni per quattro distanze, nessuna frontiera dedotta
+    % Punti nel piano (dq1,dq2) a 30, 45, 60 e 90 gradi dall'equilibrio
+    % qbar, su dodici direzioni (una ogni 30 gradi). Gli altri stati partono dall'equilibrio (vedi
     % simula_sea): motori spostati come i link, velocita nulle.
     punti=zeros(numel(p.rasRaggi)*numel(p.rasDirezioni),2);
     for j=1:numel(p.rasRaggi)
         indici=(j-1)*numel(p.rasDirezioni)+(1:numel(p.rasDirezioni));
         punti(indici,:)=p.rasRaggi(j)*[cos(p.rasDirezioni),sin(p.rasDirezioni)];
     end
-    righe=cell(numel(nomi)*size(punti,1),6); percorsi=cell(numel(nomi),size(punti,1));
+    righe=cell(numel(nomi)*size(punti,1),7); percorsi=cell(numel(nomi),size(punti,1));
     for k=1:numel(nomi)
         for j=1:size(punti,1)
             fprintf('RAS %s, punto %d/%d\n',nomi(k),j,size(punti,1));
             out=simula_sea(controllori{k},modello,p,struct('dq',punti(j,:)')); percorsi{k,j}=out;
-            righe((k-1)*size(punti,1)+j,:)={nomi(k),rad2deg(punti(j,1)),rad2deg(punti(j,2)),out.esito,out.tempo(end),out.secondi};
+            righe((k-1)*size(punti,1)+j,:)={nomi(k),rad2deg(punti(j,1)),rad2deg(punti(j,2)),out.esito,out.tempo(end),out.rientro,out.secondi};
         end
     end
-    ras=cell2table(righe,'VariableNames',{'Controllore','DeltaQ1deg','DeltaQ2deg','Esito','TempoFinale','SecondiCalcolo'});
+    % TempoRientro: istante dal quale la partenza resta entro le tolleranze
+    % (NaN se non converge).
+    ras=cell2table(righe,'VariableNames',{'Controllore','DeltaQ1deg','DeltaQ2deg','Esito','TempoFinale','TempoRientro','SecondiCalcolo'});
     save(fileRas,'ras','percorsi','punti','nonlineare','traiettorie','nomi','controllori','firma','-v7');
 else
     assert(isfile(fileRas),'SEA:Cache','RAS assente: eseguire modalita completa.');
@@ -185,8 +189,18 @@ if p.figure
             end
             plot(rad2deg(punti(j,1)),rad2deg(punti(j,2)),simbolo,'LineWidth',1.5);
         end
+        % Cerchio tratteggiato: raggio massimo provato entro cui convergono
+        % tutte le direzioni.
+        convergenti=cellfun(@(out)out.convergenza,percorsi(k,:)); raggioTutti=0;
+        for j=1:numel(p.rasRaggi)
+            indici=(j-1)*numel(p.rasDirezioni)+(1:numel(p.rasDirezioni));
+            if all(convergenti(indici)),raggioTutti=p.rasRaggi(j);else,break;end
+        end
+        if raggioTutti>0
+            fi=linspace(0,2*pi,200); plot(rad2deg(raggioTutti)*cos(fi),rad2deg(raggioTutti)*sin(fi),'k--');
+        end
         plot(0,0,'k.'); title(nomi(k),'Interpreter','none'); grid on;
-        xlim([-40 40]); ylim([-40 40]); xlabel('delta q1 [deg]'); ylabel('delta q2 [deg]');
+        xlim([-100 100]); ylim([-100 100]); axis square; xlabel('delta q1 [deg]'); ylabel('delta q2 [deg]');
     end
     exportgraphics(f,fullfile(p.risultati,'ras.png'),'Resolution',170);
 end

@@ -195,10 +195,24 @@ def main(fase="semplice"):
     rasrows=[]; plantrows=[]; timerows=[]; disturbrows=[]; noiserows=[]; loadrows=[]
     load=read("massa_nonlineare")
     finalrows=[]; settling_results={}
+    # RAS: partenze convergenti per raggio, raggio massimo con tutte le
+    # direzioni convergenti e tempo di rientro massimo delle convergenti.
+    radius=lambda x: round(math.hypot(float(x["DeltaQ1deg"]),float(x["DeltaQ2deg"])))
+    radii=sorted({radius(x) for x in ras})
     for name in CURRENT:
-        counts=Counter(x["Esito"] for x in ras if x["Controllore"]==name)
-        assert sum(counts.values())==15 and set(counts).issubset(states)
-        rasrows.append([esc(name)]+[counts[s] for s in states])
+        mine=[x for x in ras if x["Controllore"]==name]
+        counts=Counter(x["Esito"] for x in mine)
+        assert set(x["Esito"] for x in mine).issubset(states) and len(mine)%len(radii)==0
+        directions=len(mine)//len(radii)
+        converged=[sum(1 for x in mine if radius(x)==r and x["Esito"]=="CONVERGENZA") for r in radii]
+        full=0
+        for r,c in zip(radii,converged):
+            if c<directions: break
+            full=r
+        reach=(r"$\geq %d^\circ$"%full if full==radii[-1] else
+               r"$%d^\circ$"%full if full else r"$<%d^\circ$"%radii[0])
+        times=[float(x["TempoRientro"]) for x in mine if x["Esito"]=="CONVERGENZA"]
+        rasrows.append([esc(name)]+converged+[reach,f"{max(times):.1f}" if times else "--"])
         physical=[x for x in plants if x["Controllore"]==name and int(x["Impianto"])>0]
         stable=[x for x in physical if x["Stabile"]=="1"]
         def maximum(key,scale=1):
@@ -254,8 +268,12 @@ def main(fase="semplice"):
     table('frequenze',['Controllore','A/B',r'$\omega_{RS}$ [rad/s]'],
           [[esc(x['Controllore']),x['Analisi'][0],num(x['FrequenzaCritica'],4)] for x in robust],
           'Frequenze critiche restituite dall\'analisi di stabilità robusta dello stesso controllore su A e B.')
-    table("ras",["Controllore","Conv.","Non conv.","Allont.","Timeout","Errore"],rasrows,
-          "Quindici condizioni iniziali per controllore. Gli esiti numerici restano separati dall'attrazione osservata.")
+    table("ras",["Controllore"]+[r"$%d^\circ$"%r for r in radii]+["Raggio","Rientro max [s]"],rasrows,
+          "RAS empirica, fase semplice: partenze convergenti su 12 direzioni\n"
+          "per ciascun raggio. Raggio: distanza massima provata entro cui convergono\n"
+          "tutte le direzioni. Rientro: tempo dopo il quale le partenze convergenti\n"
+          "restano entro le tolleranze. Le partenze non convergenti sono tutte\n"
+          "allontanamenti osservati.","tab:ras")
     table("impianti",["Controllore","Stabili",r"Errore DC [\%]","Picco u [N m]",r"Picco $q_d$ [$^\circ$]"],plantrows,
           "Dieci impianti comuni. Massimi sui casi stabili: errore DC e comando nel tracking, "
           "picco di posizione sotto coppia lato link di 0.5 N m.", "tab:impianti-comuni")

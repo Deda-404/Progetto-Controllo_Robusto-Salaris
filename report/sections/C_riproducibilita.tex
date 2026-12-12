@@ -36,7 +36,7 @@ sintesi e le verifiche NP/RP usano $T_{zr}$ e i risultati vanno in
 \path{risultati/fase_semplice}; con \texttt{'completa'} usano
 $[r;d;n]\to z$ e i risultati vanno in \path{risultati}. La modalità
 completa ripete le due D--K (al più 20 iterazioni ciascuna, partendo da
-$D=I$), la $\mu$-analysis dei controllori $H_\infty$ e D--K, le 105 prove RAS, le simulazioni non lineari e
+$D=I$), la $\mu$-analysis dei controllori $H_\infty$ e D--K, le 336 prove RAS (48 per controllore, 60 s ciascuna), le simulazioni non lineari e
 i 20 collaudi Simulink. Il tempo maggiore è assorbito dalla D--K e
 dall'analisi robusta. I parametri modificabili sono centralizzati in
 \texttt{parametri\_sea.m}.
@@ -57,9 +57,10 @@ soddisfi le specifiche.
 \section{Release e verifiche effettivamente eseguite}
 Le campagne complete delle due fasi (pesi ricavati dalle specifiche,
 LFT ridotta, D--K partita da $D=I$, $\mu$-analysis, RAS, rumore,
-Simulink e test) sono state eseguite il 4 dicembre 2026 con MATLAB
-R2026a; i registri sono \path{risultati/fase_semplice/esecuzione_completa.txt}
-e i registri di fase in \path{risultati}.
+Simulink e test) sono state eseguite il 12 dicembre 2026
+con MATLAB R2026a, circa 32 minuti ciascuna; i registri sono
+\path{risultati/fase_semplice/esecuzione_completa.txt} e
+\path{risultati/esecuzione_completa.txt}.
 Gli otto SLX sono salvati con la stessa release.
 
 \section{Gli originali Simulink}
