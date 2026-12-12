@@ -1,6 +1,6 @@
 # Controllo robusto di un manipolatore planare 2R con attuatori elastici (SEA)
 
-Alessio de Dato e Valerio Rebechi · Corso di Controllo Robusto, prof. Salaris · Traccia n. 2 · Dicembre 2026
+Alessio de Dato e Valerio Rebechi · Corso di Controllo Robusto, prof. Salaris · Traccia n. 2 · 16.12.2026
 
 La cartella contiene relazione, presentazione, codice MATLAB e modelli Simulink. È autonoma: non servono altri file né variabili già presenti nel Workspace.
 
