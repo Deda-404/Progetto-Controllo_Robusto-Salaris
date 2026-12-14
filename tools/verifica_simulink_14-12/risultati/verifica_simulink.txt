@@ -1,0 +1,281 @@
+Verifica Simulink 14-Dec-2026 12:14:56, MATLAB 26.1.0.3312084 (R2026a) Update 4
+Repo: C:\Users\rebec\AppData\Local\Temp\progetto_cr_fix
+
+==== LQG_linear_sim
+InitFcn: seaDir=fileparts(get_param(bdroot,'FileName'));addpath(seaDir,fullfile(seaDir,'..','Matlab'));collaudo_simulink(bdroot);
+Solver: VariableStepAuto, MaxStep auto, StopTime 10
+  RandomNumber Rumore di processo link: seed [20261106 20261107], varianza [0.01 0.01], Ts 0.002
+  RandomNumber Rumore di processo u: seed [20261108 20261109], varianza [0.01 0.01], Ts 0.002
+  RandomNumber Rumori di misura: seed [20261102 20261103 20261104 20261105], varianza [(0.05*pi/180)^2 (0.05*pi/180)^2 (0.05*pi/180)^2 (0.05*pi/180)^2], Ts 0.002
+  Step Disturbo di coppia: tempo [1 1], finale [0.5 0]
+  Step r1: tempo 1, finale 5*pi/180
+  Step r2: tempo 1, finale 0
+  LQG    riferimento          picco q MATLAB 0.08727 / Simulink 0.08727, errore relativo q 7.41e-10, u 3.62e-08
+  LQG    disturbo             picco q MATLAB 0.08236 / Simulink 0.08236, errore relativo q 8.65e-10, u 3.42e-08
+  correlazione canale 1 di RumoreDiProcessoLink e RumoreDiProcessoU: 0.0203
+  correlazione canale 1 di RumoreDiProcessoLink e RumoriDiMisura: -0.0016
+  RumoreDiProcessoLink: correlazione canale 1 e 2 dello stesso blocco: -0.0003
+  correlazione canale 1 di RumoreDiProcessoU e RumoriDiMisura: 0.0150
+  RumoreDiProcessoU: correlazione canale 1 e 2 dello stesso blocco: 0.0209
+  RumoriDiMisura: correlazione canale 1 e 2 dello stesso blocco: 0.0139
+  LQG    nominale_con_rumori  picco |q| 0.1737 rad, picco |u| 3.035 N m, RMS u 1.363 N m, finiti 1
+  LQG    solo_rumore_encoder  picco |q| 0.001575 rad, picco |u| 0.3561 N m, RMS u 0.07173 N m, finiti 1
+
+==== LQG_nonlinear_sim
+InitFcn: seaDir=fileparts(get_param(bdroot,'FileName'));addpath(seaDir,fullfile(seaDir,'..','Matlab'));collaudo_simulink(bdroot);
+Solver: ode23t, MaxStep 0.0050000000000000001, StopTime 10
+  RandomNumber Rumore di processo link: seed [20261106 20261107], varianza [0.01 0.01], Ts 0.002
+  RandomNumber Rumore di processo u: seed [20261108 20261109], varianza [0.01 0.01], Ts 0.002
+  RandomNumber Rumori di misura1: seed [20261102 20261103 20261104 20261105], varianza [(0.05*pi/180)^2 (0.05*pi/180)^2 (0.05*pi/180)^2 (0.05*pi/180)^2], Ts 0.002
+  Step Disturbi di coppia: tempo [1 1], finale [0.5 0]
+  Step r1 (q1): tempo 1, finale 5*pi/180
+  Step r2 (q2): tempo 1, finale 0
+  LQG    riferimento          picco q MATLAB 0.08727 / Simulink 0.08712, errore relativo q 0.00168, u 0.0009
+  LQG    disturbo             picco q MATLAB 0.08236 / Simulink 0.08225, errore relativo q 0.00133, u 0.00129
+  correlazione canale 1 di RumoreDiProcessoLink e RumoreDiProcessoU: 0.0203
+  correlazione canale 1 di RumoreDiProcessoLink e RumoriDiMisura1: -0.0016
+  RumoreDiProcessoLink: correlazione canale 1 e 2 dello stesso blocco: -0.0003
+  correlazione canale 1 di RumoreDiProcessoU e RumoriDiMisura1: 0.0150
+  RumoreDiProcessoU: correlazione canale 1 e 2 dello stesso blocco: 0.0209
+  RumoriDiMisura1: correlazione canale 1 e 2 dello stesso blocco: 0.0139
+  LQG    nominale_con_rumori  picco |q| 0.1727 rad, picco |u| 3.035 N m, RMS u 1.353 N m, finiti 1
+  LQG    solo_rumore_encoder  picco |q| 0.001575 rad, picco |u| 0.3561 N m, RMS u 0.07173 N m, finiti 1
+
+==== LQGI_linear_sim
+InitFcn: seaDir=fileparts(get_param(bdroot,'FileName'));addpath(seaDir,fullfile(seaDir,'..','Matlab'));collaudo_simulink(bdroot);
+Solver: VariableStepAuto, MaxStep auto, StopTime 10.0
+  RandomNumber Rumore di processo link: seed [20261106 20261107], varianza [0.01 0.01], Ts 0.002
+  RandomNumber Rumore di processo u: seed [20261108 20261109], varianza [0.01 0.01], Ts 0.002
+  RandomNumber Rumori di misura: seed [20261102 20261103 20261104 20261105], varianza [(0.05*pi/180)^2 (0.05*pi/180)^2 (0.05*pi/180)^2 (0.05*pi/180)^2], Ts 0.002
+  Step Disturbo di coppia: tempo [1 1], finale [0.5 0]
+  Step r1 (q1): tempo 1, finale 5*pi/180
+  Step r2 (q2): tempo 1, finale 0
+  LQGI   riferimento          picco q MATLAB 0.08727 / Simulink 0.08727, errore relativo q 1.47e-11, u 1.97e-09
+  LQGI   disturbo             picco q MATLAB 0.05874 / Simulink 0.05874, errore relativo q 1.25e-09, u 3.55e-08
+  correlazione canale 1 di RumoreDiProcessoLink e RumoreDiProcessoU: 0.0203
+  correlazione canale 1 di RumoreDiProcessoLink e RumoriDiMisura: -0.0016
+  RumoreDiProcessoLink: correlazione canale 1 e 2 dello stesso blocco: -0.0003
+  correlazione canale 1 di RumoreDiProcessoU e RumoriDiMisura: 0.0150
+  RumoreDiProcessoU: correlazione canale 1 e 2 dello stesso blocco: 0.0209
+  RumoriDiMisura: correlazione canale 1 e 2 dello stesso blocco: 0.0139
+  LQGI   nominale_con_rumori  picco |q| 0.09077 rad, picco |u| 1.624 N m, RMS u 0.9018 N m, finiti 1
+  LQGI   solo_rumore_encoder  picco |q| 0.001428 rad, picco |u| 0.3744 N m, RMS u 0.07579 N m, finiti 1
+
+==== LQGI_nonlinear_sim
+InitFcn: seaDir=fileparts(get_param(bdroot,'FileName'));addpath(seaDir,fullfile(seaDir,'..','Matlab'));collaudo_simulink(bdroot);
+Solver: VariableStepAuto, MaxStep auto, StopTime 10.0
+  RandomNumber Rumore di processo link: seed [20261106 20261107], varianza [0.01 0.01], Ts 0.002
+  RandomNumber Rumore di processo u: seed [20261108 20261109], varianza [0.01 0.01], Ts 0.002
+  RandomNumber Rumori di misura: seed [20261102 20261103 20261104 20261105], varianza [(0.05*pi/180)^2 (0.05*pi/180)^2 (0.05*pi/180)^2 (0.05*pi/180)^2], Ts 0.002
+  Step Disturbi di coppia: tempo [1 1], finale [0.5 0]
+  Step r1 (q1): tempo 1, finale 5*pi/180
+  Step r2 (q2): tempo 1, finale 0
+  LQGI   riferimento          picco q MATLAB 0.08727 / Simulink 0.08727, errore relativo q 0.00058, u 0.00166
+  LQGI   disturbo             picco q MATLAB 0.05874 / Simulink 0.05873, errore relativo q 0.000502, u 0.000654
+  correlazione canale 1 di RumoreDiProcessoLink e RumoreDiProcessoU: 0.0203
+  correlazione canale 1 di RumoreDiProcessoLink e RumoriDiMisura: -0.0016
+  RumoreDiProcessoLink: correlazione canale 1 e 2 dello stesso blocco: -0.0003
+  correlazione canale 1 di RumoreDiProcessoU e RumoriDiMisura: 0.0150
+  RumoreDiProcessoU: correlazione canale 1 e 2 dello stesso blocco: 0.0209
+  RumoriDiMisura: correlazione canale 1 e 2 dello stesso blocco: 0.0139
+  LQGI   nominale_con_rumori  picco |q| 0.09077 rad, picco |u| 1.624 N m, RMS u 0.901 N m, finiti 1
+  LQGI   solo_rumore_encoder  picco |q| 0.001428 rad, picco |u| 0.3744 N m, RMS u 0.07579 N m, finiti 1
+
+==== Hinf_linear_sim
+InitFcn: seaDir=fileparts(get_param(bdroot,'FileName'));addpath(seaDir,fullfile(seaDir,'..','Matlab'));collaudo_simulink(bdroot);
+Solver: VariableStepAuto, MaxStep auto, StopTime 10.0
+  RandomNumber Rumore di processo link: seed [20261106 20261107], varianza [0.01 0.01], Ts 0.002
+  RandomNumber Rumore di processo link1: seed [20261106 20261107], varianza [0.01 0.01], Ts 0.002
+  RandomNumber Rumore di processo link2: seed [20261106 20261107], varianza [0.01 0.01], Ts 0.002
+  RandomNumber Rumore di processo u: seed [20261108 20261109], varianza [0.01 0.01], Ts 0.002
+  RandomNumber Rumore di processo u1: seed [20261108 20261109], varianza [0.01 0.01], Ts 0.002
+  RandomNumber Rumore di processo u2: seed [20261108 20261109], varianza [0.01 0.01], Ts 0.002
+  RandomNumber Rumori di misura: seed [20261102 20261103 20261104 20261105], varianza [(0.05*pi/180)^2 (0.05*pi/180)^2 (0.05*pi/180)^2 (0.05*pi/180)^2], Ts 0.002
+  RandomNumber Rumori di misura1: seed [20261102 20261103 20261104 20261105], varianza [(0.05*pi/180)^2 (0.05*pi/180)^2 (0.05*pi/180)^2 (0.05*pi/180)^2], Ts 0.002
+  RandomNumber Rumori di misura2: seed [20261102 20261103 20261104 20261105], varianza [(0.05*pi/180)^2 (0.05*pi/180)^2 (0.05*pi/180)^2 (0.05*pi/180)^2], Ts 0.002
+  Step Disturbo di coppia: tempo [1 1], finale [0.5 0]
+  Step Disturbo di coppia1: tempo [1 1], finale [0.5 0]
+  Step Disturbo di coppia2: tempo [1 1], finale [0.5 0]
+  Step r1: tempo 1, finale 5*pi/180
+  Step r2: tempo 1, finale 0
+  ManualSwitch Manual Switch: sw=0 (ingresso 1 = Mux2, ingresso 2 = Mux3)
+  ManualSwitch Manual Switch1: sw=0 (ingresso 1 = Mux5, ingresso 2 = Mux1)
+  ManualSwitch Manual Switch2: sw=0 (ingresso 1 = Mux8, ingresso 2 = Mux6)
+  Hinf1  riferimento          picco q MATLAB 0.1891 / Simulink 0.1891, errore relativo q 2.43e-05, u 2.77e-05
+  Hinf2  riferimento          picco q MATLAB 0.08425 / Simulink 0.08425, errore relativo q 2.35e-06, u 4.4e-05
+  PID    riferimento          picco q MATLAB 0.08874 / Simulink 0.08874, errore relativo q 1.99e-06, u 0.000267
+  Hinf1  disturbo             picco q MATLAB 0.08961 / Simulink 0.08961, errore relativo q 1.66e-05, u 3.1e-05
+  Hinf2  disturbo             picco q MATLAB 0.01486 / Simulink 0.01486, errore relativo q 4.37e-05, u 0.000263
+  PID    disturbo             picco q MATLAB 0.09569 / Simulink 0.09569, errore relativo q 6.46e-06, u 1.22e-05
+  correlazione canale 1 di RumoreDiProcessoLink e RumoreDiProcessoLink1: 1.0000
+  correlazione canale 1 di RumoreDiProcessoLink e RumoreDiProcessoLink2: 1.0000
+  correlazione canale 1 di RumoreDiProcessoLink e RumoreDiProcessoU: 0.0203
+  correlazione canale 1 di RumoreDiProcessoLink e RumoreDiProcessoU1: 0.0203
+  correlazione canale 1 di RumoreDiProcessoLink e RumoreDiProcessoU2: 0.0203
+  correlazione canale 1 di RumoreDiProcessoLink e RumoriDiMisura: -0.0016
+  correlazione canale 1 di RumoreDiProcessoLink e RumoriDiMisura1: -0.0016
+  correlazione canale 1 di RumoreDiProcessoLink e RumoriDiMisura2: -0.0016
+  RumoreDiProcessoLink: correlazione canale 1 e 2 dello stesso blocco: -0.0003
+  correlazione canale 1 di RumoreDiProcessoLink1 e RumoreDiProcessoLink2: 1.0000
+  correlazione canale 1 di RumoreDiProcessoLink1 e RumoreDiProcessoU: 0.0203
+  correlazione canale 1 di RumoreDiProcessoLink1 e RumoreDiProcessoU1: 0.0203
+  correlazione canale 1 di RumoreDiProcessoLink1 e RumoreDiProcessoU2: 0.0203
+  correlazione canale 1 di RumoreDiProcessoLink1 e RumoriDiMisura: -0.0016
+  correlazione canale 1 di RumoreDiProcessoLink1 e RumoriDiMisura1: -0.0016
+  correlazione canale 1 di RumoreDiProcessoLink1 e RumoriDiMisura2: -0.0016
+  RumoreDiProcessoLink1: correlazione canale 1 e 2 dello stesso blocco: -0.0003
+  correlazione canale 1 di RumoreDiProcessoLink2 e RumoreDiProcessoU: 0.0203
+  correlazione canale 1 di RumoreDiProcessoLink2 e RumoreDiProcessoU1: 0.0203
+  correlazione canale 1 di RumoreDiProcessoLink2 e RumoreDiProcessoU2: 0.0203
+  correlazione canale 1 di RumoreDiProcessoLink2 e RumoriDiMisura: -0.0016
+  correlazione canale 1 di RumoreDiProcessoLink2 e RumoriDiMisura1: -0.0016
+  correlazione canale 1 di RumoreDiProcessoLink2 e RumoriDiMisura2: -0.0016
+  RumoreDiProcessoLink2: correlazione canale 1 e 2 dello stesso blocco: -0.0003
+  correlazione canale 1 di RumoreDiProcessoU e RumoreDiProcessoU1: 1.0000
+  correlazione canale 1 di RumoreDiProcessoU e RumoreDiProcessoU2: 1.0000
+  correlazione canale 1 di RumoreDiProcessoU e RumoriDiMisura: 0.0150
+  correlazione canale 1 di RumoreDiProcessoU e RumoriDiMisura1: 0.0150
+  correlazione canale 1 di RumoreDiProcessoU e RumoriDiMisura2: 0.0150
+  RumoreDiProcessoU: correlazione canale 1 e 2 dello stesso blocco: 0.0209
+  correlazione canale 1 di RumoreDiProcessoU1 e RumoreDiProcessoU2: 1.0000
+  correlazione canale 1 di RumoreDiProcessoU1 e RumoriDiMisura: 0.0150
+  correlazione canale 1 di RumoreDiProcessoU1 e RumoriDiMisura1: 0.0150
+  correlazione canale 1 di RumoreDiProcessoU1 e RumoriDiMisura2: 0.0150
+  RumoreDiProcessoU1: correlazione canale 1 e 2 dello stesso blocco: 0.0209
+  correlazione canale 1 di RumoreDiProcessoU2 e RumoriDiMisura: 0.0150
+  correlazione canale 1 di RumoreDiProcessoU2 e RumoriDiMisura1: 0.0150
+  correlazione canale 1 di RumoreDiProcessoU2 e RumoriDiMisura2: 0.0150
+  RumoreDiProcessoU2: correlazione canale 1 e 2 dello stesso blocco: 0.0209
+  correlazione canale 1 di RumoriDiMisura e RumoriDiMisura1: 1.0000
+  correlazione canale 1 di RumoriDiMisura e RumoriDiMisura2: 1.0000
+  RumoriDiMisura: correlazione canale 1 e 2 dello stesso blocco: 0.0139
+  correlazione canale 1 di RumoriDiMisura1 e RumoriDiMisura2: 1.0000
+  RumoriDiMisura1: correlazione canale 1 e 2 dello stesso blocco: 0.0139
+  RumoriDiMisura2: correlazione canale 1 e 2 dello stesso blocco: 0.0139
+  Hinf1  nominale_con_rumori  picco |q| 0.2529 rad, picco |u| 15 N m, RMS u 1.285 N m, finiti 1
+  Hinf2  nominale_con_rumori  picco |q| 0.08773 rad, picco |u| 3.385 N m, RMS u 1.045 N m, finiti 1
+  PID    nominale_con_rumori  picco |q| 0.1461 rad, picco |u| 30.22 N m, RMS u 5.737 N m, finiti 1
+  Hinf1  solo_rumore_encoder  picco |q| 0.0009053 rad, picco |u| 0.3644 N m, RMS u 0.08025 N m, finiti 1
+  Hinf2  solo_rumore_encoder  picco |q| 0.005262 rad, picco |u| 2.158 N m, RMS u 0.5176 N m, finiti 1
+  PID    solo_rumore_encoder  picco |q| 0.004232 rad, picco |u| 31.35 N m, RMS u 5.656 N m, finiti 1
+
+==== Hinf_nonlinear_sim
+InitFcn: seaDir=fileparts(get_param(bdroot,'FileName'));addpath(seaDir,fullfile(seaDir,'..','Matlab'));collaudo_simulink(bdroot);
+Solver: VariableStepAuto, MaxStep auto, StopTime 10.0
+  RandomNumber Rumore di processo link: seed [20261106 20261107], varianza [0.01 0.01], Ts 0.002
+  RandomNumber Rumore di processo link1: seed [20261106 20261107], varianza [0.01 0.01], Ts 0.002
+  RandomNumber Rumore di processo link2: seed [20261106 20261107], varianza [0.01 0.01], Ts 0.002
+  RandomNumber Rumore di processo u1: seed [20261108 20261109], varianza [0.01 0.01], Ts 0.002
+  RandomNumber Rumore di processo u2: seed [20261108 20261109], varianza [0.01 0.01], Ts 0.002
+  RandomNumber Rumore di processo u3: seed [20261108 20261109], varianza [0.01 0.01], Ts 0.002
+  RandomNumber Rumori di misura1: seed [20261102 20261103 20261104 20261105], varianza [(0.05*pi/180)^2 (0.05*pi/180)^2 (0.05*pi/180)^2 (0.05*pi/180)^2], Ts 0.002
+  RandomNumber Rumori di misura2: seed [20261102 20261103 20261104 20261105], varianza [(0.05*pi/180)^2 (0.05*pi/180)^2 (0.05*pi/180)^2 (0.05*pi/180)^2], Ts 0.002
+  RandomNumber Rumori di misura3: seed [20261102 20261103 20261104 20261105], varianza [(0.05*pi/180)^2 (0.05*pi/180)^2 (0.05*pi/180)^2 (0.05*pi/180)^2], Ts 0.002
+  Step Disturbi di coppia: tempo [1 1], finale [0.5 0]
+  Step Disturbi di coppia1: tempo [1 1], finale [0.5 0]
+  Step Disturbi di coppia2: tempo [1 1], finale [0.5 0]
+  Step r1: tempo 1, finale 5*pi/180
+  Step r2: tempo 1, finale 0
+  ManualSwitch Manual Switch: sw=1 (ingresso 1 = Sum7, ingresso 2 = Constant8)
+  ManualSwitch Manual Switch1: sw=1 (ingresso 1 = Sum10, ingresso 2 = Constant6)
+  ManualSwitch Manual Switch2: sw=1 (ingresso 1 = Sum13, ingresso 2 = Constant7)
+  Hinf1  riferimento          picco q MATLAB 0.1891 / Simulink 0.1885, errore relativo q 0.00454, u 0.00138
+  Hinf2  riferimento          picco q MATLAB 0.08425 / Simulink 0.08425, errore relativo q 9.29e-05, u 0.00029
+  PID    riferimento          picco q MATLAB 0.08874 / Simulink 0.0886, errore relativo q 0.00171, u 0.0014
+  Hinf1  disturbo             picco q MATLAB 0.08961 / Simulink 0.08961, errore relativo q 0.000762, u 0.00165
+  Hinf2  disturbo             picco q MATLAB 0.01486 / Simulink 0.01486, errore relativo q 8e-05, u 0.000304
+  PID    disturbo             picco q MATLAB 0.09569 / Simulink 0.09551, errore relativo q 0.00333, u 0.00354
+  correlazione canale 1 di RumoreDiProcessoLink e RumoreDiProcessoLink1: 1.0000
+  correlazione canale 1 di RumoreDiProcessoLink e RumoreDiProcessoLink2: 1.0000
+  correlazione canale 1 di RumoreDiProcessoLink e RumoreDiProcessoU1: 0.0203
+  correlazione canale 1 di RumoreDiProcessoLink e RumoreDiProcessoU2: 0.0203
+  correlazione canale 1 di RumoreDiProcessoLink e RumoreDiProcessoU3: 0.0203
+  correlazione canale 1 di RumoreDiProcessoLink e RumoriDiMisura1: -0.0016
+  correlazione canale 1 di RumoreDiProcessoLink e RumoriDiMisura2: -0.0016
+  correlazione canale 1 di RumoreDiProcessoLink e RumoriDiMisura3: -0.0016
+  RumoreDiProcessoLink: correlazione canale 1 e 2 dello stesso blocco: -0.0003
+  correlazione canale 1 di RumoreDiProcessoLink1 e RumoreDiProcessoLink2: 1.0000
+  correlazione canale 1 di RumoreDiProcessoLink1 e RumoreDiProcessoU1: 0.0203
+  correlazione canale 1 di RumoreDiProcessoLink1 e RumoreDiProcessoU2: 0.0203
+  correlazione canale 1 di RumoreDiProcessoLink1 e RumoreDiProcessoU3: 0.0203
+  correlazione canale 1 di RumoreDiProcessoLink1 e RumoriDiMisura1: -0.0016
+  correlazione canale 1 di RumoreDiProcessoLink1 e RumoriDiMisura2: -0.0016
+  correlazione canale 1 di RumoreDiProcessoLink1 e RumoriDiMisura3: -0.0016
+  RumoreDiProcessoLink1: correlazione canale 1 e 2 dello stesso blocco: -0.0003
+  correlazione canale 1 di RumoreDiProcessoLink2 e RumoreDiProcessoU1: 0.0203
+  correlazione canale 1 di RumoreDiProcessoLink2 e RumoreDiProcessoU2: 0.0203
+  correlazione canale 1 di RumoreDiProcessoLink2 e RumoreDiProcessoU3: 0.0203
+  correlazione canale 1 di RumoreDiProcessoLink2 e RumoriDiMisura1: -0.0016
+  correlazione canale 1 di RumoreDiProcessoLink2 e RumoriDiMisura2: -0.0016
+  correlazione canale 1 di RumoreDiProcessoLink2 e RumoriDiMisura3: -0.0016
+  RumoreDiProcessoLink2: correlazione canale 1 e 2 dello stesso blocco: -0.0003
+  correlazione canale 1 di RumoreDiProcessoU1 e RumoreDiProcessoU2: 1.0000
+  correlazione canale 1 di RumoreDiProcessoU1 e RumoreDiProcessoU3: 1.0000
+  correlazione canale 1 di RumoreDiProcessoU1 e RumoriDiMisura1: 0.0150
+  correlazione canale 1 di RumoreDiProcessoU1 e RumoriDiMisura2: 0.0150
+  correlazione canale 1 di RumoreDiProcessoU1 e RumoriDiMisura3: 0.0150
+  RumoreDiProcessoU1: correlazione canale 1 e 2 dello stesso blocco: 0.0209
+  correlazione canale 1 di RumoreDiProcessoU2 e RumoreDiProcessoU3: 1.0000
+  correlazione canale 1 di RumoreDiProcessoU2 e RumoriDiMisura1: 0.0150
+  correlazione canale 1 di RumoreDiProcessoU2 e RumoriDiMisura2: 0.0150
+  correlazione canale 1 di RumoreDiProcessoU2 e RumoriDiMisura3: 0.0150
+  RumoreDiProcessoU2: correlazione canale 1 e 2 dello stesso blocco: 0.0209
+  correlazione canale 1 di RumoreDiProcessoU3 e RumoriDiMisura1: 0.0150
+  correlazione canale 1 di RumoreDiProcessoU3 e RumoriDiMisura2: 0.0150
+  correlazione canale 1 di RumoreDiProcessoU3 e RumoriDiMisura3: 0.0150
+  RumoreDiProcessoU3: correlazione canale 1 e 2 dello stesso blocco: 0.0209
+  correlazione canale 1 di RumoriDiMisura1 e RumoriDiMisura2: 1.0000
+  correlazione canale 1 di RumoriDiMisura1 e RumoriDiMisura3: 1.0000
+  RumoriDiMisura1: correlazione canale 1 e 2 dello stesso blocco: 0.0139
+  correlazione canale 1 di RumoriDiMisura2 e RumoriDiMisura3: 1.0000
+  RumoriDiMisura2: correlazione canale 1 e 2 dello stesso blocco: 0.0139
+  RumoriDiMisura3: correlazione canale 1 e 2 dello stesso blocco: 0.0139
+  Hinf1  nominale_con_rumori  picco |q| 0.2515 rad, picco |u| 15 N m, RMS u 1.282 N m, finiti 1
+  Hinf2  nominale_con_rumori  picco |q| 0.08773 rad, picco |u| 3.385 N m, RMS u 1.045 N m, finiti 1
+  PID    nominale_con_rumori  picco |q| 0.1456 rad, picco |u| 30.22 N m, RMS u 5.737 N m, finiti 1
+  Hinf1  solo_rumore_encoder  picco |q| 0.0009053 rad, picco |u| 0.3644 N m, RMS u 0.08025 N m, finiti 1
+  Hinf2  solo_rumore_encoder  picco |q| 0.005261 rad, picco |u| 2.157 N m, RMS u 0.5176 N m, finiti 1
+  PID    solo_rumore_encoder  picco |q| 0.004232 rad, picco |u| 31.35 N m, RMS u 5.656 N m, finiti 1
+
+==== mu_linear_sim
+InitFcn: seaDir=fileparts(get_param(bdroot,'FileName'));addpath(seaDir,fullfile(seaDir,'..','Matlab'));collaudo_simulink(bdroot);
+Solver: VariableStepAuto, MaxStep auto, StopTime 10.0
+  RandomNumber Rumore di processo link: seed [20261106 20261107], varianza [0.01 0.01], Ts 0.002
+  RandomNumber Rumore di processo u: seed [20261108 20261109], varianza [0.01 0.01], Ts 0.002
+  RandomNumber Rumori di misura: seed [20261102 20261103 20261104 20261105], varianza [(0.05*pi/180)^2 (0.05*pi/180)^2 (0.05*pi/180)^2 (0.05*pi/180)^2], Ts 0.002
+  Step Disturbo di coppia: tempo [1 1], finale [0.5 0]
+  Step r1: tempo 1, finale 5*pi/180
+  Step r2: tempo 1, finale 0
+  ManualSwitch Manual Switch: sw=0 (ingresso 1 = Mux2, ingresso 2 = Mux3)
+  Mu_A   riferimento          picco q MATLAB 0.08391 / Simulink 0.08391, errore relativo q 3.36e-09, u 2.43e-06
+  Mu_A   disturbo             picco q MATLAB 0.05059 / Simulink 0.05059, errore relativo q 1.88e-09, u 2.4e-06
+  correlazione canale 1 di RumoreDiProcessoLink e RumoreDiProcessoU: 0.0203
+  correlazione canale 1 di RumoreDiProcessoLink e RumoriDiMisura: -0.0016
+  RumoreDiProcessoLink: correlazione canale 1 e 2 dello stesso blocco: -0.0003
+  correlazione canale 1 di RumoreDiProcessoU e RumoriDiMisura: 0.0150
+  RumoreDiProcessoU: correlazione canale 1 e 2 dello stesso blocco: 0.0209
+  RumoriDiMisura: correlazione canale 1 e 2 dello stesso blocco: 0.0139
+  Mu_A   nominale_con_rumori  picco |q| 0.09104 rad, picco |u| 9.803 N m, RMS u 2.402 N m, finiti 1
+  Mu_A   solo_rumore_encoder  picco |q| 0.002781 rad, picco |u| 9.539 N m, RMS u 2.237 N m, finiti 1
+
+==== mu_nonlinear_sim
+InitFcn: seaDir=fileparts(get_param(bdroot,'FileName'));addpath(seaDir,fullfile(seaDir,'..','Matlab'));collaudo_simulink(bdroot);
+Solver: VariableStepAuto, MaxStep auto, StopTime 10.0
+  RandomNumber Rumore di processo link1: seed [20261106 20261107], varianza [0.01 0.01], Ts 0.002
+  RandomNumber Rumore di processo u1: seed [20261108 20261109], varianza [0.01 0.01], Ts 0.002
+  RandomNumber Rumori di misura1: seed [20261102 20261103 20261104 20261105], varianza [(0.05*pi/180)^2 (0.05*pi/180)^2 (0.05*pi/180)^2 (0.05*pi/180)^2], Ts 0.002
+  Step Disturbi di coppia1: tempo [1 1], finale [0.5 0]
+  Step r1: tempo 1, finale 5*pi/180
+  Step r2: tempo 1, finale 0
+  ManualSwitch Manual Switch1: sw=1 (ingresso 1 = Sum10, ingresso 2 = Constant6)
+  Mu_A   riferimento          picco q MATLAB 0.08391 / Simulink 0.08391, errore relativo q 0.000248, u 0.000508
+  Mu_A   disturbo             picco q MATLAB 0.05059 / Simulink 0.05059, errore relativo q 0.000357, u 0.000209
+  correlazione canale 1 di RumoreDiProcessoLink1 e RumoreDiProcessoU1: 0.0203
+  correlazione canale 1 di RumoreDiProcessoLink1 e RumoriDiMisura1: -0.0016
+  RumoreDiProcessoLink1: correlazione canale 1 e 2 dello stesso blocco: -0.0003
+  correlazione canale 1 di RumoreDiProcessoU1 e RumoriDiMisura1: 0.0150
+  RumoreDiProcessoU1: correlazione canale 1 e 2 dello stesso blocco: 0.0209
+  RumoriDiMisura1: correlazione canale 1 e 2 dello stesso blocco: 0.0139
+  Mu_A   nominale_con_rumori  picco |q| 0.091 rad, picco |u| 9.782 N m, RMS u 2.39 N m, finiti 1
+  Mu_A   solo_rumore_encoder  picco |q| 0.002744 rad, picco |u| 9.498 N m, RMS u 2.228 N m, finiti 1
+
