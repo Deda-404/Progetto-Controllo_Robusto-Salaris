@@ -30,7 +30,6 @@ for f=1:2
 end
 tab=cell2table(righe,'VariableNames',{'Fase','Controllore','Ordine','PiccoRumoreComando','OmegaPicco','Guadagno_1e3','Guadagno_1e4','PiccoRifComando','OmegaPiccoRif'});
 writetable(tab,fullfile(uscita,'guadagno_alta_frequenza.csv')); disp(tab);
-wNyq=pi/0.002;  % banda del rumore encoder campionato a 2 ms
 % Figura 1: rumore -> comando, fase semplice e completa a confronto
 fig=figure('Color','w','Position',[50 50 1500 600]); theme(fig,'light');
 tl=tiledlayout(1,2,'TileSpacing','compact','Padding','loose');
@@ -40,7 +39,6 @@ for f=1:2
     for k=1:numel(nomiPlot)
         loglog(ax,w,dati.(char(fasi(f))).(char(nomiPlot(k))).vu,'Color',colori(k,:),'LineWidth',2);
     end
-    xline(ax,wNyq,'--k','banda rumore encoder','LabelVerticalAlignment','bottom','FontSize',11);
     set(ax,'XScale','log','YScale','log','FontSize',13); grid(ax,'on'); xlim(ax,w([1 end])); ylim(ax,[1e-2 1e9]);
     xlabel(ax,'\omega [rad/s]'); ylabel(ax,'\sigma_{max}(rumore \rightarrow comando)  [N m / rad]');
     title(ax,titoli(f),'FontSize',14);
@@ -54,7 +52,6 @@ for k=["Hinf1","Mu_A"]
     ax=nexttile; hold(ax,'on'); d=dati.semplice.(char(k));
     loglog(ax,w,d.ru,'Color',[0 .45 .74],'LineWidth',2.2);
     loglog(ax,w,d.vu,'Color',[.85 .1 .1],'LineWidth',2.2,'LineStyle','--');
-    xline(ax,wNyq,'--k','banda rumore encoder','LabelVerticalAlignment','bottom','FontSize',11);
     set(ax,'XScale','log','YScale','log','FontSize',13); grid(ax,'on'); xlim(ax,w([1 end])); ylim(ax,[1e-2 1e9]);
     xlabel(ax,'\omega [rad/s]'); ylabel(ax,'\sigma_{max}  [N m / rad]');
     title(ax,strrep(k,'_','\_')+", fase semplice",'FontSize',14);
